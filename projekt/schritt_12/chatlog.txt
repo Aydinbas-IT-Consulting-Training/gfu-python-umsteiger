@@ -1,0 +1,16 @@
+2026-12-15 08:58;Wie ändere ich mein Passwort?
+2026-12-15 09:12;Wo ist meine Rechnung vom November?
+2026-12-15 10:40;Passwort vergessen
+2026-12-15 11:05;Wann kommt meine Lieferung?
+2026-12-15 14:31;Habt ihr eine App?
+2026-12-16 08:47;Ich möchte kündigen
+2026-12-16 09:30;Rechnung doppelt bezahlt
+2026-12-16 09:31;Wie erreiche ich den Support telefonisch?
+2026-12-16 13:02;Lieferung beschädigt
+2026-12-16 16:20;Passwort geht nicht
+2026-12-17 08:15;Habt ihr eine App für Android?
+2026-12-17 10:44;Kann ich die Lieferadresse ändern?
+2026-12-17 12:09;Wie erreiche ich den Support?
+2026-12-17 15:55;Rechnung als PDF
+2026-12-18 09:03;Passwort ändern
+2026-12-18 11:27;Gibt es einen Newsletter?
