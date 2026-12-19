@@ -1,0 +1,79 @@
+<mxfile host="drawio">
+  <diagram id="argumente" name="Argumente und Parameter">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Aufrufzeile -->
+        <mxCell id="h_call" value="Aufruf" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t_call" value="report(&quot;Q1&quot;, 10, 20, unit=&quot;EUR&quot;, rounded=True)" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="130" y="0" width="700" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="a_q1" value="&quot;Q1&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="170" y="50" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a_10" value="10" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="330" y="50" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a_20" value="20" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="410" y="50" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a_unit" value="unit=&quot;EUR&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="540" y="50" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a_rounded" value="rounded=True" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="760" y="50" width="150" height="40" as="geometry" />
+        </mxCell>
+        <!-- Parameterzeile -->
+        <mxCell id="p_title" value="title = &quot;Q1&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="130" y="170" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p_values" value="values = (10, 20)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="310" y="170" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p_unit" value="unit = &quot;EUR&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="530" y="170" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p_options" value="options = {&quot;rounded&quot;: True}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="710" y="170" width="290" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n_title" value="erste Position" style="text;html=1;align=center;verticalAlign=top;fontSize=14;fontFamily=Helvetica;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="130" y="214" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n_values" value="alle weiteren Positionen&lt;br&gt;als Tupel" style="text;html=1;align=center;verticalAlign=top;fontSize=14;fontFamily=Helvetica;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="310" y="214" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n_unit" value="nach * nur per Name" style="text;html=1;align=center;verticalAlign=top;fontSize=14;fontFamily=Helvetica;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="530" y="214" width="160" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n_options" value="alle übrigen Namen&lt;br&gt;als dict" style="text;html=1;align=center;verticalAlign=top;fontSize=14;fontFamily=Helvetica;fontColor=#666666;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="710" y="214" width="290" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="h_def" value="Parameter" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="270" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t_def" value="def report(title, *values, unit=&quot;&quot;, **options):" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="130" y="270" width="700" height="30" as="geometry" />
+        </mxCell>
+        <!-- Pfeile -->
+        <mxCell id="e_q1" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="a_q1" target="p_title">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_10" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;entryX=0.4;entryY=0;" edge="1" parent="1" source="a_10" target="p_values">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_20" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;entryX=0.6;entryY=0;" edge="1" parent="1" source="a_20" target="p_values">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_unit" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="a_unit" target="p_unit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rounded" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="a_rounded" target="p_options">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,34 @@
+<mxfile host="drawio">
+  <diagram id="default-liste" name="Eine Liste als Default-Wert">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="f_def" value="def add_tag(tag, tags=[]):" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="300" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c_1" value="add_tag(&quot;neu&quot;)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="120" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_2" value="add_tag(&quot;wichtig&quot;)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="180" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="o_list" value="[&quot;neu&quot;, &quot;wichtig&quot;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="480" y="100" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_def" value="einmal, wenn def läuft" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Helvetica;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.5;entryY=0;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="f_def" target="o_list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" value="tags" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="c_1" target="o_list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2" value="tags" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0.3;entryY=1;edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="c_2" target="o_list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_note" value="Python legt die Default-Liste einmal an,&lt;br&gt;wenn &lt;font face=&quot;Menlo&quot;&gt;def&lt;/font&gt; läuft. Jeder Aufruf ohne &lt;font face=&quot;Menlo&quot;&gt;tags&lt;/font&gt;&lt;br&gt;bekommt dieselbe Liste und hängt dort an." style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="760" y="85" width="400" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
