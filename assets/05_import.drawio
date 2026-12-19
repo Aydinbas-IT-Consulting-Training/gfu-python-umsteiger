@@ -1,0 +1,45 @@
+<mxfile host="drawio">
+  <diagram id="import" name="import führt ein Modul einmal aus">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- erster Import -->
+        <mxCell id="l1" value="1. Import" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="60" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="imp1" value="import shipping" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="95" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="file" value="shipping.py&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot;&gt;wird von oben nach unten&lt;br&gt;ausgeführt: print läuft,&lt;br&gt;def legt die Funktion an&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="290" y="75" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="imp1" target="file">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Cache -->
+        <mxCell id="cache" value="sys.modules&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot;&gt;Module, die schon geladen sind&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontFamily=Menlo;fontColor=#333333;verticalAlign=top;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="610" y="0" width="290" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="mod" value="Modul shipping&lt;br&gt;&lt;font face=&quot;Menlo&quot;&gt;FREE_SHIPPING_FROM&lt;br&gt;shipping_cost&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="640" y="75" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="legt an" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Helvetica;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="file" target="mod">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- zweiter Import -->
+        <mxCell id="l2" value="2. Import im selben Prozess" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="190" width="260" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="imp2" value="import shipping" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="225" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="nimmt das fertige Modul, führt nichts aus" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Helvetica;fontColor=#333333;labelBackgroundColor=#ffffff;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1" source="imp2" target="mod">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-150" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

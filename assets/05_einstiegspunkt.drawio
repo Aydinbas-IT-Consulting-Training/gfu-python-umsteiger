@@ -1,0 +1,40 @@
+<mxfile host="drawio">
+  <diagram id="einstiegspunkt" name="Vom Befehl zur Funktion">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cmd" value="uv run supportbot" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="420" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="toml" value="&lt;font face=&quot;Helvetica&quot;&gt;&lt;b&gt;pyproject.toml&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[project.scripts]&lt;br&gt;supportbot = &quot;supportbot:main&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="100" width="420" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="init" value="&lt;font face=&quot;Helvetica&quot;&gt;&lt;b&gt;src/supportbot/__init__.py&lt;/b&gt;&lt;/font&gt;&lt;br&gt;from supportbot.answers import answer&lt;br&gt;&lt;br&gt;def main() -&amp;gt; None: ..." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="240" width="420" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ans" value="&lt;font face=&quot;Helvetica&quot;&gt;&lt;b&gt;src/supportbot/answers.py&lt;/b&gt;&lt;/font&gt;&lt;br&gt;def answer(question: str) -&amp;gt; str: ..." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="400" width="420" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="cmd" target="toml">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="toml" target="init">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="init" target="ans">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="uv bringt .venv auf den Stand von pyproject.toml&lt;br&gt;und uv.lock und sucht den Befehl supportbot" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="230" y="45" width="430" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="importiert das Paket supportbot, ruft main() auf" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="230" y="195" width="430" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="der Import in __init__.py holt answer&lt;br&gt;aus dem Modul answers" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="230" y="345" width="430" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

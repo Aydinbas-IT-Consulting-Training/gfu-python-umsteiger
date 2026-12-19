@@ -1,0 +1,56 @@
+<mxfile host="drawio">
+  <diagram id="projekt" name="Aufbau eines uv-Projekts">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="330" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="t0" value="supportbot/" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="15" y="10" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="├── pyproject.toml" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="15" y="45" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="├── uv.lock" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="15" y="80" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="├── .venv/" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="15" y="115" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="├── src/" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="15" y="150" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" value="│&amp;nbsp;&amp;nbsp; └── supportbot/" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="15" y="185" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t6" value="│&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; ├── __init__.py" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="15" y="220" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" value="│&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; └── answers.py" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="15" y="255" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="t8" value="└── tests/test_answers.py" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="15" y="290" width="300" height="30" as="geometry" />
+        </mxCell>
+        <!-- Erklärungen -->
+        <mxCell id="d1" value="Name, Version, Abhängigkeiten, Befehle (wie pom.xml)" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="360" y="45" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="genaue Versionen aller Pakete; kommt ins Git" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="360" y="80" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" value="Python und Pakete dieses Projekts; nicht ins Git" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="360" y="115" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" value="das Paket supportbot mit deinem Code (Abschnitt 5)" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="360" y="185" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d8" value="Tests (Abschnitt 6)" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="360" y="290" width="460" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
