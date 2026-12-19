@@ -2,6 +2,8 @@
 
 Zellen, die absichtlich einen Fehler zeigen, tragen den Tag ``raises-exception``.
 ``input()`` wird durch feste Antworten ersetzt, damit nichts blockiert.
+Ein ``!``-Befehl mit Fehlercode gilt als Fehler, außer seine Zelle steht in
+``EXPECTED_SHELL_FAILURES``.
 
 Mit ``--save`` speichert das Skript die Ausgaben in ``loesungen/``, damit die
 Lösungen auch auf GitHub mit Ergebnissen lesbar sind. Pfade dieses Rechners
@@ -44,34 +46,109 @@ def _fake_input(prompt=""):
 
 builtins.input = _fake_input
 get_ipython().kernel.raw_input = _fake_input
+
+_ip = get_ipython()
+_original_system = _ip.system
+
+
+def _marking_system(command):
+    _original_system(command)
+    code = _ip.user_ns.get("_exit_code", 0)
+    if code:
+        print(f"@@shell-exit Code {code}: !{command}")
+
+
+_ip.system = _marking_system
 """
+MARKER = "@@shell-exit "
+
+# Zellen, deren !-Befehle absichtlich mit Fehlercode enden (Befunde von ruff und
+# ty, fehlschlagende Tests, Traceback-Demo). Jeder andere !-Befehl mit Fehlercode
+# lässt die Prüfung scheitern.
+EXPECTED_SHELL_FAILURES = {
+    "06_fehler": {"c06-traceback-run"},
+    "07_werkzeuge": {
+        "c07-format-diff",
+        "ea9ce7db",
+        "c07-check-run",
+        "c07-naming-check",
+        "c07-prices-run",
+        "e95c09de",
+    },
+    "11_standardbibliothek": {"c11-argparse-run"},
+    "12_pytest": {
+        "c12-collect-broken-run",
+        "c12-fail-run",
+        "c12-fever-broken-run",
+        "c12-quiz-run",
+    },
+}
+HELPER = "check_helper"
 
 
-def hide_local_paths(text: str) -> str:
-    """Ersetzt Pfade dieses Rechners, damit keine Benutzernamen ins Repo gelangen."""
+def helper_cell(source: str) -> nbformat.NotebookNode:
+    cell = nbformat.v4.new_code_cell(source)
+    cell.metadata[HELPER] = True
+    return cell
+
+
+def unexpected_shell_failures(path: Path, notebook: nbformat.NotebookNode) -> list[str]:
+    """Sucht die Marken der !-Befehle mit Fehlercode in den Ausgaben."""
+    allowed = EXPECTED_SHELL_FAILURES.get(path.stem, set())
+    return [
+        f"Zelle {cell.get('id')}: {line.removeprefix(MARKER)}"
+        for cell in notebook.cells
+        if cell.get("id") not in allowed
+        for output in cell.get("outputs", [])
+        for line in output.get("text", "").splitlines()
+        if line.startswith(MARKER)
+    ]
+
+
+def clean_text(text: str) -> str:
+    """Entfernt die Marken und ersetzt Pfade dieses Rechners (Benutzernamen)."""
+    lines = text.splitlines(keepends=True)
+    text = "".join(line for line in lines if not line.startswith(MARKER))
     return text.replace(str(ROOT), "<Kursordner>").replace(str(Path.home()), "~")
 
 
+def merge_streams(outputs: list) -> list:
+    """Lässt leere Textausgaben weg und fügt aufeinanderfolgende zusammen."""
+    merged = []
+    for output in outputs:
+        if output.output_type == "stream":
+            if not output.text:
+                continue
+            last = merged[-1] if merged else None
+            if last and last.output_type == "stream" and last.name == output.name:
+                last.text += output.text
+                continue
+        merged.append(output)
+    return merged
+
+
 def save(path: Path, notebook: nbformat.NotebookNode) -> None:
-    """Speichert die Ausgaben ohne die eingeschobene input()-Zelle."""
-    notebook.cells.pop(0)
+    """Speichert die Ausgaben ohne die eingeschobenen Hilfszellen."""
+    notebook.cells = [cell for cell in notebook.cells if not cell.metadata.get(HELPER)]
     for cell in notebook.cells:
         cell.metadata.pop("execution", None)
         for output in cell.get("outputs", []):
             if "text" in output:
-                output.text = hide_local_paths(output.text)
+                output.text = clean_text(output.text)
             if "traceback" in output:
-                output.traceback = [hide_local_paths(line) for line in output.traceback]
+                output.traceback = [clean_text(line) for line in output.traceback]
             for key, value in output.get("data", {}).items():
                 if key.startswith("text/") and isinstance(value, str):
-                    output.data[key] = hide_local_paths(value)
+                    output.data[key] = clean_text(value)
+        if "outputs" in cell:
+            cell.outputs = merge_streams(cell.outputs)
     nbformat.write(notebook, path)
     print(f"       gespeichert, {path.stat().st_size // 1024} KB")
 
 
 def check(path: Path, store: bool) -> bool:
     notebook = nbformat.read(path, as_version=4)
-    notebook.cells.insert(0, nbformat.v4.new_code_cell(FAKE_INPUT))
+    notebook.cells.insert(0, helper_cell(FAKE_INPUT))
     client = NotebookClient(
         notebook, timeout=60, resources={"metadata": {"path": path.parent}}
     )
@@ -79,6 +156,11 @@ def check(path: Path, store: bool) -> bool:
         client.execute()
     except CellExecutionError as error:
         print(f"FEHLER {path.name}\n{error}")
+        return False
+    if problems := unexpected_shell_failures(path, notebook):
+        print(f"FEHLER {path.name}")
+        for problem in problems:
+            print(f"       {problem}")
         return False
     print(f"ok     {path.name}")
     if store:
