@@ -1,0 +1,49 @@
+<mxfile host="drawio">
+  <diagram id="sammeln" name="Wie pytest Tests findet">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Projekt -->
+        <mxCell id="plabel" value="Projekt" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tree" value="weather/&lt;br&gt;&amp;nbsp;&amp;nbsp;pyproject.toml&lt;br&gt;&amp;nbsp;&amp;nbsp;src/weather/temperature.py&lt;br&gt;&amp;nbsp;&amp;nbsp;tests/test_temperature.py" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="0" y="40" width="320" height="110" as="geometry" />
+        </mxCell>
+        <!-- Schritte -->
+        <mxCell id="slabel" value="pytest" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="470" y="0" width="200" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="1. Dateien test_*.py und *_test.py finden" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="470" y="40" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="2. darin Funktionen test... sammeln" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="470" y="110" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="3. jede Funktion ausführen" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="470" y="180" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="out" value="..&lt;br&gt;2 passed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="860" y="172" width="130" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="uv run pytest" style="exitX=1;exitY=0.18;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tree" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="s3" target="out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Hinweis -->
+        <mxCell id="note" value="Die Testdatei importiert das installierte Paket: &lt;font face=&quot;Menlo&quot;&gt;from weather.temperature import to_fahrenheit&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="250" width="990" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
