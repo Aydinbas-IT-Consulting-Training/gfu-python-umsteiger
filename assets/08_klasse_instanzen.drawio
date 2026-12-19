@@ -1,0 +1,60 @@
+<mxfile host="drawio">
+  <diagram id="klasse-instanzen" name="Klasse und Instanzen">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Kopfzeile -->
+        <mxCell id="h_names" value="Namen" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="h_objects" value="Objekte der Klasse StockItem" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="220" y="0" width="280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="h_class" value="die Klasse, auch ein Objekt" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="640" y="0" width="280" height="30" as="geometry" />
+        </mxCell>
+        <!-- Namen -->
+        <mxCell id="n_screws" value="screws" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="60" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n_nails" value="nails" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="180" width="120" height="40" as="geometry" />
+        </mxCell>
+        <!-- Instanzen -->
+        <mxCell id="o_screws" value="name = &quot;Schrauben&quot;&lt;br&gt;quantity = 150" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="220" y="50" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="o_nails" value="name = &quot;Nägel&quot;&lt;br&gt;quantity = 0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="220" y="170" width="280" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e_screws" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="n_screws" target="o_screws">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_nails" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="n_nails" target="o_nails">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Klasse -->
+        <mxCell id="o_class" value="class StockItem&lt;br&gt;&lt;br&gt;__init__(self, name, quantity)&lt;br&gt;add(self, amount)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=16;fontFamily=Menlo;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="640" y="90" width="320" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e_type_screws" value="type()" style="endArrow=classic;html=1;strokeColor=#999999;strokeWidth=2;dashed=1;fontSize=14;fontFamily=Menlo;fontColor=#666666;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="o_screws" target="o_class">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_type_nails" value="type()" style="endArrow=classic;html=1;strokeColor=#999999;strokeWidth=2;dashed=1;fontSize=14;fontFamily=Menlo;fontColor=#666666;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" parent="1" source="o_nails" target="o_class">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Erklärungen -->
+        <mxCell id="t_attr" value="Attribute gehören zum einzelnen Objekt" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontFamily=Helvetica;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="220" y="235" width="280" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_methods" value="Methoden gehören zur Klasse" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontFamily=Helvetica;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="640" y="195" width="320" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t_call" value="screws.add(50)&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 16px;&quot; color=&quot;#333333&quot;&gt;ruft StockItem.add(screws, 50) auf: self ist screws&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="0" y="290" width="600" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
