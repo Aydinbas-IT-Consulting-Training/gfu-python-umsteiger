@@ -59,6 +59,7 @@ Ausnahme: Am letzten Tag zeigt ein Ausblick 1 bis 2 Anwendungen aus der Praxis n
   ```
 
 - Die Lösungs-Notebooks in `loesungen/` enthalten ihre Ausgaben (`check_notebooks.py --save`, lokale Pfade ersetzt); `notebooks/` enthält keine Ausgaben. Große Ausgaben (Bilder, lange Tabellen) vermeiden, damit das Repo klein bleibt.
+- Code-Zellen laufen möglichst für sich allein, in beliebiger Reihenfolge: Eine Zelle legt die Namen, die sie braucht, selbst an, statt sie aus einem früheren Abschnitt oder einer Übung zu holen. Ausnahmen: die direkt vorige Zelle, wenn sie dasselbe Beispiel fortsetzt, und Zellen, die genau diese Abhängigkeit zeigen (Zustand im Kernel). Dabei nicht ganze Beispiele wiederholen; lieber kleinere eigene Werte.
 - Jede Zahl und jede Ausgabe im Text wurde im Notebook ausgeführt; jede Vorhersage-Aufgabe wurde im Interpreter geprüft.
 - Beispiele und Text sind eigene Arbeit: keine Codebeispiele aus Büchern, keine kundenspezifischen Beispiele.
 - Keine Foliensätze (pptx) ins Repo: das Repo wird mit Teilnehmenden geteilt.
