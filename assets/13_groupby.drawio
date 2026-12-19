@@ -1,0 +1,149 @@
+<mxfile host="drawio">
+  <diagram id="groupby" name="groupby: aufteilen, rechnen, zusammensetzen">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Schritte -->
+        <mxCell id="s1" value="1. aufteilen nach &lt;font face=&quot;Menlo&quot;&gt;team&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="270" y="0" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="2. je Gruppe rechnen" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="450" y="40" width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="3. zusammensetzen" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="620" y="95" width="170" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="code" value="tickets.groupby(&quot;team&quot;)[&quot;minutes&quot;].sum()" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="370" width="520" height="30" as="geometry" />
+        </mxCell>
+        <!-- Ausgangstabelle -->
+        <mxCell id="th1" value="team" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontFamily=Menlo;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="40" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="th2" value="minutes" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontFamily=Menlo;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="40" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t0a" value="Berlin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="68" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t0b" value="45" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="100" y="68" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t1a" value="Berlin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="96" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t1b" value="10" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="100" y="96" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t2a" value="Hamburg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="124" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t2b" value="30" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="100" y="124" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t3a" value="Hamburg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="152" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t3b" value="25" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="100" y="152" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t4a" value="Berlin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="180" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t4b" value="60" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="100" y="180" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t5a" value="Köln" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="208" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t5b" value="15" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="100" y="208" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t6a" value="Köln" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="236" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t6b" value="50" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="100" y="236" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t7a" value="Hamburg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="264" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t7b" value="20" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="100" y="264" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t8a" value="Köln" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="292" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t8b" value="35" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="100" y="292" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t9a" value="Berlin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="320" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="t9b" value="5" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="100" y="320" width="90" height="28" as="geometry" />
+        </mxCell>
+        <!-- Gruppen -->
+        <mxCell id="gB" value="&lt;b&gt;Berlin&lt;/b&gt;&lt;br&gt;45  10  60  5" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="290" y="70" width="180" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="gH" value="&lt;b&gt;Hamburg&lt;/b&gt;&lt;br&gt;30  25  20" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="290" y="165" width="180" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="gK" value="&lt;b&gt;Köln&lt;/b&gt;&lt;br&gt;15  50  35" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="290" y="260" width="180" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="aB" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" target="gB">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="195" y="194" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aH" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" target="gH">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="195" y="194" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="aK" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" target="gK">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="195" y="194" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- Ergebnis -->
+        <mxCell id="rh1" value="team" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontFamily=Menlo;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="135" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="rh2" value="minutes" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontFamily=Menlo;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="135" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="rBa" value="Berlin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="620" y="163" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="rBb" value="120" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="720" y="163" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="rHa" value="Hamburg" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="620" y="191" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="rHb" value="75" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="720" y="191" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="rKa" value="Köln" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="620" y="219" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="rKb" value="100" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="720" y="219" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="eB" value="sum()" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gB" target="rBa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eH" value="sum()" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gH" target="rHa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eK" value="sum()" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gK" target="rKa">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
