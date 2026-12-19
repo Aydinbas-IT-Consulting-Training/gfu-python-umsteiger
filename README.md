@@ -1,0 +1,71 @@
+# Python für Umsteiger (GFU s2659)
+
+Kursmaterial zur GFU-Schulung [Python für Umsteiger](https://www.gfu.net/s2659): drei Tage Python für Menschen, die schon programmieren, mit vielen Vergleichen zu Java.
+Begleitbuch: Naomi Ceder, *The Quick Python Book*, 4. Auflage, Manning 2025. Zum Weiterlesen: Luciano Ramalho, *Fluent Python*, 2. Auflage, O'Reilly 2022.
+
+## Einrichtung (Windows)
+
+1. VS Code mit den Erweiterungen **Python**, **Jupyter** und **Ruff** und [uv](https://docs.astral.sh/uv/getting-started/installation/) sind auf den Kursrechnern installiert. Auf dem eigenen Rechner installierst du beides vorher.
+2. Repository herunterladen, auf einem der beiden Wege:
+   - ohne Git: auf der GitHub-Seite des Repositorys *Code → Download ZIP* wählen und die ZIP-Datei entpacken,
+   - mit Git:
+
+     ```powershell
+     git clone https://github.com/Aydinbas-IT-Consulting-Training/gfu-python-umsteiger.git
+     ```
+
+3. Den Ordner in VS Code öffnen (*Datei → Ordner öffnen*) und ein Terminal öffnen: Menü *Terminal → Neues Terminal*. Das Terminal startet im Kursordner. Dort ausführen:
+
+   ```powershell
+   uv sync
+   ```
+
+   uv installiert dabei Python 3.15 (siehe `.python-version`) und alle Pakete in den Ordner `.venv`.
+4. Ein Notebook aus `notebooks/` öffnen und oben rechts den Kernel `.venv` auswählen.
+
+## Inhalt
+
+| Nr. | Notebook | Tag |
+| --- | --- | --- |
+| 00 | Einstieg: Ziele, Ablauf, Notebooks in VS Code | 1 |
+| 01 | Wie Python tickt: Namen, Objekte, Referenzen | 1 |
+| 02 | Syntax im Schnelldurchlauf, mit Java-Vergleich | 1 |
+| 03 | Collections und Idiome | 1 |
+| 04 | Funktionen | 1 |
+| 05 | Projektaufbau: Module, Pakete, uv, src-Layout | 2 |
+| 06 | Fehler, Kontextmanager, Debugging, Logging | 2 |
+| 07 | Typ-Hinweise und Werkzeuge | 2 |
+| 08 | OOP I: Klassen, Properties, Dunder-Methoden, Dataclasses | 2 |
+| 09 | OOP II: Vererbung, Protocol, Komposition | 2 |
+| 10 | Iteratoren, Generatoren, Dekoratoren | 3 |
+| 11 | Standardbibliothek: Dateien, JSON, Datum, argparse | 3 |
+| 12 | Testen mit pytest | 3 |
+| P | Projektblock: ein kleines Kommandozeilen-Werkzeug | 3 |
+| 13 | Ausblick in die Praxis nach Wunsch der Gruppe | 3 |
+| 14 | Abschluss: Glossar Java → Python, nächste Schritte | 3 |
+
+Die Notebooks entstehen nach und nach; die Tabelle zeigt den Plan.
+
+Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Minuten gelöst ist. Lösungen liegen im Ordner `loesungen/`.
+
+## Ordner
+
+```
+notebooks/   Notebooks für Teilnehmende, Übungen leer
+loesungen/   dieselben Notebooks mit Lösungen
+tools/       Hilfsskripte für die Pflege des Materials
+```
+
+## Material pflegen
+
+Die Notebooks in `loesungen/` sind die Quelle; `notebooks/` wird daraus erzeugt und nie
+direkt bearbeitet. Lösungszellen tragen den Tag `solution`, Zellen mit absichtlichem Fehler
+den Tag `raises-exception`, optionale Vertiefung den Tag `optional`.
+
+```bash
+uv run python tools/lint_notebooks.py            # Code in loesungen/ formatieren und prüfen (ruff)
+uv run python tools/check_notebooks.py           # alle Lösungen ausführen
+uv run python tools/make_exercises.py            # notebooks/ aus loesungen/ erzeugen
+uv run python tools/make_exercises.py --check    # prüfen, ob notebooks/ aktuell ist
+uv run python tools/duration.py                  # geschätzte Dauer je Notebook gegen den Zeitplan
+```
