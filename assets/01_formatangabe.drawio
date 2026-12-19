@@ -1,0 +1,49 @@
+<mxfile host="drawio">
+  <diagram id="formatangabe" name="Aufbau einer Formatangabe">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="open" value="f&quot;{" style="text;html=1;align=right;verticalAlign=middle;fontSize=22;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="60" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="price" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=22;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="70" y="0" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value=":" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=22;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="220" y="0" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=22;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="350" y="0" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value=".2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=22;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="480" y="0" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="f" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=22;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="610" y="0" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="close" value="}&quot;" style="text;html=1;align=left;verticalAlign=middle;fontSize=22;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="750" y="0" width="60" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="Wert:&lt;br&gt;ein beliebiger Ausdruck" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontSize=14;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="70" y="60" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="Beginn der Formatangabe" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontSize=14;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="220" y="60" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="Breite:&lt;br&gt;mindestens 8 Zeichen" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontSize=14;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="350" y="60" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" value="2 Nachkomma-&lt;br&gt;stellen" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontSize=14;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="480" y="60" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="t5" value="Typ: Festkomma-&lt;br&gt;zahl" style="text;html=1;align=center;verticalAlign=top;whiteSpace=wrap;fontSize=14;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="610" y="60" width="130" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="result" value="Mit &lt;font face=&quot;Menlo&quot;&gt;price = 3.2&lt;/font&gt; ergibt das &lt;font face=&quot;Menlo&quot;&gt;&quot;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;3.20&quot;&lt;/font&gt;: 8 Zeichen, rechtsbündig." style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="130" width="810" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
