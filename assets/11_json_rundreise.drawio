@@ -1,0 +1,37 @@
+<mxfile host="drawio">
+  <diagram id="json_rundreise" name="Hin und zurück durch JSON">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="inlabel" value="Python vorher" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="150" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="in" value="{1: (&quot;a&quot;, &quot;b&quot;), &quot;done&quot;: None}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="160" y="0" width="360" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="textlabel" value="JSON-Text&lt;br&gt;&lt;span style=&quot;font-weight: normal; font-size: 14px;&quot;&gt;ein str&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="120" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="text" value="{&quot;1&quot;: [&quot;a&quot;, &quot;b&quot;], &quot;done&quot;: null}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="160" y="125" width="360" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="outlabel" value="Python nachher" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="250" width="150" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="out" value="{&quot;1&quot;: [&quot;a&quot;, &quot;b&quot;], &quot;done&quot;: None}" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="160" y="250" width="360" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="json.dumps()" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="in" target="text">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="json.loads()" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="text" target="out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Schlüssel sind in JSON immer Text: aus 1 wird &quot;1&quot;.&lt;br&gt;JSON kennt kein Tupel, nur Arrays: aus dem Tupel wird eine Liste.&lt;br&gt;None wird zu null und wieder zu None." style="text;html=1;align=left;verticalAlign=top;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="315" width="560" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
