@@ -51,13 +51,14 @@ Ausnahme: Am letzten Tag zeigt ein Ausblick 1 bis 2 Anwendungen aus der Praxis n
 
   ```bash
   uv run python tools/lint_notebooks.py
-  uv run python tools/check_notebooks.py
+  uv run python tools/check_notebooks.py --save
   uv run python tools/make_exercises.py
   uv run python tools/duration.py
   uv run python tools/export_assets.py && uv run python tools/export_assets.py --check
   uv run ruff format tools && uv run ruff check tools
   ```
 
+- Die Lösungs-Notebooks in `loesungen/` enthalten ihre Ausgaben (`check_notebooks.py --save`, lokale Pfade ersetzt); `notebooks/` enthält keine Ausgaben. Große Ausgaben (Bilder, lange Tabellen) vermeiden, damit das Repo klein bleibt.
 - Jede Zahl und jede Ausgabe im Text wurde im Notebook ausgeführt; jede Vorhersage-Aufgabe wurde im Interpreter geprüft.
 - Beispiele und Text sind eigene Arbeit: keine Codebeispiele aus Büchern, keine kundenspezifischen Beispiele.
 - Keine Foliensätze (pptx) ins Repo: das Repo wird mit Teilnehmenden geteilt.
