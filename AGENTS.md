@@ -10,6 +10,7 @@
 - Präsentation: Die Teilnehmenden arbeiten in Jupyter-Notebooks in VS Code, der Trainer zeigt dasselbe Notebook. Keine Voilà-Ansicht, keine Folien aus den Notebooks.
 - Rechner: Windows mit vorinstalliertem VS Code und uv. Befehle und Pfade müssen unter Windows (PowerShell) funktionieren.
 - Sprache: Text Deutsch mit „du“; Code, Namen und Kommentare Englisch. Kein Anbietername in Notebooks und Kursinhalten (die README darf die Schulung nennen).
+- Stil: knapp und direkt. Nichts erklären, was man im Notebook sieht (wie viele Zellen, welche Zelle wozu gehört); Aufgaben sagen nur, was zu tun ist.
 
 ## Was der Kurs nicht ist
 
