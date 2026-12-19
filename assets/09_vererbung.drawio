@@ -1,0 +1,50 @@
+<mxfile host="drawio">
+  <diagram id="vererbung" name="Suche nach einer Methode">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Klassen -->
+        <mxCell id="c_object" value="object" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="300" y="0" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_notifier" value="&lt;b&gt;Notifier&lt;/b&gt;&lt;hr&gt;__init__&lt;br&gt;send&lt;br&gt;send_all" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="300" y="100" width="240" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c_team" value="&lt;b&gt;TeamNotifier&lt;/b&gt;&lt;hr&gt;send_urgent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="300" y="280" width="240" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inherit1" value="erbt von" style="endArrow=block;endFill=0;endSize=12;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Helvetica;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c_team" target="c_notifier">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_inherit2" value="erbt von" style="endArrow=block;endFill=0;endSize=12;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Helvetica;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c_notifier" target="c_object">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Objekt -->
+        <mxCell id="o_team" value="&lt;b&gt;team&lt;/b&gt;&lt;hr&gt;recipient" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;verticalAlign=top;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="0" y="280" width="180" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e_class" value="Klasse" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;dashed=1;fontSize=14;fontFamily=Helvetica;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="o_team" target="c_team">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Suchreihenfolge -->
+        <mxCell id="search" value="" style="endArrow=classic;html=1;strokeColor=#666666;strokeWidth=3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="570" y="350" as="sourcePoint" />
+            <mxPoint x="570" y="10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="search_label" value="Suche nach einer Methode:&lt;br&gt;der erste Treffer gilt" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontFamily=Helvetica;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="590" y="0" width="220" height="44" as="geometry" />
+        </mxCell>
+        <!-- Beispiele -->
+        <mxCell id="t_all" value="team.send_all(...)&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot; color=&quot;#333333&quot;&gt;gefunden in Notifier&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="590" y="135" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="t_urgent" value="team.send_urgent(...)&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot; color=&quot;#333333&quot;&gt;gefunden in TeamNotifier&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="590" y="293" width="240" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

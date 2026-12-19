@@ -1,0 +1,64 @@
+<mxfile host="drawio">
+  <diagram id="komposition" name="Vererbung und Komposition">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Links: ist ein -->
+        <mxCell id="h_is" value="ist ein: Vererbung" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_email" value="EmailNotifier" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="10" y="50" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_chat" value="ChatChannel" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="240" y="50" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_email_mon" value="EmailBuildMonitor" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="10" y="170" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_chat_mon" value="ChatBuildMonitor" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="240" y="170" width="210" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_email" value="erbt von" style="endArrow=block;endFill=0;endSize=12;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Helvetica;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c_email_mon" target="c_email">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_chat" value="erbt von" style="endArrow=block;endFill=0;endSize=12;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Helvetica;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="c_chat_mon" target="c_chat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n_is" value="eine Monitor-Klasse pro Kanal;&lt;br&gt;der Kanal steht in der Klassendefinition fest" style="text;html=1;align=center;verticalAlign=top;fontSize=14;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="230" width="460" height="50" as="geometry" />
+        </mxCell>
+        <!-- Trenner -->
+        <mxCell id="sep" value="" style="endArrow=none;html=1;strokeColor=#cccccc;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="0" as="sourcePoint" />
+            <mxPoint x="500" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <!-- Rechts: hat ein -->
+        <mxCell id="h_has" value="hat ein: Komposition" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="540" y="0" width="480" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_monitor" value="&lt;b&gt;BuildMonitor&lt;/b&gt;&lt;hr&gt;sender: Sender&lt;br&gt;report" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="540" y="80" width="200" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c_s1" value="EmailNotifier" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="840" y="50" width="180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_s2" value="ChatChannel" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="840" y="110" width="180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_s3" value="MessageLog" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="840" y="170" width="180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_has" value="sender" style="endArrow=classic;startArrow=diamondThin;startFill=1;startSize=14;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="c_monitor" target="c_s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n_has" value="einer von ihnen, zur Laufzeit austauschbar" style="text;html=1;align=center;verticalAlign=top;fontSize=14;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="540" y="230" width="480" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
