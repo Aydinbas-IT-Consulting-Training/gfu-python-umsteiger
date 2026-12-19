@@ -1,0 +1,61 @@
+<mxfile host="drawio">
+  <diagram id="liste-uebergeben" name="Liste an eine Funktion übergeben">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Kopfzeile -->
+        <mxCell id="h_names" value="Namen" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="h_objects" value="Objekte" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="320" y="0" width="200" height="30" as="geometry" />
+        </mxCell>
+        <!-- add_vat(cart) -->
+        <mxCell id="a_cart" value="cart&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot; color=&quot;#666666&quot;&gt;  (Aufrufer)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="40" width="220" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a_prices" value="prices&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot; color=&quot;#666666&quot;&gt;  (Parameter)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="100" width="220" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="a_list" value="[11.9, 29.75]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="320" y="70" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a_cart" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="a_cart" target="a_list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a_prices" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" parent="1" source="a_prices" target="a_list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_a" value="add_vat(cart)&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 16px;&quot; color=&quot;#333333&quot;&gt;zwei Namen, eine Liste: Die Funktion ändert&lt;br&gt;die Liste, cart sieht die neuen Preise&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="560" y="55" width="420" height="70" as="geometry" />
+        </mxCell>
+        <!-- clear(cart) -->
+        <mxCell id="b_cart" value="cart&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot; color=&quot;#666666&quot;&gt;  (Aufrufer)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="190" width="220" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="b_prices" value="prices&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot; color=&quot;#666666&quot;&gt;  (Parameter)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="270" width="220" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="b_list" value="[11.9, 29.75]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="320" y="190" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="b_empty" value="[]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="320" y="270" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b_cart" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="b_cart" target="b_list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b_prices_old" value="vorher" style="endArrow=classic;html=1;strokeColor=#999999;strokeWidth=2;dashed=1;fontSize=14;fontFamily=Helvetica;fontColor=#666666;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;entryX=0;entryY=0.8;" edge="1" parent="1" source="b_prices" target="b_list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b_prices_new" value="jetzt" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Helvetica;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;entryX=0;entryY=0.5;" edge="1" parent="1" source="b_prices" target="b_empty">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_b" value="clear(cart): prices = []&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 16px;&quot; color=&quot;#333333&quot;&gt;prices zeigt auf eine neue Liste,&lt;br&gt;cart bleibt bei der alten&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="560" y="215" width="420" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
