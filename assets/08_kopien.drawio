@@ -1,0 +1,113 @@
+<mxfile host="drawio">
+  <diagram id="kopien-08" name="Flache und tiefe Kopie">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Kopfzeile -->
+        <mxCell id="h_names" value="Namen" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="110" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="h_outer" value="äußere Listen" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="170" y="0" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="h_inner" value="innere Listen" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="420" y="0" width="300" height="30" as="geometry" />
+        </mxCell>
+        <!-- Namen -->
+        <mxCell id="n_team" value="team" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="60" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n_backup" value="backup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="180" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n_deep" value="deep" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="330" width="110" height="40" as="geometry" />
+        </mxCell>
+        <!-- team: äußere Liste mit 2 Plätzen -->
+        <mxCell id="t0" value="[0]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="170" y="60" width="45" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="[1]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="215" y="60" width="45" height="40" as="geometry" />
+        </mxCell>
+        <!-- backup: äußere Liste mit 3 Plätzen -->
+        <mxCell id="b0" value="[0]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="170" y="180" width="45" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="[1]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="215" y="180" width="45" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="[2]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="260" y="180" width="45" height="40" as="geometry" />
+        </mxCell>
+        <!-- deep: äußere Liste mit 2 Plätzen -->
+        <mxCell id="d0" value="[0]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="170" y="330" width="45" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="[1]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="215" y="330" width="45" height="40" as="geometry" />
+        </mxCell>
+        <!-- Namen zeigen auf äußere Listen -->
+        <mxCell id="e_team" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="n_team" target="t0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_backup" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="n_backup" target="b0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_deep" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="n_deep" target="d0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- innere Listen, gemeinsam für team und backup -->
+        <mxCell id="i_devs" value="[&quot;Ada&quot;, &quot;Linus&quot;, &quot;Guido&quot;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="420" y="40" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i_grace" value="[&quot;Grace&quot;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="420" y="120" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i_barbara" value="[&quot;Barbara&quot;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="420" y="200" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_t0" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0;entryY=0.3;" edge="1" parent="1" source="t0" target="i_devs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="192" y="52" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_t1" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="t1" target="i_grace">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b0" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0;entryY=0.7;" edge="1" parent="1" source="b0" target="i_devs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b1" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0;entryY=0.7;" edge="1" parent="1" source="b1" target="i_grace">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b2" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="b2" target="i_barbara">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- eigene innere Listen von deep -->
+        <mxCell id="i_deep_devs" value="[&quot;Ada&quot;, &quot;Linus&quot;, &quot;Guido&quot;, &quot;Bjarne&quot;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="420" y="300" width="400" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i_deep_grace" value="[&quot;Grace&quot;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="420" y="360" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_d0" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="d0" target="i_deep_devs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="192" y="320" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_d1" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="d1" target="i_deep_grace">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Erklärungen -->
+        <mxCell id="t_flat" value="backup = team.copy()&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 16px;&quot; color=&quot;#333333&quot;&gt;flache Kopie: neue äußere Liste,&lt;br&gt;dieselben inneren Listen&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="620" y="150" width="300" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="t_deep" value="deep = copy.deepcopy(team)&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 16px;&quot; color=&quot;#333333&quot;&gt;tiefe Kopie: auch die inneren Listen sind neu&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="0" y="415" width="700" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,67 @@
+<mxfile host="drawio">
+  <diagram id="namen-referenzen" name="Namen und Referenzen">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Kopfzeile -->
+        <mxCell id="h_names" value="Namen" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="h_refs" value="Referenzen" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="140" y="0" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="h_objects" value="Objekte" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="300" y="0" width="200" height="30" as="geometry" />
+        </mxCell>
+        <!-- first, second: eine Liste -->
+        <mxCell id="n_first" value="first" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n_second" value="second" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="100" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="o_list" value="[1, 2, 3, 4]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="300" y="70" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="o_list_count" value="Referenzzähler: 2" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontFamily=Helvetica;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="300" y="112" width="200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="e_first" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="n_first" target="o_list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_second" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" parent="1" source="n_second" target="o_list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_list" value="second = first&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 16px;&quot; color=&quot;#333333&quot;&gt;zweiter Name, zweite Referenz, dasselbe Objekt&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="540" y="65" width="400" height="50" as="geometry" />
+        </mxCell>
+        <!-- x, y: Zahlen -->
+        <mxCell id="n_x" value="x" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="180" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n_y" value="y" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="260" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="o_10" value="10" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="300" y="180" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="o_11" value="11" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="300" y="260" width="100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_x" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="n_x" target="o_10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_y_old" value="vorher" style="endArrow=classic;html=1;strokeColor=#999999;strokeWidth=2;dashed=1;fontSize=14;fontFamily=Helvetica;fontColor=#666666;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;entryX=0;entryY=0.8;" edge="1" parent="1" source="n_y" target="o_10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_y_new" value="jetzt" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Helvetica;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;entryX=0;entryY=0.5;" edge="1" parent="1" source="n_y" target="o_11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_int" value="y += 1&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 16px;&quot; color=&quot;#333333&quot;&gt;int ist unveränderlich: y wird an ein&lt;br&gt;anderes Objekt gebunden, x bleibt bei 10&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="540" y="210" width="400" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
