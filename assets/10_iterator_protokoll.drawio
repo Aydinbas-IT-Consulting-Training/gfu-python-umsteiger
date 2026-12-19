@@ -1,0 +1,43 @@
+<mxfile host="drawio">
+  <diagram id="iterator_protokoll" name="Was die for-Schleife tut">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="loop" value="for color in colors:" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="240" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="list" value="colors&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot;&gt;Liste [&quot;red&quot;, &quot;green&quot;]&lt;br&gt;iterierbar&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="90" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="iter" value="Iterator&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot;&gt;merkt sich die Position&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="330" y="90" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="iter(colors)" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="list" target="iter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="v1" value="&quot;red&quot;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot;&gt;1. Durchlauf&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="700" y="10" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v2" value="&quot;green&quot;&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot;&gt;2. Durchlauf&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="700" y="100" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="v3" value="StopIteration&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot;&gt;die Schleife endet&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="700" y="190" width="230" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="next()" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;exitDx=0;exitDy=0;" edge="1" parent="1" source="iter" target="v1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="next()" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="iter" target="v2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="next()" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" edge="1" parent="1" source="iter" target="v3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Java: iterator() holt den Iterator, hasNext() fragt vorher, next() liefert den Wert.&lt;br&gt;Python fragt nicht vorher: next() löst am Ende StopIteration aus." style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="265" width="930" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
