@@ -3,13 +3,15 @@
 ## Kursfokus
 
 - Zielgruppe: Menschen, die bereits programmieren, überwiegend in Java, und Python für ihre Arbeit brauchen. Das Vorwissen in Python reicht von keinem bis zu etwas; einzelne kommen aus Datenbanken und Skripten (SQL, Shell).
-- Tempo normal bis schnell: Grundlagen im Schnelldurchlauf über den Vergleich mit Java, Tiefe bei dem, was in Python anders ist (Namen und Referenzen, Idiome, Projektaufbau, Objektorientierung, Tests).
+- Tempo normal bis schnell: Grundlagen im Schnelldurchlauf über den Vergleich mit Java, Tiefe bei dem, was in Python anders ist (Namen, Objekte und Referenzen, Idiome, Projektaufbau, Objektorientierung, Tests).
 - Dauer: 3 Tage, je 09:00 bis 16:00 mit 1 h Mittagspause, online. Der Kern passt in rund 330 Minuten pro Tag; was nicht hineinpasst, ist optionale Vertiefung (Tag `optional`).
 - Ziel: Nach dem Kurs setzen die Teilnehmenden kleine Projekte selbstständig um, inklusive Projektaufbau mit uv, Modulen, Paketen und Tests.
 - Übungen: nach jedem Abschnitt eine Kurzübung (Aha-Moment statt Drill, selten mehr als 2 bis 3 Zeilen; Formate wechseln: vorhersagen, Traceback lesen, Fehler finden, Zeilen ordnen, Java-Code übersetzen). Dazu ein Kursprojekt: Aufbau an Tag 2, Projektblock an Tag 3 (Ordner `projekt/`).
 - Präsentation: Die Teilnehmenden arbeiten in Jupyter-Notebooks in VS Code, der Trainer zeigt dasselbe Notebook. Keine Voilà-Ansicht, keine Folien aus den Notebooks.
 - Rechner: Windows mit vorinstalliertem VS Code und uv. Befehle und Pfade müssen unter Windows (PowerShell) funktionieren.
 - Sprache: Text Deutsch mit „du“; Code, Namen und Kommentare Englisch. Kein Anbietername in Notebooks und Kursinhalten (die README darf die Schulung nennen).
+- Begriffe: Eine Variable ist ein **Name**, der eine **Referenz** auf ein Objekt hält; jedes Objekt hat einen **Referenzzähler**. Eine Zuweisung **bindet** einen Namen an ein Objekt (Notebook 01). Beide Wörter kommen vor: „Name“ wie in der Python-Doku und in `NameError`, „Referenz“ für die Verbindung zum Objekt.
+- Visualisieren: Jedes Konzept bekommt möglichst eine Grafik (Speicherbilder, Abläufe, Vergleiche). Quelle als `.drawio` in `assets/`, Name `<Notebook-Nr>_<thema>`, eingebunden als PNG mit Alternativtext, der den Inhalt beschreibt. Lösungsbilder stehen eingeklappt in `<details>`.
 - Stil: knapp und direkt. Nichts erklären, was man im Notebook sieht (wie viele Zellen, welche Zelle wozu gehört); Aufgaben sagen nur, was zu tun ist.
 
 ## Was der Kurs nicht ist
@@ -52,6 +54,7 @@ Ausnahme: Am letzten Tag zeigt ein Ausblick 1 bis 2 Anwendungen aus der Praxis n
   uv run python tools/check_notebooks.py
   uv run python tools/make_exercises.py
   uv run python tools/duration.py
+  uv run python tools/export_assets.py && uv run python tools/export_assets.py --check
   uv run ruff format tools && uv run ruff check tools
   ```
 

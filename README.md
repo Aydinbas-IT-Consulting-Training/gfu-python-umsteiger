@@ -53,6 +53,7 @@ Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Min
 ```
 notebooks/   Notebooks für Teilnehmende, Übungen leer
 loesungen/   dieselben Notebooks mit Lösungen
+assets/      Grafiken der Notebooks (draw.io-Quelle und PNG)
 tools/       Hilfsskripte für die Pflege des Materials
 ```
 
@@ -68,4 +69,9 @@ uv run python tools/check_notebooks.py           # alle Lösungen ausführen
 uv run python tools/make_exercises.py            # notebooks/ aus loesungen/ erzeugen
 uv run python tools/make_exercises.py --check    # prüfen, ob notebooks/ aktuell ist
 uv run python tools/duration.py                  # geschätzte Dauer je Notebook gegen den Zeitplan
+uv run python tools/export_assets.py             # Grafiken in assets/ nach PNG exportieren
 ```
+
+Die Grafiken liegen als draw.io-Quelle in `assets/` (`<Notebook-Nr>_<thema>.drawio`), daneben die
+exportierte PNG. Zum Bearbeiten braucht man die [draw.io-Desktop-App](https://www.drawio.com); ändere
+die `.drawio`, nicht die PNG.
