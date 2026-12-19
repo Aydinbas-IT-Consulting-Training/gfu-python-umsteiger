@@ -1,0 +1,66 @@
+<mxfile host="drawio">
+  <diagram id="indizes" name="Indizes und Slices">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Zeilenbeschriftungen -->
+        <mxCell id="l_index" value="Index" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n_languages" value="languages" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="35" width="130" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="l_negative" value="negativer Index" style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="84" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_name" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="n_languages" target="o_0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Elemente -->
+        <mxCell id="o_0" value="&quot;Java&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="180" y="35" width="130" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="o_1" value="&quot;Python&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="310" y="35" width="130" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="o_2" value="&quot;SQL&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="440" y="35" width="130" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="o_3" value="&quot;Go&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="570" y="35" width="130" height="44" as="geometry" />
+        </mxCell>
+        <!-- Indizes oben -->
+        <mxCell id="i_0" value="0" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="180" y="0" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="i_1" value="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="310" y="0" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="i_2" value="2" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="440" y="0" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="i_3" value="3" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="0" width="130" height="30" as="geometry" />
+        </mxCell>
+        <!-- Indizes unten -->
+        <mxCell id="j_0" value="-4" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="180" y="84" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="j_1" value="-3" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="310" y="84" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="j_2" value="-2" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="440" y="84" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="j_3" value="-1" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="570" y="84" width="130" height="30" as="geometry" />
+        </mxCell>
+        <!-- Slice -->
+        <mxCell id="t_slice" value="languages[1:3]&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 16px;&quot; color=&quot;#333333&quot;&gt;ab Index 1 bis vor Index 3: eine neue Liste [&quot;Python&quot;, &quot;SQL&quot;]&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="180" y="130" width="560" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

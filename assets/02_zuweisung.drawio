@@ -1,0 +1,49 @@
+<mxfile host="drawio">
+  <diagram id="zuweisung" name="Zuweisung teilt die Liste">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Kopfzeile -->
+        <mxCell id="h_names" value="Namen" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="h_objects" value="Listen" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="260" y="0" width="300" height="30" as="geometry" />
+        </mxCell>
+        <!-- cart, saved: eine Liste -->
+        <mxCell id="n_cart" value="cart" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="n_saved" value="saved" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="100" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="o_shared" value="[&quot;Brot&quot;, &quot;Milch&quot;, &quot;Käse&quot;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="260" y="70" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cart" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" edge="1" parent="1" source="n_cart" target="o_shared">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_saved" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.7;" edge="1" parent="1" source="n_saved" target="o_shared">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_shared" value="saved = cart&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 16px;&quot; color=&quot;#333333&quot;&gt;zweiter Name für dieselbe Liste:&lt;br&gt;cart.append(&quot;Käse&quot;) ist auch über saved sichtbar&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="600" y="55" width="420" height="70" as="geometry" />
+        </mxCell>
+        <!-- backup: eigene Liste -->
+        <mxCell id="n_backup" value="backup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="0" y="180" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="o_copy" value="[&quot;Brot&quot;, &quot;Milch&quot;]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=18;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="260" y="180" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_backup" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="n_backup" target="o_copy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_copy" value="backup = cart.copy()&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 16px;&quot; color=&quot;#333333&quot;&gt;eigene Liste, angelegt vor dem append:&lt;br&gt;ohne &quot;Käse&quot;&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Menlo;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="600" y="165" width="420" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
