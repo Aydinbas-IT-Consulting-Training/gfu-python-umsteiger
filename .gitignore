@@ -226,6 +226,8 @@ notebooks/*.csv
 loesungen/*.csv
 notebooks/*.xlsx
 loesungen/*.xlsx
+notebooks/*.txt
+loesungen/*.txt
 
 # Arbeitskopien der Coding-Agenten
 .claude/worktrees/
