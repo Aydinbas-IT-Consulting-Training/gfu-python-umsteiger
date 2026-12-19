@@ -1,0 +1,96 @@
+<mxfile host="drawio">
+  <diagram id="traceback" name="Traceback lesen">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Python -->
+        <mxCell id="ptitle" value="Python: von unten nach oben lesen" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="600" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="g3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="560" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="560" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="560" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pl1" value="Traceback (most recent call last):" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontFamily=Menlo;fontColor=#333333;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="560" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pl2" value="File &quot;order_total.py&quot;, line 15, in &lt;module&gt;" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontFamily=Menlo;fontColor=#333333;spacingLeft=22;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="560" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pl3" value="print(order_total({&quot;Kaffee&quot;: 2, &quot;Kakao&quot;: 1}))" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontFamily=Menlo;fontColor=#333333;spacingLeft=38;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="560" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pl4" value="File &quot;order_total.py&quot;, line 11, in order_total" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontFamily=Menlo;fontColor=#333333;spacingLeft=22;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="560" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pl5" value="total += line_total(item, quantity)" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontFamily=Menlo;fontColor=#333333;spacingLeft=38;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="560" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pl6" value="File &quot;order_total.py&quot;, line 5, in line_total" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontFamily=Menlo;fontColor=#333333;spacingLeft=22;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="560" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pl7" value="return prices[item] * quantity" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontFamily=Menlo;fontColor=#333333;spacingLeft=38;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="560" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="pl8" value="KeyError: 'Kakao'" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontFamily=Menlo;fontColor=#333333;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="560" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="up" value="" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="200" as="sourcePoint" />
+            <mxPoint x="20" y="60" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n1" value="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="620" y="178" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="&lt;b&gt;Was?&lt;/b&gt; Art und Meldung der Ausnahme" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="654" y="175" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="2" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="620" y="148" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="&lt;b&gt;Wo?&lt;/b&gt; die Zeile, in der sie entstand" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="654" y="145" width="330" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="3" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="620" y="88" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="&lt;b&gt;Wie kam es dazu?&lt;/b&gt; die Aufrufer,&lt;br&gt;nach oben bis zum Programmstart" style="text;html=1;align=left;verticalAlign=middle;fontSize=15;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="654" y="80" width="330" height="40" as="geometry" />
+        </mxCell>
+        <!-- Java -->
+        <mxCell id="jtitle" value="Java: Meldung oben, darunter die zuletzt aufgerufene Methode zuerst" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="240" width="900" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="jbox" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="760" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="jl1" value="Exception in thread &quot;main&quot; java.lang.NullPointerException: ..." style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontFamily=Menlo;fontColor=#333333;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="282" width="760" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="jl2" value="at OrderTotal.lineTotal(OrderTotal.java:8)" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontFamily=Menlo;fontColor=#333333;spacingLeft=38;" vertex="1" parent="1">
+          <mxGeometry x="40" y="302" width="760" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="jl3" value="at OrderTotal.orderTotal(OrderTotal.java:14)" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontFamily=Menlo;fontColor=#333333;spacingLeft=38;" vertex="1" parent="1">
+          <mxGeometry x="40" y="322" width="760" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="jl4" value="at OrderTotal.main(OrderTotal.java:23)" style="text;html=0;align=left;verticalAlign=middle;fontSize=13;fontFamily=Menlo;fontColor=#333333;spacingLeft=38;" vertex="1" parent="1">
+          <mxGeometry x="40" y="342" width="760" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="down" value="" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="284" as="sourcePoint" />
+            <mxPoint x="20" y="362" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
