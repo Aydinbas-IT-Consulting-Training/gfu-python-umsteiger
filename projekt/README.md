@@ -38,3 +38,4 @@ uv run supportbot chat
 | `schritt_10` | 10 Iteratoren, Generatoren, Dekoratoren | Generator `questions()` für ein Gespräch bis `tschüss`, Dekorator `logged` |
 | `schritt_11` | 11 Standardbibliothek | Antworten aus `answers.json` mit `pathlib` und `json`, Unterbefehle `ask` und `chat` mit `argparse` |
 | `schritt_12` | 12 pytest | Tests mit Fixtures, `parametrize`, `pytest.raises` und `tmp_path`; Startstand des Projektblocks |
+| `loesung_projektblock` | Projektblock (Tag 3) | eine mögliche Lösung: Unterbefehle `list` und `stats`, Zählung in `chat`, neue Antworten, Tests |
