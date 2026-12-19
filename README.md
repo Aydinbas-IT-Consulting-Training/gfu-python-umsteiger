@@ -27,15 +27,15 @@ Begleitbuch: Naomi Ceder, *The Quick Python Book*, 4. Auflage, Manning 2025. Zum
 
 | Nr. | Notebook | Tag |
 | --- | --- | --- |
-| 00 | Einstieg: Ziele, Ablauf, Notebooks in VS Code | 1 |
-| 01 | Wie Python tickt: Namen, Objekte, Referenzen | 1 |
-| 02 | Syntax im Schnelldurchlauf, mit Java-Vergleich | 1 |
-| 03 | Collections und Idiome | 1 |
+| 00 | Einstieg: Ablauf, Notebooks in VS Code, ein erstes Programm | 1 |
+| 01 | Grundlagen: Zahlen, Text, Wahrheitswerte, None, Operatoren | 1 |
+| 02 | Collections: list, tuple, dict, set | 1 |
+| 03 | Kontrollfluss und Idiome | 1 |
 | 04 | Funktionen | 1 |
 | 05 | Projektaufbau: Module, Pakete, uv, src-Layout | 2 |
 | 06 | Fehler, Kontextmanager, Debugging, Logging | 2 |
-| 07 | Typ-Hinweise und Werkzeuge | 2 |
-| 08 | OOP I: Klassen, Properties, Dunder-Methoden, Dataclasses | 2 |
+| 07 | Werkzeuge: ruff und Typprüfung | 2 |
+| 08 | Wie Python tickt, OOP I: Objekte und Referenzen, Klassen, Properties, Dataclasses | 2 |
 | 09 | OOP II: Vererbung, Protocol, Komposition | 2 |
 | 10 | Iteratoren, Generatoren, Dekoratoren | 3 |
 | 11 | Standardbibliothek: Dateien, JSON, Datum, argparse | 3 |
