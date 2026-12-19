@@ -22,6 +22,25 @@
 
 Ausnahme: Am letzten Tag zeigt ein Ausblick 1 bis 2 Anwendungen aus der Praxis nach Wunsch der Gruppe (Datenbanken, Datenanalyse, Excel, ...).
 
+## Aktueller Stand statt Geschichte
+
+- Der Kurs zeigt nur den aktuellen Stand: Python 3.15 und das Werkzeug, das die Community heute für eine Aufgabe nimmt. Veraltetes wird weder gezeigt noch als Alternative behandelt, auch nicht „früher machte man ...“.
+- Keine Versionsangaben, ab wann es ein Feature gibt („seit 3.10“), außer der Hinweis verhindert einen echten Fehler.
+- Material aus Büchern oder älteren Kursen wird vor der Übernahme auf diesen Stand gebracht oder weggelassen.
+- Werkzeug je Aufgabe (im Zweifel vor dem Schreiben den aktuellen Stand prüfen):
+
+| Aufgabe | Werkzeug | nicht mehr zeigen |
+| --- | --- | --- |
+| Projekt, Abhängigkeiten, Python-Version | uv | pip, venv, poetry, pyenv, `setup.py` |
+| Formatieren und Linten | ruff | black, isort, flake8, pylint |
+| Tests | pytest | unittest |
+| Klassen, die vor allem Daten halten | `dataclasses` | `namedtuple`, handgeschriebenes `__init__` |
+| Daten zur Laufzeit prüfen (JSON, Eingaben) | pydantic | `isinstance`-Ketten |
+| Pfade | `pathlib` | `os.path` |
+| Text formatieren | f-Strings | `%`, `str.format()` |
+| Typ-Hinweise | `list[int]`, `X \| None`, `def f[T]`, `type` | `typing.List`, `Optional`, `TypeVar` für einfache Fälle |
+| Zeitzonen | `zoneinfo` | pytz |
+
 ## Arbeitsweise
 
 - Notebooks nur in `loesungen/` bearbeiten; `notebooks/` wird mit `tools/make_exercises.py` daraus erzeugt. Lösungszellen tragen den Tag `solution`, Zellen mit absichtlichem Fehler den Tag `raises-exception`.
