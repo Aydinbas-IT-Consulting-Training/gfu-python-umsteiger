@@ -1,0 +1,52 @@
+<mxfile host="drawio">
+  <diagram id="ausfuehrung" name="Vom Quelltext zur Ausgabe">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Java -->
+        <mxCell id="jlabel" value="Java&lt;br&gt;&lt;span style=&quot;font-weight: normal; font-size: 14px;&quot;&gt;klassisch&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="15" width="80" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="jsrc" value="Main.java" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="90" y="20" width="190" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="jcls" value="Main.class&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot;&gt;Bytecode&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="420" y="12" width="200" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="jout" value="Ausgabe" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="780" y="20" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="je1" value="javac" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="jsrc" target="jcls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="je2" value="java (JVM)" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="jcls" target="jout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Python -->
+        <mxCell id="plabel" value="Python" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="120" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="psrc" value="main.py" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="90" y="120" width="190" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="prun" value="python&lt;br&gt;&lt;font face=&quot;Helvetica&quot; style=&quot;font-size: 14px;&quot;&gt;übersetzt in Bytecode&lt;br&gt;und führt ihn sofort aus&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="420" y="105" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pout" value="Ausgabe" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="780" y="120" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="pe1" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;fontSize=14;fontFamily=Menlo;fontColor=#333333;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="psrc" target="prun">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe2" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="prun" target="pout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Hinweis -->
+        <mxCell id="note" value="Python kennt keinen eigenen Build-Schritt: Weitergegeben wird der Quelltext, nicht der Bytecode." style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="195" width="890" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
