@@ -222,6 +222,13 @@ __marimo__/
 # Dateien, die in den Notebooks per %%writefile entstehen
 notebooks/*.py
 loesungen/*.py
+notebooks/*.csv
+loesungen/*.csv
+notebooks/*.xlsx
+loesungen/*.xlsx
+
+# Arbeitskopien der Coding-Agenten
+.claude/worktrees/
 
 # Foliensätze des Trainers liegen außerhalb des Repos
 *.pptx
