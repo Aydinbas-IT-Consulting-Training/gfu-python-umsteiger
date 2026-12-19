@@ -1,0 +1,4 @@
+passwort = Dein Passwort änderst du unter Konto > Sicherheit.
+rechnung = Deine Rechnungen findest du unter Konto > Rechnungen.
+lieferung = Den Stand deiner Lieferung siehst du unter Konto > Bestellungen.
+kündigen = Kündigen kannst du unter Konto > Vertrag.
