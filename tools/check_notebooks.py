@@ -75,7 +75,7 @@ EXPECTED_SHELL_FAILURES = {
         "c07-prices-run",
         "e95c09de",
     },
-    "11_standardbibliothek": {"c11-argparse-run"},
+    "11_standardbibliothek": {"c11-argparse-run", "0ddffcb1"},
 }
 HELPER = "check_helper"
 
