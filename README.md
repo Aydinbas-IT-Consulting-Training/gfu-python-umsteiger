@@ -33,26 +33,25 @@ Begleitbuch: Naomi Ceder, *The Quick Python Book*, 4. Auflage, Manning 2025. Zum
 | 03 | Kontrollfluss und Idiome | 1 |
 | 04 | Funktionen | 1 |
 | 05 | Projektaufbau: Module, Pakete, uv, src-Layout | 2 |
-| 06 | Fehler, Kontextmanager, Debugging, Logging | 2 |
-| 07 | Werkzeuge: ruff und Typprüfung | 2 |
-| 08 | Wie Python tickt, OOP I: Objekte und Referenzen, Klassen, Properties, Dataclasses | 2 |
-| 09 | OOP II: Vererbung, Protocol, Komposition | 2 |
+| 06 | Fehler und Ausnahmen, Kontextmanager, Debugger, Logging | 2 |
+| 07 | Werkzeuge: ruff und ty | 2 |
+| 08 | Objekte und Klassen: Namen und Referenzen, Klassen, Properties, Dataclasses | 2 |
+| 09 | Vererbung und Protocol, Komposition | 2 |
 | 10 | Iteratoren, Generatoren, Dekoratoren | 3 |
 | 11 | Standardbibliothek: Dateien, JSON, Datum, argparse | 3 |
 | 12 | Testen mit pytest | 3 |
-| P | Projektblock: ein kleines Kommandozeilen-Werkzeug | 3 |
-| 13 | Ausblick in die Praxis nach Wunsch der Gruppe | 3 |
+| P | Projektblock: den supportbot ausbauen ([Aufgaben](projekt/projektblock.md)) | 3 |
+| 13 | Ausblick: Daten mit pandas, SQLite und Excel | 3 |
 | 14 | Abschluss: Glossar Java → Python, nächste Schritte | 3 |
 
-Die Notebooks entstehen nach und nach; die Tabelle zeigt den Plan.
-
-Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Minuten gelöst ist. Lösungen liegen im Ordner `loesungen/`.
+Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Minuten gelöst ist. Lösungen liegen im Ordner `loesungen/`. Durch den Kurs zieht sich ein Projekt, der `supportbot`: Ab Notebook 05 baut ihn jedes Notebook um einen Schritt aus, im Projektblock an Tag 3 erweiterst du ihn selbst (Ordner `projekt/`).
 
 ## Ordner
 
 ```
 notebooks/   Notebooks für Teilnehmende, Übungen leer
 loesungen/   dieselben Notebooks mit Lösungen
+projekt/     Kursprojekt supportbot: ein fertiger Stand je Schritt, Aufgaben und Lösung des Projektblocks
 assets/      Grafiken der Notebooks (draw.io-Quelle und PNG)
 tools/       Hilfsskripte für die Pflege des Materials
 ```
