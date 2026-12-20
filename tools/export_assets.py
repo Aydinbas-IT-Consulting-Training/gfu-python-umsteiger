@@ -8,8 +8,8 @@ Aufruf: ``uv run python tools/export_assets.py``
 
 Braucht die draw.io-Desktop-App (https://www.drawio.com). Mit ``--all`` werden
 alle Grafiken neu exportiert, mit ``--check`` wird nichts geschrieben: das Skript
-meldet fehlende PNGs und Grafiken, die kein Notebook in ``loesungen/`` einbindet,
-und endet dann mit Code 1.
+meldet fehlende PNGs und Grafiken, die weder ein Notebook in ``loesungen/`` noch
+``tests/README.md`` einbindet, und endet dann mit Code 1.
 """
 
 import argparse
@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 SOLUTIONS_DIR = ROOT / "loesungen"
+GUIDES = [ROOT / "tests" / "README.md"]  # section 12 is a folder, not a notebook
 MAC_APP = Path("/Applications/draw.io.app/Contents/MacOS/draw.io")
 
 
@@ -39,9 +40,8 @@ def stale(source: Path) -> bool:
 
 
 def check(sources: list[Path]) -> list[str]:
-    notebooks = "".join(
-        path.read_text(encoding="utf-8") for path in SOLUTIONS_DIR.glob("*.ipynb")
-    )
+    documents = [*SOLUTIONS_DIR.glob("*.ipynb"), *GUIDES]
+    notebooks = "".join(path.read_text(encoding="utf-8") for path in documents)
     problems = []
     for source in sources:
         target = source.with_suffix(".png")

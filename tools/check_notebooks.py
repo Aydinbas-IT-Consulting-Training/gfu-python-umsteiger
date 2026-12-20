@@ -76,12 +76,6 @@ EXPECTED_SHELL_FAILURES = {
         "e95c09de",
     },
     "11_standardbibliothek": {"c11-argparse-run"},
-    "12_pytest": {
-        "c12-collect-broken-run",
-        "c12-fail-run",
-        "c12-fever-broken-run",
-        "c12-quiz-run",
-    },
 }
 HELPER = "check_helper"
 

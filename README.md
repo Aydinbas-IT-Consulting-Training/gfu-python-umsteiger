@@ -45,7 +45,7 @@ winget install --id Microsoft.VCRedist.2015+.arm64 -e
 | 09 | Vererbung und Protocol, Komposition | 2 |
 | 10 | Iteratoren, Generatoren, Dekoratoren | 3 |
 | 11 | Standardbibliothek: Dateien, JSON, Datum, argparse | 3 |
-| 12 | Testen mit pytest | 3 |
+| 12 | Testen mit pytest, im Terminal und in VS Code (kein Notebook: [tests/README.md](tests/README.md)) | 3 |
 | P | Projektblock: den supportbot ausbauen ([Aufgaben](projekt/projektblock.md)) | 3 |
 | 13 | Ausblick: Daten mit pandas, SQLite und Excel | 3 |
 | 14 | Abschluss: Glossar Java → Python, nächste Schritte | 3 |
@@ -57,6 +57,8 @@ Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Min
 ```
 notebooks/   Notebooks für Teilnehmende, Übungen leer
 loesungen/   dieselben Notebooks mit Lösungen
+src/         Paket weather, der Code, den Teil 12 testet
+tests/       Teil 12: Tests mit pytest, Anleitung in tests/README.md
 cheatsheets/ Kurzreferenzen zum Nachschlagen, etwa uv
 projekt/     Kursprojekt supportbot: ein fertiger Stand je Schritt, Aufgaben und Lösung des Projektblocks
 assets/      Grafiken der Notebooks (draw.io-Quelle und PNG)
@@ -76,6 +78,7 @@ uv run python tools/make_exercises.py            # notebooks/ aus loesungen/ erz
 uv run python tools/make_exercises.py --check    # prüfen, ob notebooks/ aktuell ist
 uv run python tools/duration.py                  # geschätzte Dauer je Notebook gegen den Zeitplan
 uv run python tools/export_assets.py             # Grafiken in assets/ nach PNG exportieren
+uv run pytest                                    # Tests in tests/ (Teil 12)
 ```
 
 Die Grafiken liegen als draw.io-Quelle in `assets/` (`<Notebook-Nr>_<thema>.drawio`), daneben die

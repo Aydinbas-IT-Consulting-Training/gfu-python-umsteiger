@@ -130,7 +130,7 @@ wheels = [
 [[package]]
 name = "gfu-python-umsteiger"
 version = "0.1.0"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "ipykernel" },
     { name = "pytest" },
@@ -150,7 +150,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "ipykernel", specifier = ">=6.29" },
-    { name = "pytest", specifier = ">=8.3" },
+    { name = "pytest", specifier = ">=9.0" },
     { name = "tzdata", specifier = ">=2025.2" },
 ]
 

@@ -11,7 +11,7 @@ uv sync
 uv run pytest
 ```
 
-`uv run pytest` meldet `19 passed`.
+`uv run pytest` meldet `19 passed`. Wie ihr Tests schreibt und in VS Code startet, steht in `tests/README.md` im Kursordner (Teil 12).
 
 Muss-Aufgaben braucht jedes Paar, Soll-Aufgaben schafft ihr meist, Kann-Aufgaben sind für schnelle Paare. Zu jeder Aufgabe gibt es Hinweise in drei Stufen; klappt die erste nicht, nehmt die nächste.
 

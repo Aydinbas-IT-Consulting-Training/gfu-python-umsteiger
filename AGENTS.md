@@ -56,7 +56,11 @@ Ausnahme: Am letzten Tag zeigt ein Ausblick 1 bis 2 Anwendungen aus der Praxis n
   uv run python tools/duration.py
   uv run python tools/export_assets.py && uv run python tools/export_assets.py --check
   uv run ruff format tools && uv run ruff check tools
+  uv run pytest
+  uv run ruff check src tests && uv run ruff format --check src tests
   ```
+
+- Ausnahme Teil 12 (pytest): kein Notebook, sondern ein echtes Projekt im Kursordner, weil Tests in Dateien stehen und so laufen sollen wie im Beruf, mit dem Test-Explorer von VS Code. Code unter Test im Paket `src/weather/` (von `uv sync` installiert), Tests in `tests/`, Anleitung `tests/README.md` (Deutsch, Stil wie die Notebooks). Nur `test_*.py` wird gesammelt (`testpaths` in `pyproject.toml`); Startdateien der Kurzübungen heißen `exercise_*.py`, Lösungen `solution_*.py`, absichtlich rote Tests `demo_failures.py`. Jede pytest-Ausgabe in der Anleitung stammt aus einem echten Lauf. `tools/duration.py` zählt die Anleitung als Modul 12. Datei- und Ordnernamen dort Englisch.
 
 - Die Lösungs-Notebooks in `loesungen/` enthalten ihre Ausgaben (`check_notebooks.py --save`, lokale Pfade ersetzt); `notebooks/` enthält keine Ausgaben. Große Ausgaben (Bilder, lange Tabellen) vermeiden, damit das Repo klein bleibt.
 - Code-Zellen laufen möglichst für sich allein, in beliebiger Reihenfolge: Eine Zelle legt die Namen, die sie braucht, selbst an, statt sie aus einem früheren Abschnitt oder einer Übung zu holen. Ausnahmen: die direkt vorige Zelle, wenn sie dasselbe Beispiel fortsetzt, und Zellen, die genau diese Abhängigkeit zeigen (Zustand im Kernel). Dabei nicht ganze Beispiele wiederholen; lieber kleinere eigene Werte.

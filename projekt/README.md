@@ -2,7 +2,7 @@
 
 `supportbot` ist ein kleiner Support-Bot für die Kommandozeile. Er beantwortet Fragen nach festen Regeln: Kommt ein Stichwort wie `passwort` in der Frage vor, gibt er die passende Antwort aus. Er braucht kein Netz, kein Sprachmodell und keinen Schlüssel.
 
-Du legst das Projekt in Notebook 05 selbst an. Ab Notebook 06 baut der optionale Abschnitt „Kursprojekt“ am Ende jedes Notebooks den Bot um einen Schritt aus, mit dem Thema des Notebooks. Für jeden Schritt liegt hier ein fertiger Stand als eigenes uv-Projekt. Hast du einen Schritt ausgelassen, machst du mit dem Stand davor weiter; der Projektblock an Tag 3 beginnt mit `schritt_12`.
+Du legst das Projekt in Notebook 05 selbst an. Ab Notebook 06 baut der optionale Abschnitt „Kursprojekt“ am Ende jedes Notebooks (in Teil 12 am Ende von `tests/README.md`) den Bot um einen Schritt aus, mit dem Thema des Notebooks. Für jeden Schritt liegt hier ein fertiger Stand als eigenes uv-Projekt. Hast du einen Schritt ausgelassen, machst du mit dem Stand davor weiter; der Projektblock an Tag 3 beginnt mit `schritt_12`.
 
 ## Einen Stand starten (Windows, PowerShell)
 
@@ -37,6 +37,6 @@ uv run supportbot chat
 | `schritt_09` | 09 Vererbung und Protocol | Antwortquellen hinter dem Protocol `AnswerSource`: `DictSource`, `FileSource`, die erste, die klappt, gewinnt |
 | `schritt_10` | 10 Iteratoren, Generatoren, Dekoratoren | Generator `questions()` für ein Gespräch bis `tschüss`, Dekorator `logged` |
 | `schritt_11` | 11 Standardbibliothek | Antworten aus `answers.json` mit `pathlib` und `json`, Unterbefehle `ask` und `chat` mit `argparse` |
-| `schritt_12` | 12 pytest | Tests mit Fixtures, `parametrize`, `pytest.raises` und `tmp_path`; Startstand des Projektblocks |
+| `schritt_12` | 12 pytest (`tests/README.md`) | Tests mit Fixtures, `parametrize`, `pytest.raises` und `tmp_path`; Startstand des Projektblocks |
 | `projektblock.md` | Projektblock (Tag 3) | die Aufgaben des Projektblocks |
 | `loesung_projektblock` | Projektblock (Tag 3) | eine mögliche Lösung: Unterbefehle `list` und `stats`, Zählung in `chat`, neue Antworten, Tests |
