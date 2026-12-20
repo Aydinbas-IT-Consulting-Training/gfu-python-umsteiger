@@ -5,6 +5,8 @@
 - Zielgruppe: Menschen, die bereits programmieren, überwiegend in Java, und Python für ihre Arbeit brauchen. Das Vorwissen in Python reicht von keinem bis zu etwas; einzelne kommen aus Datenbanken und Skripten (SQL, Shell).
 - Tempo normal bis schnell: Grundlagen im Schnelldurchlauf über den Vergleich mit Java, Tiefe bei dem, was in Python anders ist (Namen, Objekte und Referenzen, Idiome, Projektaufbau, Objektorientierung, Tests).
 - Dauer: 3 Tage, je 09:00 bis 16:00 mit 1 h Mittagspause, online. Der Kern passt in rund 330 Minuten pro Tag; was nicht hineinpasst, ist optionale Vertiefung (Tag `optional`).
+- Themenauswahl: Ein Thema kommt hinein, wenn Python-Code es im Alltag nutzt (gemessen, etwa mit der Code-Suche auf GitHub), nicht weil Java es hat oder Java-Leute es erwarten.
+- Die Teilnehmenden sind erfahrene Programmierer: Was sie nach einem Hinweis selbst nachschlagen können, bleibt ein Hinweis oder optional. Keine Kernzeit für Teilnehmende, die Teile verpasst haben; das Material ist zum Nacharbeiten vollständig.
 - Ziel: Nach dem Kurs setzen die Teilnehmenden kleine Projekte selbstständig um, inklusive Projektaufbau mit uv, Modulen, Paketen und Tests.
 - Übungen: nach jedem Abschnitt eine Kurzübung (Aha-Moment statt Drill, selten mehr als 2 bis 3 Zeilen; Formate wechseln: vorhersagen, Traceback lesen, Fehler finden, Zeilen ordnen, Java-Code übersetzen). Dazu ein Kursprojekt: Aufbau an Tag 2, Projektblock an Tag 3 (Ordner `project/`).
 - Präsentation: Die Teilnehmenden arbeiten in Jupyter-Notebooks in VS Code, der Trainer zeigt dasselbe Notebook. Keine Voilà-Ansicht, keine Folien aus den Notebooks.
