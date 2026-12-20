@@ -39,7 +39,7 @@ Alle Befehle startest du im Terminal von VS Code im Kursordner (*Terminal → Ne
 | `exercise_*.py` | Startdateien der Kurzübungen |
 | `solution_*.py` | Lösungen der Kurzübungen |
 
-pytest sammelt nur Dateien `test_*.py`. `demo_failures.py`, `exercise_*.py` und `solution_*.py` heißen absichtlich anders: Ein einfaches `uv run pytest` bleibt grün, und du startest sie, indem du die Datei angibst.
+pytest sammelt nur Dateien `test_*.py` und `*_test.py`. `demo_failures.py`, `exercise_*.py` und `solution_*.py` heißen absichtlich anders: Ein einfaches `uv run pytest` bleibt grün, und du startest sie, indem du die Datei angibst.
 
 ## 1. Ein erster Test
 
