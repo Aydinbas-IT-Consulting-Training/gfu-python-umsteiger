@@ -229,6 +229,9 @@ solutions/*.xlsx
 notebooks/*.txt
 solutions/*.txt
 
+# Log-Dateien der Vertiefung logging-loguru
+logging-loguru/logs/
+
 # Arbeitskopien der Coding-Agenten
 .claude/worktrees/
 

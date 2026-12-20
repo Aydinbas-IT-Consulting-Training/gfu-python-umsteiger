@@ -43,6 +43,7 @@ Ausnahme: Am letzten Tag zeigt ein Ausblick 1 bis 2 Anwendungen aus der Praxis n
 | Text formatieren | f-Strings | `%`, `str.format()` |
 | Typ-Hinweise | `list[int]`, `X \| None`, `def f[T]`, `type` | `typing.List`, `Optional`, `TypeVar` für einfache Fälle |
 | Zeitzonen | `zoneinfo` | pytz |
+| Logging in Anwendungen (Vertiefung; Notebook 06 lehrt `logging`) | loguru | eigene Handler- und Formatter-Klassen |
 
 ## Arbeitsweise
 
@@ -61,6 +62,8 @@ Ausnahme: Am letzten Tag zeigt ein Ausblick 1 bis 2 Anwendungen aus der Praxis n
   ```
 
 - Ausnahme Teil 12 (pytest): kein Notebook, sondern ein echtes Projekt im Kursordner, weil Tests in Dateien stehen und so laufen sollen wie im Beruf, mit dem Test-Explorer von VS Code. Code unter Test im Paket `src/weather/` (von `uv sync` installiert), Tests in `tests/`, Anleitung `tests/README.md` (Deutsch, Stil wie die Notebooks). Nur `test_*.py` wird gesammelt (`testpaths` in `pyproject.toml`); Startdateien der Kurzübungen heißen `exercise_*.py`, Lösungen `solution_*.py`, absichtlich rote Tests `demo_failures.py`. Jede pytest-Ausgabe in der Anleitung stammt aus einem echten Lauf. `tools/duration.py` zählt die Anleitung als Modul 12. Datei- und Ordnernamen dort Englisch.
+
+- Ebenso kein Notebook: die optionale Vertiefung `logging-loguru/` (Logging-Einstellungen gelten je Prozess und verhalten sich im Kernel anders). Nummerierte Skripte `NN_*.py`, Paket `shop/`, `exercise_*.py`, `solution_*.py`, Tests `test_*.py` mit `conftest.py`, Anleitung `logging-loguru/README.md`. Gestartet aus dem Kursordner, Tests mit Pfad (`uv run pytest logging-loguru/test_orders.py`); `testpaths` sammelt den Ordner nicht. Log-Dateien landen in `logging-loguru/logs/` (gitignored). Jede Ausgabe in der Anleitung stammt aus einem echten Lauf. `tools/duration.py` zählt den Ordner nicht.
 
 - Die Lösungs-Notebooks in `solutions/` enthalten ihre Ausgaben (`check_notebooks.py --save`, lokale Pfade ersetzt); `notebooks/` enthält keine Ausgaben. Große Ausgaben (Bilder, lange Tabellen) vermeiden, damit das Repo klein bleibt.
 - Code-Zellen laufen möglichst für sich allein, in beliebiger Reihenfolge: Eine Zelle legt die Namen, die sie braucht, selbst an, statt sie aus einem früheren Abschnitt oder einer Übung zu holen. Ausnahmen: die direkt vorige Zelle, wenn sie dasselbe Beispiel fortsetzt, und Zellen, die genau diese Abhängigkeit zeigen (Zustand im Kernel). Dabei nicht ganze Beispiele wiederholen; lieber kleinere eigene Werte.

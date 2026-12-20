@@ -49,20 +49,22 @@ winget install --id Microsoft.VCRedist.2015+.arm64 -e
 | P | Projektblock: den supportbot ausbauen ([Aufgaben](project/block.md)) | 3 |
 | 13 | Ausblick: Daten mit pandas, SQLite und Excel | 3 |
 | 14 | Abschluss: Glossar Java → Python, nächste Schritte | 3 |
+| V | Vertiefung (optional): Logging mit loguru (kein Notebook: [logging-loguru/README.md](logging-loguru/README.md)) | nach 06 |
 
 Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Minuten gelöst ist. Lösungen liegen im Ordner `solutions/`. Durch den Kurs zieht sich ein Projekt, der `supportbot`: Ab Notebook 05 baut ihn jedes Notebook um einen Schritt aus, im Projektblock an Tag 3 erweiterst du ihn selbst (Ordner `project/`).
 
 ## Ordner
 
 ```
-notebooks/   Notebooks für Teilnehmende, Übungen leer
-solutions/   dieselben Notebooks mit Lösungen
-src/         Paket weather, der Code, den Teil 12 testet
-tests/       Teil 12: Tests mit pytest, Anleitung in tests/README.md
-cheatsheets/ Kurzreferenzen zum Nachschlagen, etwa uv
-project/     Kursprojekt supportbot: ein fertiger Stand je Schritt, Aufgaben und Lösung des Projektblocks
-assets/      Grafiken der Notebooks (draw.io-Quelle und PNG)
-tools/       Hilfsskripte für die Pflege des Materials
+notebooks/       Notebooks für Teilnehmende, Übungen leer
+solutions/       dieselben Notebooks mit Lösungen
+src/             Paket weather, der Code, den Teil 12 testet
+tests/           Teil 12: Tests mit pytest, Anleitung in tests/README.md
+cheatsheets/     Kurzreferenzen zum Nachschlagen, etwa uv
+logging-loguru/  Vertiefung (optional): Logging mit loguru, Skripte und Anleitung
+project/         Kursprojekt supportbot: ein fertiger Stand je Schritt, Aufgaben und Lösung des Projektblocks
+assets/          Grafiken der Notebooks (draw.io-Quelle und PNG)
+tools/           Hilfsskripte für die Pflege des Materials
 ```
 
 ## Material pflegen
