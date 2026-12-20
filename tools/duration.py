@@ -15,7 +15,10 @@ Zellen mit dem Tag ``optional`` zählen als Vertiefung, nicht zum Kern.
 Modul 12 ist kein Notebook, sondern ``tests/README.md``. Dort zählt jeder
 Absatz wie eine Markdown-Zelle und jeder Codeblock außer ``text`` (Ausgaben)
 wie eine Code-Zelle; Abschnitte mit "(optional)" in der Überschrift zählen
-als Vertiefung.
+als Vertiefung. Die Beispiele stehen in Testdateien: Startet ein Codeblock
+eine Datei ``tests/test_NN_*.py`` oder ``tests/demo_failures.py`` zum ersten
+Mal, zählt die Datei zusätzlich wie eine Code-Zelle: Ihre Tests sind Vorlagen
+eines Musters, der Trainer erklärt eines davon.
 
 Aufruf: ``uv run python tools/duration.py``
 """
@@ -31,6 +34,8 @@ TESTS_GUIDE = ROOT / "tests" / "README.md"
 TESTS_MODULE = "12"
 OPTIONAL_TAG = "optional"
 FENCE = re.compile(r"^```(\w*)\n.*?^```\n", re.DOTALL | re.MULTILINE)
+DEMO_FILE = re.compile(r"tests/((?:test_\d\d_\w+|demo_failures)\.py)")
+TEST_FUNCTION = re.compile(r"^\s*def test_", re.MULTILINE)
 
 # Zeitfenster der Notebooks im Kursplan (Notebook 00), in Minuten. Tagesabschluss
 # (je 15) und Projektblock (90, Ordner project/) sind keine Notebooks.
@@ -107,10 +112,21 @@ def guide_blocks(text: str) -> list[tuple[str, str]]:
     return blocks
 
 
+def demo_minutes(path: Path) -> float:
+    """Minutes to walk through a demo test file.
+
+    The tests in a demo file are blueprints of one pattern: the trainer explains
+    one of them and the rest show the pattern. So a file counts like one code
+    cell, whatever the number of its tests.
+    """
+    return MINUTES_PER_CODE_CELL if TEST_FUNCTION.search(path.read_text()) else 0
+
+
 def guide_minutes(path: Path) -> tuple[float, float]:
     """Returns core and optional minutes of a Markdown guide like tests/README.md."""
     core = optional = 0.0
     in_task = in_optional = False
+    shown: set[str] = set()
     for kind, source in guide_blocks(path.read_text(encoding="utf-8")):
         if kind == "markdown":
             if source.lstrip().startswith("#"):
@@ -121,6 +137,10 @@ def guide_minutes(path: Path) -> tuple[float, float]:
             minutes = 0  # output, or code inside the task's minutes
         else:
             minutes = MINUTES_PER_CODE_CELL
+            for name in DEMO_FILE.findall(source):
+                if name not in shown:
+                    shown.add(name)
+                    minutes += demo_minutes(path.parent / name)
         if in_optional:
             optional += minutes
         else:

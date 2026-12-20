@@ -33,6 +33,8 @@ module-name = "weather"
 # Only the course tests: the project states in project/ have their own tests and
 # share the package name supportbot.
 testpaths = ["tests"]
+strict_markers = true
+markers = ["slow: takes long, deselect with -m \"not slow\""]
 
 [tool.ruff]
 line-length = 88

@@ -1,3 +1,5 @@
+"""Fixtures provide test data; a test asks for one by naming it as a parameter."""
+
 import pytest
 
 from weather.temperature import daily_range, is_frost
@@ -27,6 +29,11 @@ def test_query(connection):
     print("test uses", connection)
 
 
-# stations comes from conftest.py in this folder
-def test_three_stations(stations):
-    assert len(stations) == 3
+@pytest.fixture
+def cold_readings(readings) -> list[float]:
+    # a fixture can ask for another fixture, like a test
+    return [value - 15 for value in readings]
+
+
+def test_cold_readings(cold_readings):
+    assert any(is_frost(value) for value in cold_readings)

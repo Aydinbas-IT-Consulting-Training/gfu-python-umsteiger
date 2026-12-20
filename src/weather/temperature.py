@@ -20,3 +20,7 @@ def daily_range(readings: list[float]) -> float:
 def read_readings(path: Path) -> list[float]:
     lines = path.read_text(encoding="utf-8").splitlines()
     return [float(line) for line in lines if line.strip()]
+
+
+def print_summary(readings: list[float]) -> None:
+    print(f"{len(readings)} readings, from {min(readings)} to {max(readings)}")
