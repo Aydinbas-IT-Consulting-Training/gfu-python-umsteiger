@@ -162,12 +162,12 @@ uv run python logging-loguru/02_sinks.py
 ```
 
 ```text
-21:54:08 | INFO     | __main__:ship:31 - Bestellung 1 versendet
-21:54:08 | INFO     | __main__:ship:31 - Bestellung 2 versendet
-21:54:08 | WARNING  | __main__:ship:29 - Bestellung 3 wartet auf Ware
-21:54:08 | INFO     | __main__:ship:31 - Bestellung 4 versendet
-21:54:08 | INFO     | __main__:ship:31 - Bestellung 5 versendet
-21:54:08 | WARNING  | __main__:ship:29 - Bestellung 6 wartet auf Ware
+21:54:08 | INFO     | __main__:ship:30 - Bestellung 1 versendet
+21:54:08 | INFO     | __main__:ship:30 - Bestellung 2 versendet
+21:54:08 | WARNING  | __main__:ship:28 - Bestellung 3 wartet auf Ware
+21:54:08 | INFO     | __main__:ship:30 - Bestellung 4 versendet
+21:54:08 | INFO     | __main__:ship:30 - Bestellung 5 versendet
+21:54:08 | WARNING  | __main__:ship:28 - Bestellung 6 wartet auf Ware
 Dateien in logs:
   shop.2026-12-20_21-54-08_666208.log.zip
   shop.2026-12-20_21-54-08_668494.log.zip
