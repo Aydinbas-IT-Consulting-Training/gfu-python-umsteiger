@@ -109,7 +109,11 @@ def clean_text(text: str) -> str:
     """Entfernt die Marken und ersetzt Pfade dieses Rechners (Benutzernamen)."""
     lines = text.splitlines(keepends=True)
     text = "".join(line for line in lines if not line.startswith(MARKER))
-    return text.replace(str(ROOT), "<Kursordner>").replace(str(Path.home()), "~")
+    # IPython writes the home folder as "~" in tracebacks: hide that form too.
+    root_from_home = str(ROOT).replace(str(Path.home()), "~", 1)
+    for root in (str(ROOT), root_from_home):
+        text = text.replace(root, "<Kursordner>")
+    return text.replace(str(Path.home()), "~")
 
 
 def merge_streams(outputs: list) -> list:
