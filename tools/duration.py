@@ -119,7 +119,8 @@ def demo_minutes(path: Path) -> float:
     one of them and the rest show the pattern. So a file counts like one code
     cell, whatever the number of its tests.
     """
-    return MINUTES_PER_CODE_CELL if TEST_FUNCTION.search(path.read_text()) else 0
+    source = path.read_text(encoding="utf-8")
+    return MINUTES_PER_CODE_CELL if TEST_FUNCTION.search(source) else 0
 
 
 def guide_minutes(path: Path) -> tuple[float, float]:
