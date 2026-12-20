@@ -28,10 +28,10 @@ class AnswerFileError(Exception):
 def load_answers(path: Path) -> list[Answer]:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        raise AnswerFileError(f"{path} fehlt")
+    except FileNotFoundError as error:
+        raise AnswerFileError(f"{path} fehlt") from error
     except json.JSONDecodeError as error:
-        raise AnswerFileError(f"{path}: kein gültiges JSON ({error})")
+        raise AnswerFileError(f"{path}: kein gültiges JSON ({error})") from error
     return [Answer(keyword, reply) for keyword, reply in data.items()]
 
 

@@ -15,10 +15,10 @@ def load_answers(filename: str) -> dict[str, str]:
             for line in file:
                 keyword, reply = line.split("=")
                 answers[keyword.strip()] = reply.strip()
-    except FileNotFoundError:
-        raise AnswerFileError(f"{filename} fehlt")
-    except ValueError:
-        raise AnswerFileError(f"{filename}: kaputte Zeile {line.strip()!r}")
+    except FileNotFoundError as error:
+        raise AnswerFileError(f"{filename} fehlt") from error
+    except ValueError as error:
+        raise AnswerFileError(f"{filename}: kaputte Zeile {line.strip()!r}") from error
     return answers
 
 
