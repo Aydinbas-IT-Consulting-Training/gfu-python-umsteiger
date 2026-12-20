@@ -23,6 +23,12 @@ Begleitbuch: Naomi Ceder, *The Quick Python Book*, 4. Auflage, Manning 2025. Zum
    uv installiert dabei Python 3.15 (siehe `.python-version`) und alle Pakete in den Ordner `.venv`.
 4. Ein Notebook aus `notebooks/` öffnen und oben rechts den Kernel `.venv` auswählen.
 
+Auf einem Windows-Rechner mit ARM-Prozessor (etwa Snapdragon) startet der Typprüfer ty erst, wenn die Visual-C++-Laufzeit installiert ist:
+
+```powershell
+winget install --id Microsoft.VCRedist.2015+.arm64 -e
+```
+
 ## Inhalt
 
 | Nr. | Notebook | Tag |
