@@ -18,7 +18,6 @@ logger.add(
     rotation="500 B",
     retention=3,
     compression="zip",
-    encoding="utf-8",
 )
 logger.add(LOG_DIR / "shop.jsonl", level="WARNING", serialize=True)
 

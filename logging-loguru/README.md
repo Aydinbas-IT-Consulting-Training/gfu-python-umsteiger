@@ -147,13 +147,12 @@ logger.add(
     rotation="500 B",
     retention=3,
     compression="zip",
-    encoding="utf-8",
 )
 logger.add(LOG_DIR / "shop.jsonl", level="WARNING", serialize=True)
 ```
 
 - **Konsole:** `sys.stderr` ab `INFO`. Im Format stehen Felder in geschweiften Klammern: `{time:HH:mm:ss}` die Uhrzeit, `{level: <8}` die Stufe links ausgerichtet auf 8 Zeichen, `{name}:{function}:{line}` Modul, Funktion und Zeile, `{message}` die Meldung.
-- **Datei:** Ein `Path` oder Text als Sink schreibt in diese Datei; fehlende Ordner legt loguru an. Die Datei bekommt alles ab `DEBUG`. `rotation` beginnt eine neue Datei, sobald die alte 500 Byte erreicht, im Betrieb eher `"10 MB"` oder `"00:00"` für jeden Tag um Mitternacht. `retention=3` behält drei alte Dateien und löscht ältere, `"14 days"` behielte sie nach Alter. `compression="zip"` packt jede alte Datei. `encoding="utf-8"` ist bei loguru ohnehin der Standard.
+- **Datei:** Ein `Path` oder Text als Sink schreibt in diese Datei; fehlende Ordner legt loguru an. Die Datei bekommt alles ab `DEBUG`. `rotation` beginnt eine neue Datei, sobald die alte 500 Byte erreicht, im Betrieb eher `"10 MB"` oder `"00:00"` für jeden Tag um Mitternacht. `retention=3` behält drei alte Dateien und löscht ältere, `"14 days"` behielte sie nach Alter. `compression="zip"` packt jede alte Datei. Die Datei ist in UTF-8 kodiert, auch unter Windows.
 - **JSON:** `serialize=True` schreibt jede Meldung als eine Zeile JSON mit allen Feldern, für Werkzeuge, die Logs sammeln und durchsuchen.
 
 Danach listet das Skript den Ordner `logs` und liest den letzten JSON-Eintrag mit `json` (Notebook 11). Zweiter Lauf:
