@@ -13,7 +13,12 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync
-      - run: uv run python tools/check_notebooks.py
+      - run: uv run python tools/check_notebooks.py --save
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: loesungen-windows
+          path: loesungen/*.ipynb
       - name: Project tests
         shell: pwsh
         run: |
