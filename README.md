@@ -44,7 +44,7 @@ winget install --id Microsoft.VCRedist.2015+.arm64 -e
 | 08 | Objekte und Klassen: Namen und Referenzen, Klassen, Properties, Dataclasses | 2 |
 | 09 | Vererbung und Protocol, Komposition | 2 |
 | 10 | Iteratoren, Generatoren, Dekoratoren | 3 |
-| 11 | Standardbibliothek: Dateien, JSON, Datum, argparse | 3 |
+| 11 | Standardbibliothek: Dateien, JSON, Datum, re, argparse | 3 |
 | 12 | Testen mit pytest, im Terminal und in VS Code (kein Notebook: [tests/README.md](tests/README.md)) | 3 |
 | P | Projektblock: den supportbot ausbauen ([Aufgaben](project/block.md)) | 3 |
 | 13 | Ausblick: Daten mit pandas, SQLite und Excel | 3 |
