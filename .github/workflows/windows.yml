@@ -1,0 +1,23 @@
+# Runs every solution notebook on Windows, like the course machines.
+name: Notebooks unter Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  notebooks:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - run: uv sync
+      - run: uv run python tools/check_notebooks.py
+      - name: Project tests
+        shell: pwsh
+        run: |
+          Get-ChildItem projekt -Directory | ForEach-Object {
+            uv run --directory $_.FullName pytest -q
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
