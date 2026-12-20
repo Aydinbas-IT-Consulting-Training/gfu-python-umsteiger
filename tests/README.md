@@ -86,16 +86,16 @@ uv run pytest -q tests/demo_failures.py
 
 ```text
 FFFF                                                                     [100%]
-=================================== FAILURES ===================================
-_______________________________ test_daily_range _______________________________
+================================== FAILURES ===================================
+______________________________ test_daily_range _______________________________
 
     def test_daily_range():
 >       assert daily_range([12.3, 18.1, 9.7]) == 8.4
 E       assert 8.400000000000002 == 8.4
 E        +  where 8.400000000000002 = daily_range([12.3, 18.1, 9.7])
 
-tests/demo_failures.py:6: AssertionError
-__________________________________ test_list ___________________________________
+tests\demo_failures.py:6: AssertionError
+__________________________________ test_list __________________________________
 
     def test_list():
 >       assert sorted([18.1, 9.7, 12.3]) == [9.7, 12.3, 18.0]
@@ -104,8 +104,8 @@ E
 E         At index 2 diff: 18.1 != 18.0
 E         Use -v to get more diff
 
-tests/demo_failures.py:10: AssertionError
-__________________________________ test_dict ___________________________________
+tests\demo_failures.py:10: AssertionError
+__________________________________ test_dict __________________________________
 
     def test_dict():
         stations = {"Berlin": 2, "Hamburg": 1, "Munich": 4}
@@ -117,8 +117,8 @@ E         Differing items:
 E         {'Hamburg': 1} != {'Hamburg': 3}
 E         Use -v to get more diff
 
-tests/demo_failures.py:15: AssertionError
-_________________________________ test_message _________________________________
+tests\demo_failures.py:15: AssertionError
+________________________________ test_message _________________________________
 
     def test_message():
         readings = []
@@ -126,13 +126,13 @@ _________________________________ test_message _________________________________
 E       AssertionError: the station sent no readings
 E       assert []
 
-tests/demo_failures.py:20: AssertionError
-=========================== short test summary info ============================
+tests\demo_failures.py:20: AssertionError
+=========================== short test summary info ===========================
 FAILED tests/demo_failures.py::test_daily_range - assert 8.400000000000002 ==...
 FAILED tests/demo_failures.py::test_list - assert [9.7, 12.3, 18.1] == [9.7, ...
 FAILED tests/demo_failures.py::test_dict - AssertionError: assert {'Berlin': ...
 FAILED tests/demo_failures.py::test_message - AssertionError: the station sen...
-4 failed in 0.02s
+4 failed in 0.04s
 ```
 
 - `>` markiert die Zeile, `E` die Werte. Bei Listen nennt pytest den ersten abweichenden Index, bei dicts nur die abweichenden Einträge.
@@ -175,24 +175,24 @@ Ohne Argumente startet `uv run pytest` alle Tests unter `testpaths`, so steht es
 ![Das uv-Projekt supportbot mit pyproject.toml, dem Paket src/supportbot mit __init__.py und answers.py und dem Ordner tests mit test_answers.py. uv run pytest durchsucht den Projektordner nach Dateien test_*.py und *_test.py, sammelt darin die Funktionen, deren Name mit test beginnt, führt sie aus und meldet das Ergebnis, zwei Punkte für zwei bestandene Tests. Die Testdatei importiert das Paket mit from supportbot.answers import answer.](../assets/12_sammeln.png)
 
 ```powershell
-uv run pytest
+uv run pytest --no-header
 ```
 
 ```text
-============================= test session starts ==============================
+============================= test session starts =============================
 collected 38 items
 
-tests/test_01_assert.py ....                                             [ 10%]
-tests/test_02_approx.py ...                                              [ 18%]
-tests/test_03_raises.py ...                                              [ 26%]
-tests/test_04_classes.py ....                                            [ 36%]
-tests/test_05_fixtures.py ....                                           [ 47%]
-tests/test_05_shared_fixtures.py ...                                     [ 55%]
-tests/test_06_parametrize.py ..........                                  [ 81%]
-tests/test_07_builtin_fixtures.py ...                                    [ 89%]
-tests/test_08_markers.py ssx.                                            [100%]
+tests\test_01_assert.py ....                                             [ 10%]
+tests\test_02_approx.py ...                                              [ 18%]
+tests\test_03_raises.py ...                                              [ 26%]
+tests\test_04_classes.py ....                                            [ 36%]
+tests\test_05_fixtures.py ....                                           [ 47%]
+tests\test_05_shared_fixtures.py ...                                     [ 55%]
+tests\test_06_parametrize.py ..........                                  [ 81%]
+tests\test_07_builtin_fixtures.py ...                                    [ 89%]
+tests\test_08_markers.py ssx.                                            [100%]
 
-=================== 35 passed, 2 skipped, 1 xfailed in 0.04s ===================
+================== 35 passed, 2 skipped, 1 xfailed in 0.08s ===================
 ```
 
 `s` und `x` in der letzten Zeile erklärt Abschnitt 9. Die wichtigsten Aufrufe:
@@ -435,10 +435,10 @@ uv run pytest -q -rsx tests/test_08_markers.py
 ```text
 ssx.                                                                     [100%]
 =========================== short test summary info ============================
-SKIPPED [1] tests/test_08_markers.py:11: station Munich is offline
-SKIPPED [1] tests/test_08_markers.py:16: online tests are off
+SKIPPED [1] tests\test_08_markers.py:11: station Munich is offline
+SKIPPED [1] tests\test_08_markers.py:16: online tests are off
 XFAIL tests/test_08_markers.py::test_empty_day_has_no_range - empty days are not handled yet
-1 passed, 2 skipped, 1 xfailed in 0.02s
+1 passed, 2 skipped, 1 xfailed in 0.05s
 ```
 
 ## Kursprojekt: Tests für den supportbot (optional)
@@ -498,14 +498,14 @@ uv run -q --directory project/step_12 pytest --no-header
 ```
 
 ```text
-============================= test session starts ==============================
+============================= test session starts =============================
 collected 19 items
 
-tests/test_answers.py .........                                          [ 47%]
-tests/test_chat.py .....                                                 [ 73%]
-tests/test_sources.py .....                                              [100%]
+tests\test_answers.py .........                                          [ 47%]
+tests\test_chat.py .....                                                 [ 73%]
+tests\test_sources.py .....                                              [100%]
 
-============================== 19 passed in 0.03s ==============================
+============================= 19 passed in 0.03s ==============================
 ```
 
 19 Tests in drei Dateien, alle bestanden; deine Zahl kann abweichen. Ideen zum Weiterbauen: ein Test, der festhält, dass `Lieferadresse` nicht zum Stichwort `lieferung` passt, die Grenze der Stichwortsuche; oder ein Test für `main()` mit `capsys`.
