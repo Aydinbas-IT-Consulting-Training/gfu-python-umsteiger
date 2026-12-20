@@ -1,6 +1,6 @@
 # supportbot: Lösung des Projektblocks
 
-Eine mögliche Lösung der Pflicht- und Soll-Aufgaben des Projektblocks, aufgebaut auf `schritt_12`:
+Eine mögliche Lösung der Pflicht- und Soll-Aufgaben des Projektblocks, aufgebaut auf `step_12`:
 
 - `list` gibt alle Stichwörter sortiert aus (`keywords()` in `answers.py`).
 - `answers.json` beantwortet zusätzlich Fragen zu `app` und `support`.

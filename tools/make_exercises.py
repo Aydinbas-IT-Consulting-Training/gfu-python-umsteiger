@@ -6,7 +6,7 @@ alle Ausgaben werden entfernt.
 Aufruf: ``uv run python tools/make_exercises.py``
 
 Mit ``--check`` wird nichts geschrieben: das Skript meldet Notebooks in
-``notebooks/``, die von ihrer Quelle in ``loesungen/`` abweichen (etwa weil
+``notebooks/``, die von ihrer Quelle in ``solutions/`` abweichen (etwa weil
 jemand ``notebooks/`` direkt bearbeitet hat), und endet dann mit Code 1.
 """
 
@@ -17,7 +17,7 @@ from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parent.parent
-SOLUTIONS_DIR = ROOT / "loesungen"
+SOLUTIONS_DIR = ROOT / "solutions"
 EXERCISES_DIR = ROOT / "notebooks"
 PLACEHOLDER = "# Deine Lösung\n"
 
@@ -44,11 +44,11 @@ def out_of_sync() -> list[str]:
             continue
         expected = nbformat.writes(strip_solutions(nbformat.read(source, as_version=4)))
         if target.read_text(encoding="utf-8").rstrip("\n") != expected.rstrip("\n"):
-            problems.append(f"{target.name}: weicht von loesungen/ ab")
+            problems.append(f"{target.name}: weicht von solutions/ ab")
     source_names = {source.name for source in sources}
     for target in sorted(EXERCISES_DIR.glob("*.ipynb")):
         if target.name not in source_names:
-            problems.append(f"{target.name}: hat keine Quelle in loesungen/")
+            problems.append(f"{target.name}: hat keine Quelle in solutions/")
     return problems
 
 
@@ -64,9 +64,9 @@ def main() -> None:
         for problem in problems:
             print(problem)
         if problems:
-            print("Bearbeite loesungen/ und erzeuge notebooks/ neu.")
+            print("Bearbeite solutions/ und erzeuge notebooks/ neu.")
             sys.exit(1)
-        print("notebooks/ passt zu loesungen/")
+        print("notebooks/ passt zu solutions/")
         return
 
     EXERCISES_DIR.mkdir(exist_ok=True)

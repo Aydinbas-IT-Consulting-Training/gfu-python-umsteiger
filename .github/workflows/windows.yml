@@ -19,12 +19,12 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: loesungen-windows
-          path: loesungen/*.ipynb
+          name: solutions-windows
+          path: solutions/*.ipynb
       - name: Project tests
         shell: pwsh
         run: |
-          Get-ChildItem projekt -Directory | ForEach-Object {
+          Get-ChildItem project -Directory | ForEach-Object {
             uv run --directory $_.FullName pytest -q
             if ($LASTEXITCODE -ne 0) { exit 1 }
           }

@@ -26,14 +26,14 @@ from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parent.parent
-SOLUTIONS_DIR = ROOT / "loesungen"
+SOLUTIONS_DIR = ROOT / "solutions"
 TESTS_GUIDE = ROOT / "tests" / "README.md"
 TESTS_MODULE = "12"
 OPTIONAL_TAG = "optional"
 FENCE = re.compile(r"^```(\w*)\n.*?^```\n", re.DOTALL | re.MULTILINE)
 
 # Zeitfenster der Notebooks im Kursplan (Notebook 00), in Minuten. Tagesabschluss
-# (je 15) und Projektblock (90, Ordner projekt/) sind keine Notebooks.
+# (je 15) und Projektblock (90, Ordner project/) sind keine Notebooks.
 SLOTS = {
     "00": 45,
     "01": 55,

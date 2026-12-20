@@ -576,16 +576,16 @@ Typischer Fehler: die Datei mit `Path("readings.txt")` neben den Tests anlegen. 
 
 ## Kursprojekt: Tests für den supportbot (optional)
 
-Schritt 12 des Kursprojekts ändert nichts am Bot, nur an seinen Tests. Im Stand `schritt_11` prüft der Test für eine fehlende Datei mit `try`, `except` und `else`, kein Test liest eine echte JSON-Datei, und jede Frage an `answer()` hat einen eigenen Test. Jetzt kommen die Werkzeuge aus diesem Teil dazu:
+Schritt 12 des Kursprojekts ändert nichts am Bot, nur an seinen Tests. Im Stand `step_11` prüft der Test für eine fehlende Datei mit `try`, `except` und `else`, kein Test liest eine echte JSON-Datei, und jede Frage an `answer()` hat einen eigenen Test. Jetzt kommen die Werkzeuge aus diesem Teil dazu:
 
 - `tests/conftest.py` mit den Fixtures `answers` (Beispiel-Antworten) und `answers_file` (eine `answers.json` in `tmp_path`)
 - `pytest.raises` mit `match` für eine fehlende Datei und für kaputtes JSON
 - `parametrize` für die Fragen an `answer()` und die Zeilen für `questions()`
 - zwei Tests für `load_first()`: die Datei gewinnt, und ohne funktionierende Quelle bleibt die Liste leer
 
-Dazu kommt `chatlog.txt` mit 16 Fragen aus einem simulierten Chat, Material für den Projektblock. Mit `schritt_12` beginnt der Projektblock an Tag 3.
+Dazu kommt `chatlog.txt` mit 16 Fragen aus einem simulierten Chat, Material für den Projektblock. Mit `step_12` beginnt der Projektblock an Tag 3.
 
-**Aufgabe (20 Minuten).** Arbeite in deinem Projekt `supportbot` weiter. Hast du Schritt 11 ausgelassen, kopiere `projekt/schritt_11` wie in `projekt/README.md` beschrieben.
+**Aufgabe (20 Minuten).** Arbeite in deinem Projekt `supportbot` weiter. Hast du Schritt 11 ausgelassen, kopiere `project/step_11` wie in `project/README.md` beschrieben.
 
 1. Ersetze den Test mit `try`/`except` aus Schritt 06 durch `pytest.raises`.
 2. Schreib einen Test für kaputtes JSON in `tmp_path`.
@@ -599,7 +599,7 @@ uv run pytest
 Ergebnis: pytest meldet nur bestandene Tests, im Referenzstand `19 passed`, und im Projektordner entsteht keine neue Datei.
 
 <details>
-<summary>Lösung (Stand projekt/schritt_12), Auszug aus tests</summary>
+<summary>Lösung (Stand <code>project/step_12</code>)</summary>
 
 `answers_file` in `tests/conftest.py` fordert selbst die Fixture `tmp_path` an, über einen Parameter wie ein Test:
 
@@ -624,10 +624,10 @@ def test_broken_json_raises_answer_file_error(tmp_path):
 
 </details>
 
-Die Tests des Referenzstands startest du aus dem Kursordner mit `--directory`, wie in Notebook 08. Beim ersten Lauf legt uv in `projekt/schritt_12` eine eigene `.venv` an, das dauert einen Moment:
+Die Tests des Referenzstands startest du aus dem Kursordner mit `--directory`, wie in Notebook 08. Beim ersten Lauf legt uv in `project/step_12` eine eigene `.venv` an, das dauert einen Moment:
 
 ```powershell
-uv run -q --directory projekt/schritt_12 pytest --no-header
+uv run -q --directory project/step_12 pytest --no-header
 ```
 
 ```text
@@ -657,4 +657,4 @@ Zum Nachlesen: *The Quick Python Book* behandelt pytest nicht. Die Dokumentation
 
 ## Als Nächstes
 
-Im Projektblock baust du den supportbot ab `projekt/schritt_12` aus und sicherst ihn mit eigenen Tests; die Aufgaben stehen in [projekt/projektblock.md](../projekt/projektblock.md). Danach zeigt Notebook 13 einen Ausblick auf Anwendungen aus der Praxis.
+Im Projektblock baust du den supportbot ab `project/step_12` aus und sicherst ihn mit eigenen Tests; die Aufgaben stehen in [project/block.md](../project/block.md). Danach zeigt Notebook 13 einen Ausblick auf Anwendungen aus der Praxis.

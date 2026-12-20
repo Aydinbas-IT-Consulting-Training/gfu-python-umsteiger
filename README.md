@@ -46,35 +46,35 @@ winget install --id Microsoft.VCRedist.2015+.arm64 -e
 | 10 | Iteratoren, Generatoren, Dekoratoren | 3 |
 | 11 | Standardbibliothek: Dateien, JSON, Datum, argparse | 3 |
 | 12 | Testen mit pytest, im Terminal und in VS Code (kein Notebook: [tests/README.md](tests/README.md)) | 3 |
-| P | Projektblock: den supportbot ausbauen ([Aufgaben](projekt/projektblock.md)) | 3 |
+| P | Projektblock: den supportbot ausbauen ([Aufgaben](project/block.md)) | 3 |
 | 13 | Ausblick: Daten mit pandas, SQLite und Excel | 3 |
 | 14 | Abschluss: Glossar Java → Python, nächste Schritte | 3 |
 
-Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Minuten gelöst ist. Lösungen liegen im Ordner `loesungen/`. Durch den Kurs zieht sich ein Projekt, der `supportbot`: Ab Notebook 05 baut ihn jedes Notebook um einen Schritt aus, im Projektblock an Tag 3 erweiterst du ihn selbst (Ordner `projekt/`).
+Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Minuten gelöst ist. Lösungen liegen im Ordner `solutions/`. Durch den Kurs zieht sich ein Projekt, der `supportbot`: Ab Notebook 05 baut ihn jedes Notebook um einen Schritt aus, im Projektblock an Tag 3 erweiterst du ihn selbst (Ordner `project/`).
 
 ## Ordner
 
 ```
 notebooks/   Notebooks für Teilnehmende, Übungen leer
-loesungen/   dieselben Notebooks mit Lösungen
+solutions/   dieselben Notebooks mit Lösungen
 src/         Paket weather, der Code, den Teil 12 testet
 tests/       Teil 12: Tests mit pytest, Anleitung in tests/README.md
 cheatsheets/ Kurzreferenzen zum Nachschlagen, etwa uv
-projekt/     Kursprojekt supportbot: ein fertiger Stand je Schritt, Aufgaben und Lösung des Projektblocks
+project/     Kursprojekt supportbot: ein fertiger Stand je Schritt, Aufgaben und Lösung des Projektblocks
 assets/      Grafiken der Notebooks (draw.io-Quelle und PNG)
 tools/       Hilfsskripte für die Pflege des Materials
 ```
 
 ## Material pflegen
 
-Die Notebooks in `loesungen/` sind die Quelle; `notebooks/` wird daraus erzeugt und nie
+Die Notebooks in `solutions/` sind die Quelle; `notebooks/` wird daraus erzeugt und nie
 direkt bearbeitet. Lösungszellen tragen den Tag `solution`, Zellen mit absichtlichem Fehler
 den Tag `raises-exception`, optionale Vertiefung den Tag `optional`.
 
 ```bash
-uv run python tools/lint_notebooks.py            # Code in loesungen/ formatieren und prüfen (ruff)
+uv run python tools/lint_notebooks.py            # Code in solutions/ formatieren und prüfen (ruff)
 uv run python tools/check_notebooks.py           # alle Lösungen ausführen
-uv run python tools/make_exercises.py            # notebooks/ aus loesungen/ erzeugen
+uv run python tools/make_exercises.py            # notebooks/ aus solutions/ erzeugen
 uv run python tools/make_exercises.py --check    # prüfen, ob notebooks/ aktuell ist
 uv run python tools/duration.py                  # geschätzte Dauer je Notebook gegen den Zeitplan
 uv run python tools/export_assets.py             # Grafiken in assets/ nach PNG exportieren

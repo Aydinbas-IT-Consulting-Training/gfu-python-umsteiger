@@ -221,13 +221,13 @@ __marimo__/
 
 # Dateien, die in den Notebooks per %%writefile entstehen
 notebooks/*.py
-loesungen/*.py
+solutions/*.py
 notebooks/*.csv
-loesungen/*.csv
+solutions/*.csv
 notebooks/*.xlsx
-loesungen/*.xlsx
+solutions/*.xlsx
 notebooks/*.txt
-loesungen/*.txt
+solutions/*.txt
 
 # Arbeitskopien der Coding-Agenten
 .claude/worktrees/

@@ -1,11 +1,11 @@
 # Projektblock: den supportbot ausbauen
 
-90 Minuten zu zweit. Eine Person tippt, die andere liest mit und denkt voraus; nach jeder Phase wechselt ihr. Start ist der Stand `schritt_12`, außer euer eigenes Projekt ist auf demselben Stand.
+90 Minuten zu zweit. Eine Person tippt, die andere liest mit und denkt voraus; nach jeder Phase wechselt ihr. Start ist der Stand `step_12`, außer euer eigenes Projekt ist auf demselben Stand.
 
 Kopieren und einrichten, wie in [README.md](README.md) beschrieben:
 
 ```powershell
-Copy-Item -Recurse <Kursordner>\projekt\schritt_12 ~\supportbot
+Copy-Item -Recurse <Kursordner>\project\step_12 ~\supportbot
 cd ~\supportbot
 uv sync
 uv run pytest
@@ -110,7 +110,7 @@ Kein Code vorgegeben, nur die Anforderung: Der Unterbefehl `stats <log>` wertet 
 
 ## 4. Besprechung (15 Minuten)
 
-Eine mögliche Lösung liegt in `projekt/loesung_projektblock`. Vergleicht sie mit eurer: Was hättet ihr anders gemacht, und warum?
+Eine mögliche Lösung liegt in `project/block_solution`. Vergleicht sie mit eurer: Was hättet ihr anders gemacht, und warum?
 
 - Die Suche nach Teiltexten findet `lieferung` nicht in `Lieferadresse`. Wie ließe sich das verbessern?
 - Wohin gehört die Suche nach dem Stichwort: in `Answer`, nach `stats.py` oder nach `answers.py`?

@@ -6,7 +6,7 @@
 - Tempo normal bis schnell: Grundlagen im Schnelldurchlauf über den Vergleich mit Java, Tiefe bei dem, was in Python anders ist (Namen, Objekte und Referenzen, Idiome, Projektaufbau, Objektorientierung, Tests).
 - Dauer: 3 Tage, je 09:00 bis 16:00 mit 1 h Mittagspause, online. Der Kern passt in rund 330 Minuten pro Tag; was nicht hineinpasst, ist optionale Vertiefung (Tag `optional`).
 - Ziel: Nach dem Kurs setzen die Teilnehmenden kleine Projekte selbstständig um, inklusive Projektaufbau mit uv, Modulen, Paketen und Tests.
-- Übungen: nach jedem Abschnitt eine Kurzübung (Aha-Moment statt Drill, selten mehr als 2 bis 3 Zeilen; Formate wechseln: vorhersagen, Traceback lesen, Fehler finden, Zeilen ordnen, Java-Code übersetzen). Dazu ein Kursprojekt: Aufbau an Tag 2, Projektblock an Tag 3 (Ordner `projekt/`).
+- Übungen: nach jedem Abschnitt eine Kurzübung (Aha-Moment statt Drill, selten mehr als 2 bis 3 Zeilen; Formate wechseln: vorhersagen, Traceback lesen, Fehler finden, Zeilen ordnen, Java-Code übersetzen). Dazu ein Kursprojekt: Aufbau an Tag 2, Projektblock an Tag 3 (Ordner `project/`).
 - Präsentation: Die Teilnehmenden arbeiten in Jupyter-Notebooks in VS Code, der Trainer zeigt dasselbe Notebook. Keine Voilà-Ansicht, keine Folien aus den Notebooks.
 - Rechner: Windows mit vorinstalliertem VS Code und uv. Befehle und Pfade müssen unter Windows (PowerShell) funktionieren.
 - Sprache: Text Deutsch mit „du“; Code, Namen und Kommentare Englisch. Kein Anbietername in Notebooks und Kursinhalten (die README darf die Schulung nennen).
@@ -46,7 +46,7 @@ Ausnahme: Am letzten Tag zeigt ein Ausblick 1 bis 2 Anwendungen aus der Praxis n
 
 ## Arbeitsweise
 
-- Notebooks nur in `loesungen/` bearbeiten; `notebooks/` wird mit `tools/make_exercises.py` daraus erzeugt. Lösungszellen tragen den Tag `solution`, Zellen mit absichtlichem Fehler den Tag `raises-exception`.
+- Notebooks nur in `solutions/` bearbeiten; `notebooks/` wird mit `tools/make_exercises.py` daraus erzeugt. Lösungszellen tragen den Tag `solution`, Zellen mit absichtlichem Fehler den Tag `raises-exception`.
 - Vor jedem Commit:
 
   ```bash
@@ -62,7 +62,7 @@ Ausnahme: Am letzten Tag zeigt ein Ausblick 1 bis 2 Anwendungen aus der Praxis n
 
 - Ausnahme Teil 12 (pytest): kein Notebook, sondern ein echtes Projekt im Kursordner, weil Tests in Dateien stehen und so laufen sollen wie im Beruf, mit dem Test-Explorer von VS Code. Code unter Test im Paket `src/weather/` (von `uv sync` installiert), Tests in `tests/`, Anleitung `tests/README.md` (Deutsch, Stil wie die Notebooks). Nur `test_*.py` wird gesammelt (`testpaths` in `pyproject.toml`); Startdateien der Kurzübungen heißen `exercise_*.py`, Lösungen `solution_*.py`, absichtlich rote Tests `demo_failures.py`. Jede pytest-Ausgabe in der Anleitung stammt aus einem echten Lauf. `tools/duration.py` zählt die Anleitung als Modul 12. Datei- und Ordnernamen dort Englisch.
 
-- Die Lösungs-Notebooks in `loesungen/` enthalten ihre Ausgaben (`check_notebooks.py --save`, lokale Pfade ersetzt); `notebooks/` enthält keine Ausgaben. Große Ausgaben (Bilder, lange Tabellen) vermeiden, damit das Repo klein bleibt.
+- Die Lösungs-Notebooks in `solutions/` enthalten ihre Ausgaben (`check_notebooks.py --save`, lokale Pfade ersetzt); `notebooks/` enthält keine Ausgaben. Große Ausgaben (Bilder, lange Tabellen) vermeiden, damit das Repo klein bleibt.
 - Code-Zellen laufen möglichst für sich allein, in beliebiger Reihenfolge: Eine Zelle legt die Namen, die sie braucht, selbst an, statt sie aus einem früheren Abschnitt oder einer Übung zu holen. Ausnahmen: die direkt vorige Zelle, wenn sie dasselbe Beispiel fortsetzt, und Zellen, die genau diese Abhängigkeit zeigen (Zustand im Kernel). Dabei nicht ganze Beispiele wiederholen; lieber kleinere eigene Werte.
 - Jede Zahl und jede Ausgabe im Text wurde im Notebook ausgeführt; jede Vorhersage-Aufgabe wurde im Interpreter geprüft.
 - Beispiele und Text sind eigene Arbeit: keine Codebeispiele aus Büchern, keine kundenspezifischen Beispiele.
