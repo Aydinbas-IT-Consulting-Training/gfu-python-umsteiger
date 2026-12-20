@@ -8,7 +8,7 @@ Tests stehen in Dateien, deshalb ist dieser Teil kein Notebook: Der Kursordner i
 
 1. Ein erster Test
 2. Wenn ein Test fehlschlägt
-3. Tests auswählen, im Terminal und in VS Code
+3. Tests auswählen
 4. Ausnahmen prüfen
 5. Tests in Klassen gruppieren
 6. Fixtures
@@ -252,7 +252,7 @@ uv run pytest -v --no-header tests/test_04_classes.py
 ```
 
 ```text
-============================= test session starts ==============================
+============================= test session starts =============================
 collecting ... collected 4 items
 
 tests/test_04_classes.py::TestToFahrenheit::test_freezing_point PASSED   [ 25%]
@@ -260,7 +260,7 @@ tests/test_04_classes.py::TestToFahrenheit::test_below_absolute_zero PASSED [ 50
 tests/test_04_classes.py::TestReadings::test_daily_range PASSED          [ 75%]
 tests/test_04_classes.py::TestReadings::test_has_frost PASSED            [100%]
 
-============================== 4 passed in 0.01s ===============================
+============================== 4 passed in 0.01s ==============================
 ```
 
 Die Kennung bekommt die Klasse als Teil, `datei::Klasse::methode`; `uv run pytest tests/test_04_classes.py::TestReadings` startet alle Tests einer Klasse. Im Test Explorer erscheint die Klasse als eigene Ebene.
@@ -345,7 +345,7 @@ uv run pytest -v --no-header tests/test_06_parametrize.py
 ```
 
 ```text
-============================= test session starts ==============================
+============================= test session starts =============================
 collecting ... collected 10 items
 
 tests/test_06_parametrize.py::test_to_fahrenheit[0-32] PASSED            [ 10%]
@@ -359,7 +359,7 @@ tests/test_06_parametrize.py::test_low_is_frost_high_is_not[5--5] PASSED [ 80%]
 tests/test_06_parametrize.py::test_low_is_frost_high_is_not[10--10] PASSED [ 90%]
 tests/test_06_parametrize.py::test_low_is_frost_high_is_not[10--5] PASSED [100%]
 
-============================== 10 passed in 0.01s ==============================
+============================= 10 passed in 0.01s ==============================
 ```
 
 Aus drei Funktionen werden zehn Tests. In eckigen Klammern hängt pytest die Werte oder den Namen des Falls an. Schlägt ein Fall fehl, laufen die anderen trotzdem, und der Bericht nennt den Fall.
@@ -434,7 +434,7 @@ uv run pytest -q -rsx tests/test_08_markers.py
 
 ```text
 ssx.                                                                     [100%]
-=========================== short test summary info ============================
+=========================== short test summary info ===========================
 SKIPPED [1] tests\test_08_markers.py:11: station Munich is offline
 SKIPPED [1] tests\test_08_markers.py:16: online tests are off
 XFAIL tests/test_08_markers.py::test_empty_day_has_no_range - empty days are not handled yet
