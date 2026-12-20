@@ -51,7 +51,7 @@ Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Min
 ```
 notebooks/   Notebooks für Teilnehmende, Übungen leer
 loesungen/   dieselben Notebooks mit Lösungen
-spickzettel/ Kurzreferenzen zum Nachschlagen, etwa uv
+cheatsheets/ Kurzreferenzen zum Nachschlagen, etwa uv
 projekt/     Kursprojekt supportbot: ein fertiger Stand je Schritt, Aufgaben und Lösung des Projektblocks
 assets/      Grafiken der Notebooks (draw.io-Quelle und PNG)
 tools/       Hilfsskripte für die Pflege des Materials
