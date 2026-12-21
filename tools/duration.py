@@ -12,7 +12,8 @@ Modell (Minuten):
 - ein Schritt des Kursprojekts: die Minuten aus "**Aufgabe (15 Minuten)",
   samt dem Text in derselben Zelle
 Fragen der Teilnehmenden sind nicht enthalten; die Fenster lassen Raum dafür.
-Zellen mit dem Tag ``optional`` zählen als Vertiefung, nicht zum Kern.
+Zellen mit dem Tag ``optional`` und Abschnitte, deren ``##``-Überschrift auf
+"(optional)" endet, zählen als Vertiefung, nicht zum Kern.
 
 Modul 12 ist kein Notebook, sondern ``tests/README.md``. Dort zählt jeder
 Absatz wie eine Markdown-Zelle und jeder Codeblock außer ``text`` (Ausgaben)
@@ -41,7 +42,7 @@ TEST_FUNCTION = re.compile(r"^\s*def test_", re.MULTILINE)
 
 # Zeitfenster der Notebooks im Kursplan (Notebook 00), in Minuten. Tagesabschluss
 # (je 15) ist kein Notebook. 06 und 08 bis 12 enthalten je 15 Minuten Kursprojekt.
-# Tag 2 endet in 09 nach Abschnitt 5; der Rest von 09 beginnt Tag 3.
+# Tag 2 endet in 09 nach Abschnitt 5; Tag 3 beginnt mit 09, Abschnitte 6 und 7.
 SLOTS = {
     "00": 45,
     "01": 55,
@@ -89,14 +90,16 @@ def cell_minutes(cell: nbformat.NotebookNode) -> float:
 def notebook_minutes(path: Path) -> tuple[float, float]:
     """Returns core and optional minutes of a notebook."""
     core = optional = 0.0
-    in_task = False
+    in_task = in_optional = False
     for cell in nbformat.read(path, as_version=4).cells:
         minutes = cell_minutes(cell)
         if cell.cell_type == "markdown":
+            if cell.source.startswith("## "):
+                in_optional = cell.source.splitlines()[0].endswith("(optional)")
             in_task = cell.source.lstrip().startswith(TASK_MARKER)
         elif in_task:
             minutes = 0  # code of a task is inside the task's minutes
-        if OPTIONAL_TAG in cell.metadata.get("tags", []):
+        if in_optional or OPTIONAL_TAG in cell.metadata.get("tags", []):
             optional += minutes
         else:
             core += minutes
