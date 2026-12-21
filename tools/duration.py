@@ -9,6 +9,8 @@ Modell (Minuten):
 - 1 pro Code-Zelle (Vorführen und Ausgabe besprechen)
 - eine Kurzübung: die Minuten aus der Überschrift ("(5 Minuten)"), sonst 3;
   ihre Lösungszellen zählen nicht extra
+- ein Schritt des Kursprojekts: die Minuten aus "**Aufgabe (15 Minuten)",
+  samt dem Text in derselben Zelle
 Fragen der Teilnehmenden sind nicht enthalten; die Fenster lassen Raum dafür.
 Zellen mit dem Tag ``optional`` zählen als Vertiefung, nicht zum Kern.
 
@@ -38,7 +40,8 @@ DEMO_FILE = re.compile(r"tests/((?:test_\d\d_\w+|demo_failures)\.py)")
 TEST_FUNCTION = re.compile(r"^\s*def test_", re.MULTILINE)
 
 # Zeitfenster der Notebooks im Kursplan (Notebook 00), in Minuten. Tagesabschluss
-# (je 15) und Projektblock (90, Ordner project/) sind keine Notebooks.
+# (je 15) ist kein Notebook. 06 und 08 bis 12 enthalten je 15 Minuten Kursprojekt.
+# Tag 2 endet in 09 nach Abschnitt 5; der Rest von 09 beginnt Tag 3.
 SLOTS = {
     "00": 45,
     "01": 55,
@@ -46,13 +49,13 @@ SLOTS = {
     "03": 60,
     "04": 70,
     "05": 60,
-    "06": 60,
+    "06": 75,
     "07": 25,
-    "08": 85,
-    "09": 75,
-    "10": 65,
-    "11": 55,
-    "12": 55,
+    "08": 100,
+    "09": 90,
+    "10": 80,
+    "11": 70,
+    "12": 70,
     "13": 35,
     "14": 30,
 }
@@ -61,9 +64,12 @@ EXPLANATION_FACTOR = 1.3
 MINUTES_PER_CODE_CELL = 1
 MINUTES_PER_TASK = 3
 TASK_MARKER = "**Kurzübung"
+PROJECT_TASK = re.compile(r"^\*\*Aufgabe \((\d+) Minuten\)", re.MULTILINE)
 
 
 def markdown_minutes(source: str) -> float:
+    if project_task := PROJECT_TASK.search(source):
+        return int(project_task.group(1))
     if source.lstrip().startswith(TASK_MARKER):
         stated = re.search(r"\((\d+) Minuten\)", source)
         return int(stated.group(1)) if stated else MINUTES_PER_TASK

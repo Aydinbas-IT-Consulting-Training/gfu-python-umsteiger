@@ -1,6 +1,6 @@
-# supportbot: Lösung des Projektblocks
+# supportbot: Lösung zum Weiterbauen
 
-Eine mögliche Lösung der Pflicht- und Soll-Aufgaben des Projektblocks, aufgebaut auf `step_12`:
+Eine mögliche Lösung der Aufgaben 1 bis 4 aus `../next_steps.md`, aufgebaut auf `step_12`:
 
 - `list` gibt alle Stichwörter sortiert aus (`keywords()` in `answers.py`).
 - `answers.json` beantwortet zusätzlich Fragen zu `app` und `support`.

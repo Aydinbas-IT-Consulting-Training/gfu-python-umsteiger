@@ -441,34 +441,56 @@ XFAIL tests/test_08_markers.py::test_empty_day_has_no_range - empty days are not
 1 passed, 2 skipped, 1 xfailed in 0.05s
 ```
 
-## Kursprojekt: Tests für den supportbot (optional)
+## Kursprojekt: Tests für den supportbot
 
-Schritt 12 des Kursprojekts ändert nichts am Bot, nur an seinen Tests. Im Stand `step_11` prüft der Test für eine fehlende Datei mit `try`, `except` und `else`, kein Test liest eine echte JSON-Datei, und jede Frage an `answer()` hat einen eigenen Test. Jetzt kommen die Werkzeuge aus diesem Teil dazu:
+Der letzte Schritt ändert nichts am Bot, nur an seinen Tests. Bisher prüft der Test für eine fehlende Datei mit `try`, `except` und `else`, kein Test liest eine JSON-Datei, und jede Frage an `answer()` hat einen eigenen Test. Das schreibst du mit den Werkzeugen aus diesem Teil neu.
 
-- `tests/conftest.py` mit den Fixtures `answers` (Beispiel-Antworten) und `answers_file` (eine `answers.json` in `tmp_path`)
-- `pytest.raises` mit `match` für eine fehlende Datei und für kaputtes JSON
-- `parametrize` für die Fragen an `answer()` und die Zeilen für `questions()`
-- zwei Tests für `load_first()`: die Datei gewinnt, und ohne funktionierende Quelle bleibt die Liste leer
+**Aufgabe (15 Minuten).** Arbeite in deinem Projekt `supportbot` in `tests/test_answers.py` weiter. Fehlt dir der Stand aus Notebook 11, kopiere `project/step_11` wie in `project/README.md` beschrieben.
 
-Dazu kommt `chatlog.txt` mit 16 Fragen aus einem simulierten Chat, Material für den Projektblock. Mit `step_12` beginnt der Projektblock an Tag 3.
-
-**Aufgabe (20 Minuten).** Arbeite in deinem Projekt `supportbot` weiter. Hast du Schritt 11 ausgelassen, kopiere `project/step_11` wie in `project/README.md` beschrieben.
-
-1. Ersetze den Test mit `try`/`except` aus Schritt 06 durch `pytest.raises`.
-2. Schreib einen Test für kaputtes JSON in `tmp_path`.
-3. Fasse die Fragen an `answer()` in einem parametrisierten Test zusammen; die Beispiel-Antworten liefert eine Fixture in `tests/conftest.py`.
+1. Ersetze den Test mit `try`/`except` durch `pytest.raises`.
+2. Schreib einen Test für kaputtes JSON: eine Datei in `tmp_path`, etwa mit dem Inhalt `{"passwort": "Konto",}`.
+3. Fasse die Fragen an `answer()` in einem parametrisierten Test zusammen.
 4. Starte die Tests im Terminal im Projektordner:
 
 ```powershell
 uv run pytest
 ```
 
-Ergebnis: pytest meldet nur bestandene Tests, im Referenzstand `19 passed`, und im Projektordner entsteht keine neue Datei.
+Ergebnis: pytest meldet nur bestandene Tests, und im Projektordner entsteht keine neue Datei.
 
 <details>
 <summary>Lösung (Stand <code>project/step_12</code>)</summary>
 
-`answers_file` in `tests/conftest.py` fordert selbst die Fixture `tmp_path` an, über einen Parameter wie ein Test:
+In `tests/test_answers.py`; die Beispiel-Antworten kommen hier aus einer Fixture `answers`, die Liste `SAMPLE` tut es genauso:
+
+```python
+@pytest.mark.parametrize(
+    "question, expected",
+    [
+        ("Wie ändere ich mein Passwort?", "Konto > Sicherheit"),
+        ("PASSWORT vergessen", "Konto > Sicherheit"),
+        ("Wo ist die Rechnung vom Mai?", "Konto > Rechnungen"),
+        ("Wie wird das Wetter?", "Dazu weiß ich noch nichts."),
+        ("", "Dazu weiß ich noch nichts."),
+    ],
+)
+def test_answer(answers, question, expected):
+    assert answer(question, answers) == expected
+
+
+def test_missing_file_raises_answer_file_error(tmp_path):
+    with pytest.raises(AnswerFileError, match="fehlt"):
+        load_answers(tmp_path / "does_not_exist.json")
+
+
+def test_broken_json_raises_answer_file_error(tmp_path):
+    path = tmp_path / "answers.json"
+    path.write_text('{"passwort": "Konto",}', encoding="utf-8")
+    with pytest.raises(AnswerFileError, match="kein gültiges JSON"):
+        load_answers(path)
+```
+
+Der Referenzstand geht weiter als die Aufgabe: `tests/conftest.py` stellt die Fixtures für alle Testdateien bereit. `answers_file` fordert selbst die Fixture `tmp_path` an, über einen Parameter wie ein Test:
 
 ```python
 @pytest.fixture
@@ -479,17 +501,9 @@ def answers_file(tmp_path) -> Path:
     return path
 ```
 
-In `tests/test_answers.py`:
-
-```python
-def test_broken_json_raises_answer_file_error(tmp_path):
-    path = tmp_path / "answers.json"
-    path.write_text('{"passwort": "Konto",}', encoding="utf-8")
-    with pytest.raises(AnswerFileError, match="kein gültiges JSON"):
-        load_answers(path)
-```
-
 </details>
+
+### Der Referenzstand (optional)
 
 Die Tests des Referenzstands startest du aus dem Kursordner mit `--directory`, wie in Notebook 08. Beim ersten Lauf legt uv in `project/step_12` eine eigene `.venv` an, das dauert einen Moment:
 
@@ -534,4 +548,4 @@ Zum Nachlesen: Die Dokumentation von pytest beginnt mit „Get Started“ und er
 
 ## Als Nächstes
 
-Im Projektblock baust du den supportbot ab `project/step_12` aus und sicherst ihn mit eigenen Tests; die Aufgaben stehen in [project/block.md](../project/block.md). Danach zeigt Notebook 13 einen Ausblick auf Anwendungen aus der Praxis.
+Notebook 13 zeigt einen Ausblick auf Anwendungen aus der Praxis. Der supportbot ist jetzt ein kleines Kommandozeilen-Werkzeug mit Tests; Aufgaben zum Weiterbauen stehen in [project/next_steps.md](../project/next_steps.md).
