@@ -4,9 +4,9 @@
 
 In Notebook 06 hast du `logging` aus der Standardbibliothek kennengelernt: `basicConfig()` im Hauptprogramm, `getLogger(__name__)` in jedem Modul. Für Dateien, Rotation oder JSON-Ausgabe kommen bei `logging` Handler, Formatter und Filter dazu, ähnlich wie Appender und Encoder in Logback. loguru ist ein Paket, das diese Arbeit auf einen Aufruf verkürzt und in vielen Python-Projekten das Logging übernimmt.
 
-Diese Vertiefung ist kein Notebook: Logging-Einstellungen gelten für einen ganzen Prozess, und ein Notebook-Kernel läuft weiter, bis du ihn neu startest. Die Beispiele sind deshalb Skripte, die du einzeln startest, so wie dein Programm im Betrieb läuft. loguru ist im Kursprojekt schon installiert (`uv sync`); in einem eigenen Projekt holst du es mit `uv add loguru`.
+Diese Vertiefung ist kein Notebook: Logging-Einstellungen gelten für einen ganzen Prozess, und ein Notebook-Kernel läuft weiter, bis du ihn neu startest. Die Beispiele sind deshalb Skripte, die du einzeln startest, so wie dein Programm im Betrieb läuft. loguru ist in der Kursumgebung schon installiert (`uv sync`); in einem eigenen Projekt holst du es mit `uv add loguru`.
 
-Alle Befehle startest du im Terminal von VS Code im Kursordner (*Terminal → Neues Terminal*).
+Alle Befehle startest du im Terminal von VS Code im Kursordner (*Terminal > New Terminal*).
 
 1. Warum loguru
 2. Ausgabeziele: Konsole, Datei, JSON

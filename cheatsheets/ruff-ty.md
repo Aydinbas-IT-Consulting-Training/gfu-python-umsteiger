@@ -71,7 +71,7 @@ Eine Meldung in einer Zeile bewusst zulassen: `# ty: ignore[invalid-explicit-ret
 
 ## In VS Code
 
-- Erweiterungen *Ruff* und *ty* von Astral installieren: Meldungen erscheinen schon beim Tippen, unterstrichen im Editor und in der Ansicht *Probleme*.
+- Erweiterungen *Ruff* und *ty* von Astral installieren: Meldungen erscheinen schon beim Tippen, unterstrichen im Editor und in der Ansicht *Problems*.
 - Formatieren beim Speichern, in `.vscode/settings.json`:
 
 ```json

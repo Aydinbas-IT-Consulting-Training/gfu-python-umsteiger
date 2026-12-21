@@ -14,6 +14,7 @@
 - Sprache: Text Deutsch mit „du“; Code, Namen und Kommentare Englisch. Kein Anbietername in Notebooks und Kursinhalten (die README darf die Schulung nennen).
 - Begriffe: Eine Variable ist ein **Name**, der eine **Referenz** auf ein Objekt hält; jedes Objekt hat einen **Referenzzähler**. Eine Zuweisung **bindet** einen Namen an ein Objekt (eingeführt am Anfang von Notebook 08; vorher stehen „Name“ und „Objekt“ im Alltagssinn). Beide Wörter kommen vor: „Name“ wie in der Python-Doku und in `NameError`, „Referenz“ für die Verbindung zum Objekt.
 - Visualisieren: Jedes Konzept bekommt möglichst eine Grafik (Speicherbilder, Abläufe, Vergleiche). Quelle als `.drawio` in `assets/`, Name `<Notebook-Nr>_<thema>`, eingebunden als PNG mit Alternativtext, der den Inhalt beschreibt. Lösungsbilder stehen eingeklappt in `<details>`.
+- Tabellen und Zusammenfassungen sind vollständig: Zeigt eine Zeile eine Form (leer, ein Element, Java-Gegenstück), zeigen alle vergleichbaren Zeilen sie auch.
 - Stil: knapp und direkt. Nichts erklären, was man im Notebook sieht (wie viele Zellen, welche Zelle wozu gehört); Aufgaben sagen nur, was zu tun ist.
 
 ## Was der Kurs nicht ist

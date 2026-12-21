@@ -4,7 +4,7 @@
 
 In Notebook 05 lief pytest in deinem Projekt einmal grün, in Notebook 11 hast du Dateien gelesen und geschrieben. Jetzt schreibst du die Tests selbst. pytest übernimmt in Python die Rolle von JUnit und braucht weniger Code: Ein Test ist eine Funktion, geprüft wird mit `assert`.
 
-Tests stehen in Dateien, deshalb ist dieser Teil kein Notebook: Der Kursordner ist selbst ein uv-Projekt wie dein supportbot. Das Paket `weather` in `src/weather/` ist der Code, den du testest; uv hat es bei `uv sync` in `.venv` installiert. Die Beispiele stehen in den Dateien `test_01_*.py` bis `test_08_*.py`, mit Kommentaren. Zu jedem Abschnitt öffnest du die Datei, liest sie und startest sie im Terminal von VS Code im Kursordner (*Terminal → Neues Terminal*).
+Tests stehen in Dateien, deshalb ist dieser Teil kein Notebook: Der Kursordner ist selbst ein uv-Projekt wie dein supportbot. Das Paket `weather` in `src/weather/` ist der Code, den du testest; uv hat es bei `uv sync` in `.venv` installiert. Die Beispiele stehen in den Dateien `test_01_*.py` bis `test_08_*.py`, mit Kommentaren. Zu jedem Abschnitt öffnest du die Datei, liest sie und startest sie im Terminal von VS Code im Kursordner (*Terminal > New Terminal*).
 
 1. Ein erster Test
 2. Wenn ein Test fehlschlägt
@@ -48,7 +48,7 @@ void freezingPoint() {
 }
 ```
 
-In pytest ist ein Test eine Funktion, deren Name mit `test` beginnt, in einer Datei `test_*.py`. Geprüft wird mit dem `assert` von Python, das jeden Ausdruck nimmt, der wahr oder falsch ist: Vergleiche, `in`, `not`, `isinstance()`. Listen, dicts und Sets vergleicht `==` nach Wert. Öffne `test_01_assert.py` und starte sie; `-q` kürzt die Ausgabe:
+In pytest ist ein Test eine Funktion, deren Name mit `test` beginnt, in einer Datei `test_*.py`. Geprüft wird mit dem `assert` von Python, das jeden Ausdruck nimmt, der wahr oder falsch ist: Vergleiche, `in`, `not`, `isinstance()`. Listen, dicts und Mengen vergleicht `==` nach Wert. Öffne `test_01_assert.py` und starte sie; `-q` kürzt die Ausgabe:
 
 ```powershell
 uv run pytest -q tests/test_01_assert.py
@@ -490,7 +490,7 @@ def test_broken_json_raises_answer_file_error(tmp_path):
         load_answers(path)
 ```
 
-Der Referenzstand geht weiter als die Aufgabe: `tests/conftest.py` stellt die Fixtures für alle Testdateien bereit. `answers_file` fordert selbst die Fixture `tmp_path` an, über einen Parameter wie ein Test:
+Der fertige Stand geht weiter als die Aufgabe: `tests/conftest.py` stellt die Fixtures für alle Testdateien bereit. `answers_file` fordert selbst die Fixture `tmp_path` an, über einen Parameter wie ein Test:
 
 ```python
 @pytest.fixture
@@ -503,9 +503,9 @@ def answers_file(tmp_path) -> Path:
 
 </details>
 
-### Der Referenzstand (optional)
+### Der fertige Stand (optional)
 
-Die Tests des Referenzstands startest du aus dem Kursordner mit `--directory`, wie in Notebook 08. Beim ersten Lauf legt uv in `project/step_12` eine eigene `.venv` an, das dauert einen Moment:
+Die Tests des fertigen Stands startest du aus dem Kursordner mit `--directory`, wie in Notebook 08. Beim ersten Lauf legt uv in `project/step_12` eine eigene `.venv` an, das dauert einen Moment:
 
 ```powershell
 uv run -q --directory project/step_12 pytest --no-header

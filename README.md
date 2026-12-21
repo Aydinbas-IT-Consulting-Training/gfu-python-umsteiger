@@ -14,7 +14,7 @@ Begleitbuch: Naomi Ceder, *The Quick Python Book*, 4. Auflage, Manning 2025. Zum
      git clone https://github.com/Aydinbas-IT-Consulting-Training/gfu-python-umsteiger.git
      ```
 
-3. Den Ordner in VS Code öffnen (*Datei → Ordner öffnen*) und ein Terminal öffnen: Menü *Terminal → Neues Terminal*. Das Terminal startet im Kursordner. Dort ausführen:
+3. Den Ordner in VS Code öffnen (*File > Open Folder*) und ein Terminal öffnen: Menü *Terminal > New Terminal*. Das Terminal startet im Kursordner. Dort ausführen:
 
    ```powershell
    uv sync
@@ -36,7 +36,7 @@ winget install --id Microsoft.VCRedist.2015+.arm64 -e
 | 00 | Einstieg: Ablauf, Notebooks in VS Code, ein erstes Programm | 1 |
 | 01 | Grundlagen: Zahlen, Text, Wahrheitswerte, None, Operatoren | 1 |
 | 02 | Collections: list, tuple, dict, set | 1 |
-| 03 | Kontrollfluss und Idiome | 1 |
+| 03 | Kontrollfluss: Bedingungen, Schleifen, Comprehensions | 1 |
 | 04 | Funktionen | 1 |
 | 05 | Projektaufbau: Module, Pakete, uv, src-Layout | 2 |
 | 06 | Fehler und Ausnahmen, Kontextmanager, Debugger, Logging | 2 |

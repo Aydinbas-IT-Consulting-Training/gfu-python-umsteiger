@@ -33,7 +33,7 @@ uv run supportbot chat
 
 | Ordner | Notebook | Was dazukommt |
 | --- | --- | --- |
-| `step_05` | 05 Projektaufbau | Projekt mit uv, Paket `supportbot`, Stichwörter und Antworten in einem Dict, zwei Tests |
+| `step_05` | 05 Projektaufbau | Projekt mit uv, Paket `supportbot`, Stichwörter und Antworten in einem dict, zwei Tests |
 | `step_06` | 06 Fehler | Antworten aus `answers.txt`, eigene Ausnahme `AnswerFileError`, Logging, eingebaute Antworten als Ersatz |
 | `step_08` | 08 Objekte und Klassen | jede Antwort ein Objekt der Dataclass `Answer` (frozen) mit der Methode `matches()` |
 | `step_09` | 09 Vererbung und Protocol | Antwortquellen hinter dem Protocol `AnswerSource`: `DictSource`, `FileSource`, die erste, die klappt, gewinnt |
