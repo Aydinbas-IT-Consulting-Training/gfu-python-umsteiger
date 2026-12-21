@@ -24,4 +24,5 @@ def test_collections():
     readings = [12.3, 18.1, 9.7]
     assert sorted(readings) == [9.7, 12.3, 18.1]
     assert {"Berlin": 2, "Hamburg": 1} == {"Hamburg": 1, "Berlin": 2}
+    # <= on sets: subset, like containsAll() in Java
     assert {"Berlin", "Hamburg"} <= {"Berlin", "Hamburg", "Munich"}
