@@ -82,5 +82,6 @@ uv run wetter.py
 | Projekt nach `git pull` kaputt | `uv sync` |
 | Zertifikatsfehler hinter einem Firmen-Proxy | Zertifikate des Systems nehmen: `uv sync --system-certs`, dauerhaft mit `$env:UV_SYSTEM_CERTS = "true"` |
 | Kein Internet über den Proxy | `$env:HTTPS_PROXY = "http://proxy.firma.de:8080"` |
+| Projektordner samt `.venv` kopiert, `uv run pytest` testet noch das Original | in der Kopie `uv sync --reinstall` |
 | `.venv` durcheinander | Ordner `.venv` löschen, `uv sync` legt ihn neu an |
 | uv selbst aktualisieren | `uv self update` (nur bei Installation mit dem Installationsskript von astral.sh) |

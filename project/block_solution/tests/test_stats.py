@@ -32,3 +32,9 @@ def test_logged_questions_drops_the_time(tmp_path):
         encoding="utf-8",
     )
     assert list(logged_questions(log)) == ["Passwort vergessen", "Rechnung als PDF"]
+
+
+def test_logged_questions_keeps_a_semicolon_in_the_question(tmp_path):
+    log = tmp_path / "chatlog.txt"
+    log.write_text("2026-12-15 08:58;Passwort weg; was nun?\n", encoding="utf-8")
+    assert list(logged_questions(log)) == ["Passwort weg; was nun?"]

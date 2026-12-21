@@ -51,7 +51,7 @@ winget install --id Microsoft.VCRedist.2015+.arm64 -e
 | 14 | Abschluss: Glossar Java → Python, nächste Schritte | 3 |
 | V | Vertiefung (optional): Logging mit loguru (kein Notebook: [logging-loguru/README.md](logging-loguru/README.md)) | nach 06 |
 
-Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Minuten gelöst ist. Lösungen liegen im Ordner `solutions/`. Durch den Kurs zieht sich ein Projekt, der `supportbot`: Ab Notebook 05 baut ihn jedes Notebook um einen Schritt aus, im Projektblock an Tag 3 erweiterst du ihn selbst (Ordner `project/`).
+Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Minuten gelöst ist. Lösungen liegen im Ordner `solutions/`. Durch den Kurs zieht sich ein Projekt, der `supportbot`: In Notebook 05 legst du ihn an, die Teile 06 und 08 bis 12 bauen ihn in optionalen Abschnitten um je einen Schritt aus, im Projektblock an Tag 3 erweiterst du ihn selbst (Ordner `project/`).
 
 ## Ordner
 

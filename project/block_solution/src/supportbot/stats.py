@@ -10,7 +10,7 @@ UNANSWERED = "(ohne Antwort)"
 def logged_questions(path: Path) -> Iterator[str]:
     """Yield the questions of a chat log with lines 'YYYY-MM-DD HH:MM;question'."""
     for line in path.read_text(encoding="utf-8").splitlines():
-        _, question = line.split(";")
+        _, question = line.split(";", maxsplit=1)
         yield question
 
 

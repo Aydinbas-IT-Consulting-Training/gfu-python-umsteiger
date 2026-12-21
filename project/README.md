@@ -2,21 +2,23 @@
 
 `supportbot` ist ein kleiner Support-Bot für die Kommandozeile. Er beantwortet Fragen nach festen Regeln: Kommt ein Stichwort wie `passwort` in der Frage vor, gibt er die passende Antwort aus. Er braucht kein Netz, kein Sprachmodell und keinen Schlüssel.
 
-Du legst das Projekt in Notebook 05 selbst an. Ab Notebook 06 baut der optionale Abschnitt „Kursprojekt“ am Ende jedes Notebooks (in Teil 12 am Ende von `tests/README.md`) den Bot um einen Schritt aus, mit dem Thema des Notebooks. Für jeden Schritt liegt hier ein fertiger Stand als eigenes uv-Projekt. Hast du einen Schritt ausgelassen, machst du mit dem Stand davor weiter; der Projektblock an Tag 3 beginnt mit `step_12`.
+Du legst das Projekt in Notebook 05 selbst an. Der optionale Abschnitt „Kursprojekt“ am Ende der Notebooks 06 und 08 bis 11 (in Teil 12 am Ende von `tests/README.md`) baut den Bot um einen Schritt aus, mit dem Thema des Notebooks. Für jeden Schritt liegt hier ein fertiger Stand als eigenes uv-Projekt. Hast du einen Schritt ausgelassen, machst du mit dem Stand davor weiter; der Projektblock an Tag 3 beginnt mit `step_12`.
 
 ## Einen Stand starten (Windows, PowerShell)
 
 Kopiere den Ordner aus dem Kursordner in deinen Benutzerordner, hier `step_12`. `<Kursordner>` steht für den Ordner, in dem du den Kurs geöffnet hast:
 
 ```powershell
-Copy-Item -Recurse <Kursordner>\project\step_12 ~\supportbot
-cd ~\supportbot
-uv sync
+Copy-Item -Recurse <Kursordner>\project\step_12 ~\supportbot_12
+cd ~\supportbot_12
+uv sync --reinstall
 uv run supportbot --help
 uv run pytest
 ```
 
-`uv sync` legt die Umgebung `.venv` an und installiert pytest und das Projekt. Hast du schon einen Ordner `~\supportbot` aus Notebook 05, nimm einen anderen Namen, etwa `~\supportbot_12`. Öffne den Ordner danach in VS Code mit *File > Open Folder*.
+Den Zielordner darf es noch nicht geben, sonst legt `Copy-Item` die Kopie als Unterordner darin an; `~\supportbot` ist dein Projekt aus Notebook 05.
+
+`uv sync` legt die Umgebung `.venv` an und installiert pytest und das Projekt. `--reinstall` ist nötig, falls der Stand im Kursordner schon einmal lief: Dann wird seine `.venv` mitkopiert, und `uv run pytest` testet ohne `--reinstall` den Code im Kursordner statt deiner Kopie. Öffne den Ordner danach in VS Code mit *File > Open Folder*.
 
 Bis Schritt 09 beantwortet `uv run supportbot` eine Frage, in Schritt 10 Fragen, bis du `tschüss` eingibst. Ab Schritt 11 hat der Bot Unterbefehle:
 
