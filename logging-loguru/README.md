@@ -179,7 +179,7 @@ Letzter JSON-Eintrag: WARNING Bestellung 6 wartet auf Ware
 
 Auf der Konsole fehlen die `DEBUG`-Zeilen, in `shop.log` stehen sie. Alte Dateien tragen Datum und Uhrzeit der Rotation im Namen, bei dir andere; nach dem ersten Lauf sind es zwei, ab dem zweiten bleiben es drei. Öffne `logging-loguru/logs/shop.log` und `shop.jsonl` in VS Code und vergleiche.
 
-> **Achtung:** Ohne `logger.remove()` bleibt der Standard-Sink bestehen, und jede Meldung ab `DEBUG` erscheint auf der Konsole zusätzlich zu deinem eigenen Sink.
+> ⚠️ **Achtung:** Ohne `logger.remove()` bleibt der Standard-Sink bestehen, und jede Meldung ab `DEBUG` erscheint auf der Konsole zusätzlich zu deinem eigenen Sink.
 
 **Kurzübung 2 (3 Minuten): Ausgabe vorhersagen.** Welche Zeilen schreibt `exercise_02_levels.py`, und wie oft? Schreib deine Vorhersage als Kommentar in die Datei, dann starte sie.
 

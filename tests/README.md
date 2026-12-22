@@ -59,7 +59,9 @@ uv run pytest -q tests/test_01_assert.py
 4 passed in 0.01s
 ```
 
-Jeder Punkt steht für einen bestandenen Test. `assert` löst einen `AssertionError` aus, wenn der Ausdruck falsch ist; pytest zählt den Test dann als fehlgeschlagen. Anders als in Java, wo `assert` erst mit der Option `-ea` läuft, ist `assert` in Python von sich aus eingeschaltet.
+Jeder Punkt steht für einen bestandenen Test. `assert` löst einen `AssertionError` aus, wenn der Ausdruck falsch ist; pytest zählt den Test dann als fehlgeschlagen.
+
+> ☕ **Anders als in Java:** `assert` ist in Python von sich aus eingeschaltet, in Java läuft es erst mit der Option `-ea`.
 
 **Kurzübung 1 (3 Minuten): Fehler finden.** pytest meldet für `exercise_01_frost.py` `no tests ran`, obwohl die Datei einen Test enthält. Korrigiere sie, bis pytest `1 passed` meldet.
 
