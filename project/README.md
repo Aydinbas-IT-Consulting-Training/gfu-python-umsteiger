@@ -2,7 +2,7 @@
 
 `supportbot` ist ein kleiner Support-Bot für die Kommandozeile. Er beantwortet Fragen nach festen Regeln: Kommt ein Stichwort wie `passwort` in der Frage vor, gibt er die passende Antwort aus. Er braucht kein Netz, kein Sprachmodell und keinen Schlüssel.
 
-Du legst das Projekt in Notebook 05 selbst an. Im Abschnitt „Kursprojekt“ am Ende der Notebooks 06 und 08 bis 11 (in Teil 12 am Ende von `tests/README.md`) schreibst du den Bot mit dem Stoff des Notebooks um. Für jeden Schritt liegt hier ein fertiger Stand als eigenes uv-Projekt. Bist du mit einem Schritt nicht fertig geworden, machst du mit dem fertigen Stand weiter.
+Du legst das Projekt in Notebook 05 selbst an. Im Abschnitt „Kursprojekt“ am Ende der Notebooks 06 und 08 bis 11 (in Teil 12 am Ende von `tests/README.md`) schreibst du den Bot mit dem Stoff des Notebooks um. In Notebook 07 kommen ruff und ty in dein Projekt; ab da prüfst du jeden Schritt mit `uv run ruff check`, `uv run ty check` und `uv run pytest`. Für jeden Schritt liegt hier ein fertiger Stand als eigenes uv-Projekt. Bist du mit einem Schritt nicht fertig geworden, machst du mit dem fertigen Stand weiter.
 
 ## Einen Stand starten (Windows, PowerShell)
 
@@ -18,7 +18,7 @@ uv run pytest
 
 Den Zielordner darf es noch nicht geben, sonst legt `Copy-Item` die Kopie als Unterordner darin an; `~\supportbot` ist dein Projekt aus Notebook 05.
 
-`uv sync` legt die Umgebung `.venv` an und installiert pytest und das Projekt. `--reinstall` ist nötig, falls der Stand im Kursordner schon einmal lief: Dann wird seine `.venv` mitkopiert, und `uv run pytest` testet ohne `--reinstall` den Code im Kursordner statt deiner Kopie. Öffne den Ordner danach in VS Code mit *File > Open Folder*.
+`uv sync` legt die Umgebung `.venv` an und installiert das Projekt und seine Werkzeuge (pytest, ab `step_08` auch ruff und ty). `--reinstall` ist nötig, falls der Stand im Kursordner schon einmal lief: Dann wird seine `.venv` mitkopiert, und `uv run pytest` testet ohne `--reinstall` den Code im Kursordner statt deiner Kopie. Öffne den Ordner danach in VS Code mit *File > Open Folder*.
 
 Bis Schritt 09 beantwortet `uv run supportbot` eine Frage, in Schritt 10 Fragen, bis du `tschüss` eingibst. Ab Schritt 11 hat der Bot Unterbefehle:
 
