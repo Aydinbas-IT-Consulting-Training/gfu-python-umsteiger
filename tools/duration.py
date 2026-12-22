@@ -42,7 +42,7 @@ TEST_FUNCTION = re.compile(r"^\s*def test_", re.MULTILINE)
 
 # Zeitfenster der Notebooks im Kursplan (Notebook 00), in Minuten. Tagesabschluss
 # (je 15) ist kein Notebook. 06 und 08 bis 12 enthalten je 15 Minuten Kursprojekt.
-# Tag 2 endet in 09 nach Abschnitt 5; Tag 3 beginnt mit 09, Abschnitte 6 und 7.
+# Tag 2 endet in 09 nach Abschnitt 6; Tag 3 beginnt mit 09, Abschnitt 7.
 SLOTS = {
     "00": 45,
     "01": 55,
@@ -52,7 +52,7 @@ SLOTS = {
     "05": 60,
     "06": 75,
     "07": 25,
-    "08": 100,
+    "08": 90,
     "09": 90,
     "10": 80,
     "11": 70,
