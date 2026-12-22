@@ -2,7 +2,7 @@
 
 `supportbot` ist ein kleiner Support-Bot für die Kommandozeile. Er beantwortet Fragen nach festen Regeln: Kommt ein Stichwort wie `passwort` in der Frage vor, gibt er die passende Antwort aus. Er braucht kein Netz, kein Sprachmodell und keinen Schlüssel.
 
-Du legst das Projekt in Notebook 05 selbst an. Im Abschnitt „Kursprojekt“ am Ende der Notebooks 06 und 08 bis 11 (in Teil 12 am Ende von `tests/README.md`) schreibst du den Bot mit dem Stoff des Notebooks um. In Notebook 07 kommen ruff und ty in dein Projekt; ab da prüfst du jeden Schritt mit `uv run ruff check`, `uv run ty check` und `uv run pytest`. Für jeden Schritt liegt hier ein fertiger Stand als eigenes uv-Projekt. Bist du mit einem Schritt nicht fertig geworden, machst du mit dem fertigen Stand weiter.
+Du legst das Projekt in Notebook 05 selbst an. Im Abschnitt „Kursprojekt“ am Ende der Notebooks 06 und 08 bis 11 (in Teil 12 am Ende von `tests/README.md`) schreibst du den Bot mit dem Stoff des Notebooks um. In Notebook 07 kommen ruff und ty in dein Projekt; ab da prüfst du jeden Schritt mit `uv run ruff check`, `uv run ty check` und `uv run pytest`. Für jeden Schritt liegt hier ein fertiger Stand als eigenes uv-Projekt. Bist du mit einem Schritt nicht fertig geworden, machst du mit dem fertigen Stand weiter. In `step_05` und `step_06` fehlen ruff und ty noch; `uv add --dev ruff ty` fügt sie hinzu.
 
 ## Einen Stand starten (Windows, PowerShell)
 

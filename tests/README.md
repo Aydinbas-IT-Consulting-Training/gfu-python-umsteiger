@@ -452,18 +452,31 @@ Der letzte Schritt ändert nichts am Bot, nur an seinen Tests. Bisher prüft der
 1. Ersetze den Test mit `try`/`except` durch `pytest.raises`.
 2. Schreib einen Test für kaputtes JSON: eine Datei in `tmp_path`, etwa mit dem Inhalt `{"passwort": "Konto",}`.
 3. Fasse die Fragen an `answer()` in einem parametrisierten Test zusammen.
-4. Starte die Tests im Terminal im Projektordner:
+4. Starte die Prüfungen und die Tests im Terminal im Projektordner:
 
 ```powershell
+uv run ruff check
+uv run ty check
 uv run pytest
 ```
 
-Ergebnis: pytest meldet nur bestandene Tests, und im Projektordner entsteht keine neue Datei.
+Ergebnis: ruff und ty melden nichts, pytest meldet nur bestandene Tests, und im Projektordner entsteht keine neue Datei.
 
 <details>
 <summary>Lösung (Stand <code>project/step_12</code>)</summary>
 
-In `tests/test_answers.py`; die Beispiel-Antworten kommen hier aus einer Fixture `answers`, die Liste `SAMPLE` tut es genauso:
+Die Beispiel-Antworten kommen hier aus einer Fixture `answers` mit kurzen Texten. Bleibst du bei der Liste `SAMPLE`, stehen als erwartete Werte ihre ganzen Antwortsätze:
+
+```python
+@pytest.fixture
+def answers() -> list[Answer]:
+    return [
+        Answer("passwort", "Konto > Sicherheit"),
+        Answer("rechnung", "Konto > Rechnungen"),
+    ]
+```
+
+In `tests/test_answers.py`:
 
 ```python
 @pytest.mark.parametrize(
@@ -492,7 +505,7 @@ def test_broken_json_raises_answer_file_error(tmp_path):
         load_answers(path)
 ```
 
-Der fertige Stand geht weiter als die Aufgabe: `tests/conftest.py` stellt die Fixtures für alle Testdateien bereit. `answers_file` fordert selbst die Fixture `tmp_path` an, über einen Parameter wie ein Test:
+Der fertige Stand geht weiter als die Aufgabe: `tests/conftest.py` stellt die Fixtures für alle Testdateien bereit, auch `answers`. `answers_file` fordert selbst die Fixture `tmp_path` an, über einen Parameter wie ein Test:
 
 ```python
 @pytest.fixture
