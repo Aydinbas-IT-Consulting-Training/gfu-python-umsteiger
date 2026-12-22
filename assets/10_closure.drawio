@@ -1,0 +1,55 @@
+<mxfile host="drawio">
+  <diagram id="closure" name="Was eine Closure festhält">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="code1" value="hello = make_greeter(&quot;Hallo&quot;)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="30" width="320" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="code2" value="moin = make_greeter(&quot;Moin&quot;)" style="rounded=0;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;fontFamily=Menlo;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="0" y="160" width="320" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="hello" value="hello" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="380" y="35" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="moin" value="moin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="380" y="165" width="90" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="greet1" value="Funktion greet" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Helvetica;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="560" y="10" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="greet2" value="Funktion greet" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Helvetica;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="560" y="140" width="190" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="var1" value="greeting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="630" y="50" width="100" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="var2" value="greeting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="630" y="180" width="100" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="text1" value="&quot;Hallo&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="840" y="47" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="text2" value="&quot;Moin&quot;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=16;fontFamily=Menlo;" vertex="1" parent="1">
+          <mxGeometry x="840" y="177" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="hello" target="greet1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="moin" target="greet2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="var1" target="text1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="endArrow=classic;html=1;strokeColor=#333333;strokeWidth=2;" edge="1" parent="1" source="var2" target="text2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Beide Aufrufe von make_greeter() sind beendet. Ihre Variable greeting bleibt, weil greet sie noch braucht." style="text;html=1;align=left;verticalAlign=middle;fontSize=16;fontFamily=Helvetica;fontColor=#333333;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="250" width="960" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
