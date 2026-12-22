@@ -41,7 +41,7 @@ pytest sammelt nur Dateien `test_*.py` und `*_test.py`. `demo_failures.py`, `exe
 
 In JUnit steht ein Test als Methode mit `@Test` in einer Testklasse, geprüft wird mit `assertEquals`:
 
-```java
+```Java
 @Test
 void freezingPoint() {
     assertEquals(32.0, Weather.toFahrenheit(0.0));
@@ -247,7 +247,7 @@ Löst der Block keine Ausnahme aus, schlägt der Test mit `Failed: DID NOT RAISE
 
 ## 5. Tests in Klassen gruppieren
 
-Gehören mehrere Tests zusammen, etwa alle zu einer Funktion, fasst du sie in einer Klasse zusammen. Anders als in JUnit braucht pytest keine: Der Normalfall ist eine Datei mit Funktionen, die Klasse ist ein Mittel zum Ordnen. pytest sammelt Klassen, deren Name mit `Test` beginnt, und darin die Methoden `test...`. Die Klasse erbt von nichts und hat kein `__init__`; mit `__init__` übergeht pytest sie und gibt eine Warnung aus. Wie in JUnit legt pytest für jeden Test ein neues Objekt der Klasse an, Tests teilen also keinen Zustand über `self`. Eine Fixture (Abschnitt 6) in der Klasse gilt nur für deren Tests. `test_04_classes.py`:
+Gehören mehrere Tests zusammen, etwa alle zu einer Funktion, fasst du sie in einer Klasse zusammen. Anders als in JUnit braucht pytest keine: Der Normalfall ist eine Datei mit Funktionen, die Klasse ist ein Mittel zum Ordnen. pytest sammelt Klassen, deren Name mit `Test` beginnt, und darin die Methoden `test...`. Die Klasse erbt von nichts und hat keine `__init__`-Methode; mit einer solchen übergeht pytest sie und gibt eine Warnung aus. Wie in JUnit legt pytest für jeden Test ein neues Objekt der Klasse an, Tests teilen also keinen Zustand über `self`. Eine Fixture (Abschnitt 6) in der Klasse gilt nur für deren Tests. `test_04_classes.py`:
 
 ```powershell
 uv run pytest -v --no-header tests/test_04_classes.py
@@ -370,7 +370,7 @@ Aus drei Funktionen werden zehn Tests. In eckigen Klammern hängt pytest die Wer
 
 **Kurzübung 4 (4 Minuten): Java-Code übersetzen.** Schreib diesen JUnit-Test als pytest-Test in eine neue Datei `tests/test_frost_cases.py`. Ergebnis: `3 passed`, und im Test Explorer erscheinen drei Fälle.
 
-```java
+```Java
 @ParameterizedTest
 @CsvSource({"-0.5, true", "0.0, false", "4.0, false"})
 void frost(double celsius, boolean expected) {
