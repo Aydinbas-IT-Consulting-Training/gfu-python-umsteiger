@@ -72,7 +72,7 @@ Die Option `--unanswered` listet danach die Fragen ohne Antwort, eine pro Zeile.
 <summary>Hinweise</summary>
 
 1. Drei Schritte: Fragen aus der Datei lesen, zu jeder Frage das Stichwort finden, zählen. Jeder Schritt wird eine Funktion.
-2. Ein Generator `logged_questions(path)` liefert die Fragen, `find_keyword(question, answers)` das Stichwort oder `"(ohne Antwort)"`, `collections.Counter` zählt.
+2. Ein Generator `logged_questions(path)` liefert die Fragen, `find_keyword(question, answers)` das Stichwort oder `"(ohne Antwort)"`, `collections.Counter` zählt (Notebook 11, Abschnitt 5).
 3. `Counter(find_keyword(q, answers) for q in questions).most_common()` und `print(f"{count:3}  {keyword}")`.
 
 </details>
@@ -81,5 +81,5 @@ Die Option `--unanswered` listet danach die Fragen ohne Antwort, eine pro Zeile.
 
 - Mehrere Stichwörter pro Antwort: `"keywords": ["passwort", "kennwort"]` in `answers.json`, `Answer.keywords` als `tuple[str, ...]`; die Tests passt du an.
 - `stats` mit der Option `--since 2026-12-17` (Typ `date.fromisoformat`): nur Fragen ab diesem Tag.
-- Die Fragen pro Tag zählen, mit `collections.defaultdict`.
+- Die Fragen pro Tag zählen, mit `collections.defaultdict` (Notebook 11, Abschnitt 5).
 - `Kann ich die Lieferadresse ändern?` bekommt keine Antwort: `matches()` sucht das Stichwort als Teiltext, und `lieferung` steht nicht in `lieferadresse`. Wie ließe sich die Suche verbessern?

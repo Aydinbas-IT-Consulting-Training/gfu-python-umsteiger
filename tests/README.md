@@ -281,7 +281,7 @@ def test_daily_range(readings):
     assert daily_range(readings) == pytest.approx(8.4)
 ```
 
-Muss nach dem Test aufgeräumt werden, etwa eine Verbindung geschlossen, steht in der Fixture `yield` statt `return`, wie bei `@contextmanager` in Notebook 10: `@BeforeEach` und `@AfterEach` in einer Funktion. `-s` zeigt die Ausgaben von `print`, die pytest sonst zurückhält:
+Muss nach dem Test aufgeräumt werden, etwa eine Verbindung geschlossen, steht in der Fixture `yield` (Notebook 10) statt `return`: Der Code davor läuft vor dem Test, der Code danach räumt nach dem Test auf, also `@BeforeEach` und `@AfterEach` in einer Funktion. `-s` zeigt die Ausgaben von `print`, die pytest sonst zurückhält:
 
 ```powershell
 uv run pytest -q -s tests/test_05_fixtures.py::test_query

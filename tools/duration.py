@@ -12,8 +12,9 @@ Modell (Minuten):
 - ein Schritt des Kursprojekts: die Minuten aus "**Aufgabe (15 Minuten)",
   samt dem Text in derselben Zelle
 Fragen der Teilnehmenden sind nicht enthalten; die Fenster lassen Raum dafür.
-Zellen mit dem Tag ``optional`` und Abschnitte, deren ``##``-Überschrift auf
-"(optional)" endet, zählen als Vertiefung, nicht zum Kern.
+Zellen mit dem Tag ``optional`` und Abschnitte, deren ``##``- oder
+``###``-Überschrift auf "(optional)" endet, zählen als Vertiefung, nicht zum
+Kern.
 
 Modul 12 ist kein Notebook, sondern ``tests/README.md``. Dort zählt jeder
 Absatz wie eine Markdown-Zelle und jeder Codeblock außer ``text`` (Ausgaben)
@@ -42,7 +43,9 @@ TEST_FUNCTION = re.compile(r"^\s*def test_", re.MULTILINE)
 
 # Zeitfenster der Notebooks im Kursplan (Notebook 00), in Minuten. Tagesabschluss
 # (je 15) ist kein Notebook. 06 und 08 bis 12 enthalten je 15 Minuten Kursprojekt.
-# Tag 2 endet in 09 nach Abschnitt 6; Tag 3 beginnt mit 09, Abschnitt 7.
+# Tag 2 endet in 09 vor dem Kursprojekt; Tag 3 beginnt mit dem Kursprojekt aus 09.
+# 13: Der Kern ist nur Abschnitt 4, der Rest des Fensters gehört dem optionalen
+# Thema, das die Gruppe wählt.
 SLOTS = {
     "00": 45,
     "01": 55,
@@ -51,14 +54,14 @@ SLOTS = {
     "04": 70,
     "05": 60,
     "06": 75,
-    "07": 25,
-    "08": 90,
-    "09": 90,
+    "07": 30,
+    "08": 95,
+    "09": 70,
     "10": 80,
-    "11": 70,
-    "12": 70,
+    "11": 60,
+    "12": 75,
     "13": 35,
-    "14": 30,
+    "14": 35,
 }
 WORDS_PER_MINUTE = 120
 EXPLANATION_FACTOR = 1.3
@@ -90,12 +93,15 @@ def cell_minutes(cell: nbformat.NotebookNode) -> float:
 def notebook_minutes(path: Path) -> tuple[float, float]:
     """Returns core and optional minutes of a notebook."""
     core = optional = 0.0
-    in_task = in_optional = False
+    in_task = in_optional = section_optional = False
     for cell in nbformat.read(path, as_version=4).cells:
         minutes = cell_minutes(cell)
         if cell.cell_type == "markdown":
-            if cell.source.startswith("## "):
-                in_optional = cell.source.splitlines()[0].endswith("(optional)")
+            heading = cell.source.partition("\n")[0]
+            if heading.startswith("## "):
+                in_optional = section_optional = heading.endswith("(optional)")
+            elif heading.startswith("### "):
+                in_optional = section_optional or heading.endswith("(optional)")
             in_task = cell.source.lstrip().startswith(TASK_MARKER)
         elif in_task:
             minutes = 0  # code of a task is inside the task's minutes

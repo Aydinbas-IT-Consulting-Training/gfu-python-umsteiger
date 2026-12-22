@@ -44,7 +44,7 @@ winget install --id Microsoft.VCRedist.2015+.arm64 -e
 | 08 | Objekte und Klassen: Namen und Referenzen, Klassen, Properties, Dataclasses | 2 |
 | 09 | Vererbung und Protocol, Komposition | 2 und 3 |
 | 10 | Iteratoren, Generatoren, Dekoratoren | 3 |
-| 11 | Standardbibliothek: Dateien, JSON, Datum, re, argparse | 3 |
+| 11 | Standardbibliothek: Dateien, JSON, argparse; optional Datum, Counter, re | 3 |
 | 12 | Testen mit pytest, im Terminal und in VS Code (kein Notebook: [tests/README.md](tests/README.md)) | 3 |
 | 13 | Ausblick: Daten mit pandas, SQLite und Excel | 3 |
 | 14 | Abschluss: Glossar Java → Python, nächste Schritte | 3 |
@@ -70,7 +70,8 @@ tools/           Hilfsskripte für die Pflege des Materials
 
 Die Notebooks in `solutions/` sind die Quelle; `notebooks/` wird daraus erzeugt und nie
 direkt bearbeitet. Lösungszellen tragen den Tag `solution`, Zellen mit absichtlichem Fehler
-den Tag `raises-exception`, optionale Vertiefung den Tag `optional`.
+den Tag `raises-exception`. Optionale Vertiefung trägt „(optional)“ in der Überschrift oder
+den Tag `optional`.
 
 ```bash
 uv run python tools/lint_notebooks.py            # Code in solutions/ formatieren und prüfen (ruff)
