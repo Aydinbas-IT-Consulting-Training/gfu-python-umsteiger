@@ -247,7 +247,7 @@ Löst der Block keine Ausnahme aus, schlägt der Test mit `Failed: DID NOT RAISE
 
 ## 5. Tests in Klassen gruppieren
 
-Gehören mehrere Tests zusammen, etwa alle zu einer Funktion, fasst du sie in einer Klasse zusammen. Anders als in JUnit braucht pytest keine: Der Normalfall ist eine Datei mit Funktionen, die Klasse ist ein Mittel zum Ordnen. pytest sammelt Klassen, deren Name mit `Test` beginnt, und darin die Methoden `test...`. Die Klasse erbt von nichts und hat keine `__init__`-Methode; mit einer solchen übergeht pytest sie und gibt eine Warnung aus. Wie in JUnit legt pytest für jeden Test ein neues Objekt der Klasse an, Tests teilen also keinen Zustand über `self`. Eine Fixture (Abschnitt 6) in der Klasse gilt nur für deren Tests. `test_04_classes.py`:
+Gehören mehrere Tests zusammen, etwa alle zu einer Funktion, fasst du sie in einer Klasse zusammen. Anders als in JUnit braucht pytest keine: Der Normalfall ist eine Datei mit Funktionen, die Klasse ist ein Mittel zum Ordnen. pytest sammelt Klassen, deren Name mit `Test` beginnt, und darin die Methoden `test...`. Die Klasse braucht keine Basisklasse und darf keine `__init__`-Methode haben, sonst übergeht pytest sie und gibt eine Warnung aus. Wie in JUnit legt pytest für jeden Test ein neues Objekt der Klasse an, Tests teilen also keinen Zustand über `self`. Eine Fixture (Abschnitt 6) in der Klasse gilt nur für deren Tests. `test_04_classes.py`:
 
 ```powershell
 uv run pytest -v --no-header tests/test_04_classes.py
