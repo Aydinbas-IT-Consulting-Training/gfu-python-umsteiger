@@ -55,7 +55,7 @@ select = ["E4", "E7", "E9", "F", "I"]
 extend-select = ["N", "UP", "B"]
 ```
 
-Eine Meldung in einer Zeile bewusst zulassen: `import os  # noqa: F401`. Immer mit Regel-Code, sonst schweigt ruff für jede Regel in dieser Zeile.
+Eine Meldung in einer Zeile bewusst zulassen: `import os  # noqa: F401`. Immer mit Regel-Code, sonst unterdrückt der Kommentar alle Meldungen in dieser Zeile.
 
 ## Typen prüfen mit ty
 

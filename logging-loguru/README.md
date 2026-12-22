@@ -87,7 +87,7 @@ Die Stufen sind die aus Notebook 06 mit zwei zusätzlichen:
 | `ERROR` | 40 | eine Aufgabe ist fehlgeschlagen |
 | `CRITICAL` | 50 | das Programm kann nicht weiterlaufen |
 
-Eine Stufe erscheint, wenn ihre Zahl mindestens so groß ist wie die eingestellte. `TRACE` liegt unter `DEBUG` und fehlt deshalb in der Ausgabe.
+Eine Meldung erscheint, wenn die Zahl ihrer Stufe mindestens so groß ist wie die der eingestellten Stufe. `TRACE` liegt unter `DEBUG` und fehlt deshalb in der Ausgabe.
 
 | Aufgabe | `logging` (Notebook 06) | loguru | SLF4J mit Logback |
 | --- | --- | --- | --- |
@@ -130,7 +130,7 @@ Typischer Fehler: `logger.warn(...)` aus SLF4J übernehmen. loguru kennt nur `wa
 
 ## 2. Ausgabeziele: Konsole, Datei, JSON
 
-Wohin Meldungen gehen, heißt bei loguru Sink, in Logback Appender. Der fertige `logger` hat einen Sink, `stderr` ab `DEBUG`. Im Hauptprogramm entfernst du ihn mit `logger.remove()` und legst mit `logger.add()` deine eigenen an. Jeder Sink hat eine eigene Stufe und ein eigenes Format. Aus `02_sinks.py`:
+Ein Ausgabeziel für Meldungen heißt bei loguru Sink, in Logback Appender. Der fertige `logger` hat einen Sink, `stderr` ab `DEBUG`. Im Hauptprogramm entfernst du ihn mit `logger.remove()` und legst mit `logger.add()` deine eigenen an. Jeder Sink hat eine eigene Stufe und ein eigenes Format. Aus `02_sinks.py`:
 
 ```python
 LOG_DIR = Path(__file__).parent / "logs"
@@ -199,7 +199,7 @@ ERROR: Versand fehlgeschlagen
 
 `SUCCESS` liegt mit 25 zwischen `INFO` und `WARNING`; `DEBUG` und `INFO` fallen weg. Das zweite `add()` ersetzt den ersten Sink nicht, es kommt dazu: Die `ERROR`-Meldung geht an beide Sinks und erscheint zweimal.
 
-Typischer Fehler: `add()` als Einstellung lesen, die eine frühere überschreibt. Jedes `add()` ist ein weiterer Sink; ändern heißt `remove()` und neu `add()`.
+Typischer Fehler: `add()` als Einstellung lesen, die eine frühere überschreibt. Jedes `add()` ist ein weiterer Sink; um einen Sink zu ändern, entfernst du ihn mit `remove()` und legst ihn mit `add()` neu an.
 
 </details>
 
