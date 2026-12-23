@@ -48,6 +48,7 @@ winget install --id Microsoft.VCRedist.2015+.arm64 -e
 | 12 | Testen mit pytest, im Terminal und in VS Code (kein Notebook: [tests/README.md](tests/README.md)) | 3 |
 | 13 | Ausblick: Daten mit pandas, SQLite und Excel | 3 |
 | 14 | Abschluss: Glossar Java → Python, nächste Schritte | 3 |
+| Ü | Übungen zu 01 bis 04 (optional): kleine Funktionen schreiben, Fehler in fertigem Code finden ([notebooks/exercises_01_04.ipynb](notebooks/exercises_01_04.ipynb)) | nach 04 |
 | V | Vertiefung (optional): Logging im Betrieb mit loguru (kein Notebook: [logging-loguru/README.md](logging-loguru/README.md)) | nach 06 |
 
 Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Minuten gelöst ist. Lösungen liegen im Ordner `solutions/`. Durch den Kurs zieht sich ein Projekt, der `supportbot`: In Notebook 05 legst du ihn an, am Ende von 06 und 08 bis 12 bauen wir ihn live mit dem neuen Stoff um, zum Mitcoden oder Zusehen (Ordner `project/`), ab 07 geprüft mit ruff und ty. Aufgaben zum freiwilligen Weiterbauen stehen in [project/next_steps.md](project/next_steps.md).
