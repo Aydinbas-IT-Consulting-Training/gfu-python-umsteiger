@@ -1,11 +1,10 @@
-import logging
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
-from supportbot.answers import Answer, AnswerFileError, load_answers
+from loguru import logger
 
-logger = logging.getLogger(__name__)
+from supportbot.answers import Answer, AnswerFileError, load_answers
 
 
 class AnswerSource(Protocol):
@@ -33,5 +32,5 @@ def load_first(sources: list[AnswerSource]) -> list[Answer]:
         try:
             return source.load()
         except AnswerFileError as error:
-            logger.warning(f"{error}, versuche die nächste Quelle")
+            logger.warning("{}, versuche die nächste Quelle", error)
     return []

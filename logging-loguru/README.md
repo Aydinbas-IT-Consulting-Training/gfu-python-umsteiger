@@ -1,14 +1,14 @@
-# Vertiefung: Logging mit loguru (optional)
+# Vertiefung: Logging im Betrieb mit loguru (optional)
 
 ## Worum es geht
 
-In Notebook 06 hast du `logging` aus der Standardbibliothek kennengelernt: `basicConfig()` im Hauptprogramm, `getLogger(__name__)` in jedem Modul. Für Dateien, Rotation oder JSON-Ausgabe kommen bei `logging` Handler, Formatter und Filter dazu, ähnlich wie Appender und Encoder in Logback. loguru ist ein Paket, das diese Arbeit auf einen Aufruf verkürzt und in vielen Python-Projekten das Logging übernimmt.
+In Notebook 06 hast du mit dem fertigen `logger` von loguru gearbeitet und die Stufe der Ausgabe eingestellt. Ein Programm im Betrieb braucht mehr: Log-Dateien mit Rotation, JSON für Auswertungen, Tracebacks ohne Geheimnisse und Kontext wie eine Anfrage-ID. In Logback richtest du das mit Appendern und Encodern in einer XML-Datei ein, in loguru mit je einem Aufruf von `logger.add()`.
 
 Diese Vertiefung ist kein Notebook: Logging-Einstellungen gelten für einen ganzen Prozess, und ein Notebook-Kernel läuft weiter, bis du ihn neu startest. Die Beispiele sind deshalb Skripte, die du einzeln startest, so wie dein Programm im Betrieb läuft. loguru ist in der Kursumgebung schon installiert (`uv sync`); in einem eigenen Projekt holst du es mit `uv add loguru`.
 
 Alle Befehle startest du im Terminal von VS Code im Kursordner (*Terminal > New Terminal*).
 
-1. Warum loguru
+1. Der fertige `logger` und seine Stufen
 2. Ausgabeziele: Konsole, Datei, JSON
 3. Meldungen mit Platzhaltern
 4. Ausnahmen protokollieren
@@ -43,9 +43,9 @@ Alle Befehle startest du im Terminal von VS Code im Kursordner (*Terminal > New 
 
 Ein einfaches `uv run pytest` im Kursordner sammelt nur `tests/` (Teil 12). Die Tests hier startest du, indem du die Datei angibst.
 
-## 1. Warum loguru
+## 1. Der fertige `logger` und seine Stufen
 
-`01_first_steps.py` ist das Lager-Beispiel aus Notebook 06, mit loguru:
+`01_first_steps.py` ist das Lager-Beispiel aus Notebook 06 als Skript, dazu je eine Meldung mit `TRACE` und `SUCCESS`:
 
 ```python
 from loguru import logger
@@ -73,9 +73,9 @@ uv run python logging-loguru/01_first_steps.py
 2026-12-20 21:56:42.305 +01:00 | SUCCESS  | __main__:<module>:12 - Alle Bestellungen bearbeitet
 ```
 
-Datum und Uhrzeit stehen bei dir anders; im Terminal ist die Ausgabe farbig. Kein `getLogger`, kein `basicConfig`: Es gibt genau einen `logger` für das ganze Programm, und er schreibt ab dem Import auf `stderr`, ab der Stufe `DEBUG`. Jede Zeile nennt Zeit mit Zeitzone, Stufe, Modul, Funktion und Zeile; `<module>` steht für Code außerhalb einer Funktion. Den Modulnamen musst du nicht übergeben, loguru liest ihn an der Aufrufstelle ab.
+Datum und Uhrzeit stehen bei dir anders; im Terminal ist die Ausgabe farbig. Es gibt genau einen `logger` für das ganze Programm, und er schreibt ab dem Import auf `stderr`, ab der Stufe `DEBUG`. Den Modulnamen musst du nicht übergeben, loguru liest ihn an der Aufrufstelle ab.
 
-Die Stufen sind die aus Notebook 06 mit zwei zusätzlichen:
+Hinter jeder Stufe aus Notebook 06 steht eine Zahl:
 
 | Stufe | Zahl | wofür |
 | --- | --- | --- |
@@ -89,12 +89,12 @@ Die Stufen sind die aus Notebook 06 mit zwei zusätzlichen:
 
 Eine Meldung erscheint, wenn die Zahl ihrer Stufe mindestens so groß ist wie die der eingestellten Stufe. `TRACE` liegt unter `DEBUG` und fehlt deshalb in der Ausgabe.
 
-| Aufgabe | `logging` (Notebook 06) | loguru | SLF4J mit Logback |
+| Aufgabe | loguru | SLF4J mit Logback | `logging` der Standardbibliothek |
 | --- | --- | --- | --- |
-| Logger holen | `logging.getLogger(__name__)` je Modul | `from loguru import logger` | `LoggerFactory.getLogger(...)` je Klasse |
-| Ausgabe einrichten | `basicConfig()`, Handler, Formatter | `logger.add()` | `logback.xml` mit Appendern |
-| Platzhalter | f-String | `{}` | `{}` |
-| Warnung | `logger.warning(...)` | `logger.warning(...)` | `log.warn(...)` |
+| Logger holen | `from loguru import logger` | `LoggerFactory.getLogger(...)` je Klasse | `logging.getLogger(__name__)` je Modul |
+| Ausgabe einrichten | `logger.add()` | `logback.xml` mit Appendern | `basicConfig()`, Handler, Formatter |
+| Platzhalter | `{}` | `{}` | `%s` |
+| Warnung | `logger.warning(...)` | `log.warn(...)` | `logger.warning(...)` |
 
 **Kurzübung 1 (3 Minuten): Java-Code übersetzen.** Übersetze den Java-Code im Kommentar von `exercise_01_translate.py` nach Python mit loguru. Ergebnis: eine `INFO`- und eine `WARNING`-Zeile.
 
@@ -654,18 +654,17 @@ WARNING  | payment_client:charge | Betrag über dem Limit
 
 Die beiden letzten Zeilen stammen aus `logging`, stehen aber im Format von loguru.
 
-## Kursprojekt: supportbot mit loguru (optional)
+## Kursprojekt: Log-Datei für den supportbot (optional)
 
-Kein neuer Projektschritt, eine Idee zum Weiterbauen ab `project/step_12`: Stell den supportbot von `logging` auf loguru um.
+Kein neuer Projektschritt, eine Idee zum Weiterbauen ab `project/step_12`:
 
-- `uv add loguru` im Projektordner.
-- In `answers.py` und `sources.py` statt `logger = logging.getLogger(__name__)` nur `from loguru import logger`; f-Strings in Log-Aufrufen werden zu Platzhaltern.
-- In `main()` statt `basicConfig()`: `logger.remove()` und `logger.add(sys.stderr, level="DEBUG" if args.debug else "INFO")`, dazu eine Log-Datei mit `rotation`, `retention` und `diagnose=False`.
+- In `main()` neben der Konsole eine Log-Datei ab `DEBUG`, mit `rotation`, `retention` und `diagnose=False`.
+- `@logger.catch` um `main()`, damit eine unerwartete Ausnahme in der Log-Datei landet.
 - Ein Test mit `caplog`, der die Warnung bei fehlender `answers.json` prüft, mit der Fixture aus Abschnitt 7 in `tests/conftest.py`.
 
 ## Das Wichtigste in Kürze
 
-- loguru bringt einen fertigen `logger` mit: `from loguru import logger`, kein `getLogger`, keine Handler. Stufen wie in `logging`, dazu `TRACE` und `SUCCESS`.
+- loguru bringt einen fertigen `logger` für das ganze Programm mit: `from loguru import logger`. Eine Meldung erscheint, wenn ihre Stufe mindestens so hoch ist wie die des Sinks.
 - Sinks richtest du im Hauptprogramm ein: `logger.remove()`, dann ein `logger.add()` je Ziel, mit eigener Stufe und eigenem Format. Für Dateien `rotation`, `retention` und `compression`, für JSON `serialize=True`.
 - Meldungen mit Platzhaltern `{}` oder Template-Strings, f-Strings nur ohne weitere Argumente. Teure Werte mit `opt(lazy=True)`.
 - `logger.exception(...)` im `except`-Block, `@logger.catch` am Rand des Programms. Im Betrieb `diagnose=False`, sonst stehen Variablenwerte und Geheimnisse im Log.

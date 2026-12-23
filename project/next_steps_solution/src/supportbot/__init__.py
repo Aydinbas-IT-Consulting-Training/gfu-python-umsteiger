@@ -1,7 +1,8 @@
 import argparse
-import logging
 import sys
 from pathlib import Path
+
+from loguru import logger
 
 from supportbot.answers import ANSWERS, UNKNOWN, answer, keywords
 from supportbot.chat import GOODBYE, questions
@@ -27,7 +28,8 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    logging.basicConfig(level=logging.DEBUG if args.debug else logging.INFO)
+    logger.remove()
+    logger.add(sys.stderr, level="DEBUG" if args.debug else "INFO")
     answers = load_first([FileSource(args.file), DictSource(ANSWERS)])
     if args.command == "ask":
         print(answer(args.question, answers))

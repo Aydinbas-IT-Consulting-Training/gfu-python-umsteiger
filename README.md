@@ -39,7 +39,7 @@ winget install --id Microsoft.VCRedist.2015+.arm64 -e
 | 03 | Kontrollfluss: Bedingungen, Schleifen, Comprehensions | 1 |
 | 04 | Funktionen | 1 |
 | 05 | Projektaufbau: Module, Pakete, uv, src-Layout | 2 |
-| 06 | Fehler und Ausnahmen, Kontextmanager, Debugger, Logging | 2 |
+| 06 | Fehler und Ausnahmen, Kontextmanager, Debugger, Logging mit loguru | 2 |
 | 07 | Werkzeuge: ruff und ty | 2 |
 | 08 | Objekte und Klassen: Namen und Referenzen, Klassen, Properties, Dataclasses | 2 |
 | 09 | Vererbung und Protocol, Komposition | 2 und 3 |
@@ -48,7 +48,7 @@ winget install --id Microsoft.VCRedist.2015+.arm64 -e
 | 12 | Testen mit pytest, im Terminal und in VS Code (kein Notebook: [tests/README.md](tests/README.md)) | 3 |
 | 13 | Ausblick: Daten mit pandas, SQLite und Excel | 3 |
 | 14 | Abschluss: Glossar Java → Python, nächste Schritte | 3 |
-| V | Vertiefung (optional): Logging mit loguru (kein Notebook: [logging-loguru/README.md](logging-loguru/README.md)) | nach 06 |
+| V | Vertiefung (optional): Logging im Betrieb mit loguru (kein Notebook: [logging-loguru/README.md](logging-loguru/README.md)) | nach 06 |
 
 Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Minuten gelöst ist. Lösungen liegen im Ordner `solutions/`. Durch den Kurs zieht sich ein Projekt, der `supportbot`: In Notebook 05 legst du ihn an, am Ende von 06 und 08 bis 12 bauen wir ihn live mit dem neuen Stoff um, zum Mitcoden oder Zusehen (Ordner `project/`), ab 07 geprüft mit ruff und ty. Aufgaben zum freiwilligen Weiterbauen stehen in [project/next_steps.md](project/next_steps.md).
 
@@ -60,7 +60,7 @@ solutions/       dieselben Notebooks mit Lösungen
 src/             Paket weather, der Code, den Teil 12 testet
 tests/           Teil 12: Tests mit pytest, Anleitung in tests/README.md
 cheatsheets/     Kurzreferenzen zum Nachschlagen, etwa uv
-logging-loguru/  Vertiefung (optional): Logging mit loguru, Skripte und Anleitung
+logging-loguru/  Vertiefung (optional): Logging im Betrieb mit loguru, Skripte und Anleitung
 project/         Kursprojekt supportbot: ein fertiger Stand je Schritt, Aufgaben zum Weiterbauen mit Lösung
 assets/          Grafiken der Notebooks (draw.io-Quelle und PNG)
 tools/           Hilfsskripte für die Pflege des Materials

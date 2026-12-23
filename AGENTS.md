@@ -58,7 +58,7 @@ Ausnahme: Am letzten Tag zeigt ein Ausblick 1 bis 2 Anwendungen aus der Praxis n
 | Text formatieren | f-Strings | `%`, `str.format()` |
 | Typ-Hinweise | `list[int]`, `X \| None`, `def f[T]`, `type` | `typing.List`, `Optional`, `TypeVar` für einfache Fälle |
 | Zeitzonen | `zoneinfo` | pytz |
-| Logging in Anwendungen (Vertiefung; Notebook 06 lehrt `logging`) | loguru | eigene Handler- und Formatter-Klassen |
+| Logging, im ganzen Kurs (ab Notebook 06) und im Kursprojekt | loguru, Meldungen mit Platzhaltern `{}` | `logging` als eigenes Thema (nur ein Absatz in 06 zum Lesen von bestehendem Code), eigene Handler- und Formatter-Klassen |
 
 ## Arbeitsweise
 

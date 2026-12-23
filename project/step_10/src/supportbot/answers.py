@@ -1,8 +1,7 @@
-import logging
 from dataclasses import dataclass
 from functools import wraps
 
-logger = logging.getLogger(__name__)
+from loguru import logger
 
 ANSWERS = {
     "passwort": "Dein Passwort änderst du unter Konto > Sicherheit.",
@@ -43,7 +42,7 @@ def logged(func):
     @wraps(func)
     def wrapper(*args, **kwargs):
         result = func(*args, **kwargs)
-        logger.debug(f"{func.__name__}({args[0]!r}) -> {result!r}")
+        logger.debug("{}({!r}) -> {!r}", func.__name__, args[0], result)
         return result
 
     return wrapper

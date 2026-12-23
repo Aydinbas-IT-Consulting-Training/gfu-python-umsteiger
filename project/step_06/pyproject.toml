@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "loguru>=0.8.0",
+]
 
 [project.scripts]
 supportbot = "supportbot:main"

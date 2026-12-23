@@ -8,11 +8,15 @@ Ein ``!``-Befehl mit Fehlercode gilt als Fehler, außer seine Zelle steht in
 Mit ``--save`` speichert das Skript die Ausgaben in ``solutions/``, damit die
 Lösungen auch auf GitHub mit Ergebnissen lesbar sind. Pfade dieses Rechners
 in den Ausgaben werden dabei durch ``<Kursordner>`` bzw. ``~`` ersetzt.
+Unterscheidet sich die Ausgabe einer Zelle nur in Uhrzeit, Laufzeit oder
+Speicheradresse von der gespeicherten, bleibt die gespeicherte stehen.
 
 Aufruf: ``uv run python tools/check_notebooks.py [--save]``
 """
 
 import argparse
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -125,9 +129,24 @@ def merge_streams(outputs: list) -> list:
     return merged
 
 
+# Teile einer Ausgabe, die bei jedem Lauf anders sind: Zeitstempel von loguru,
+# Laufzeit von pytest, Speicheradressen.
+RUN_NOISE = re.compile(
+    r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3} [+-]\d\d:\d\d|in \d+\.\d\ds|0x[0-9a-f]+"
+)
+
+
+def without_noise(outputs: list) -> str:
+    return RUN_NOISE.sub("*", json.dumps(outputs, sort_keys=True))
+
+
 def save(path: Path, notebook: nbformat.NotebookNode) -> None:
     """Speichert die Ausgaben ohne die eingeschobenen Hilfszellen."""
     notebook.cells = [cell for cell in notebook.cells if not cell.metadata.get(HELPER)]
+    stored = {
+        cell.id: cell.get("outputs", [])
+        for cell in nbformat.read(path, as_version=4).cells
+    }
     for cell in notebook.cells:
         cell.metadata.pop("execution", None)
         for output in cell.get("outputs", []):
@@ -140,6 +159,8 @@ def save(path: Path, notebook: nbformat.NotebookNode) -> None:
                     output.data[key] = clean_text(value)
         if "outputs" in cell:
             cell.outputs = merge_streams(cell.outputs)
+            if without_noise(cell.outputs) == without_noise(stored[cell.id]):
+                cell.outputs = stored[cell.id]
     nbformat.write(notebook, path)
     print(f"       gespeichert, {path.stat().st_size // 1024} KB")
 
