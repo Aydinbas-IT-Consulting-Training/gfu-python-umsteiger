@@ -220,14 +220,10 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Dateien, die in den Notebooks per %%writefile entstehen
-notebooks/*.py
-solutions/*.py
-notebooks/*.csv
-solutions/*.csv
-notebooks/*.xlsx
-solutions/*.xlsx
-notebooks/*.txt
-solutions/*.txt
+notebooks/**/*.py
+notebooks/**/*.csv
+notebooks/**/*.xlsx
+notebooks/**/*.txt
 
 # Log-Dateien der Vertiefung logging-loguru
 logging-loguru/logs/

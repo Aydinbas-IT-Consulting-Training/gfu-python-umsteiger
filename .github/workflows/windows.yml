@@ -20,7 +20,7 @@ jobs:
         if: always()
         with:
           name: solutions-windows
-          path: solutions/*.ipynb
+          path: notebooks/solutions/*.ipynb
       - name: Project tests
         shell: pwsh
         run: |

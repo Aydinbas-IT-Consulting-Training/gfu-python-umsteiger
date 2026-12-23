@@ -1,8 +1,8 @@
 """Formatiert und prüft den Code der Lösungs-Notebooks mit ruff.
 
 Zellen mit dem Tag ``raises-exception`` zeigen absichtlich fehlerhaften Code
-und bleiben unberührt. Alle anderen Code-Zellen in ``solutions/`` werden mit
-``ruff format`` formatiert und mit ``ruff check`` geprüft (Regeln in
+und bleiben unberührt. Alle anderen Code-Zellen in ``notebooks/solutions/`` werden
+mit ``ruff format`` formatiert und mit ``ruff check`` geprüft (Regeln in
 ``pyproject.toml``).
 
 Aufruf: ``uv run python tools/lint_notebooks.py``
@@ -20,7 +20,7 @@ from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parent.parent
-SOLUTIONS_DIR = ROOT / "solutions"
+SOLUTIONS_DIR = ROOT / "notebooks" / "solutions"
 CONFIG = ROOT / "pyproject.toml"
 SKIP_TAG = "raises-exception"
 
@@ -64,7 +64,8 @@ def lint(source: Path, check_only: bool) -> bool:
                 print(f"{source.name}: formatiert")
         result = ruff("check", "--quiet", str(target))
         if result.returncode != 0:
-            print(result.stdout.replace(str(target), f"solutions/{source.name}"))
+            shown = source.relative_to(ROOT).as_posix()
+            print(result.stdout.replace(str(target), shown))
             clean = False
     return clean
 

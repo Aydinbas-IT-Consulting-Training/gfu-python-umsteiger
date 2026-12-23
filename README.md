@@ -51,13 +51,13 @@ winget install --id Microsoft.VCRedist.2015+.arm64 -e
 | Ü | Übungen zu 01 bis 04 (optional): kleine Funktionen schreiben, Fehler in fertigem Code finden ([notebooks/exercises_01_04.ipynb](notebooks/exercises_01_04.ipynb)) | nach 04 |
 | V | Vertiefung (optional): Logging im Betrieb mit loguru (kein Notebook: [logging-loguru/README.md](logging-loguru/README.md)) | nach 06 |
 
-Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Minuten gelöst ist. Lösungen liegen im Ordner `solutions/`. Durch den Kurs zieht sich ein Projekt, der `supportbot`: In Notebook 05 legst du ihn an, am Ende von 06 und 08 bis 12 bauen wir ihn live mit dem neuen Stoff um, zum Mitcoden oder Zusehen (Ordner `project/`), ab 07 geprüft mit ruff und ty. Aufgaben zum freiwilligen Weiterbauen stehen in [project/next_steps.md](project/next_steps.md).
+Geübt wird direkt nach jedem Abschnitt mit einer Kurzübung, die in wenigen Minuten gelöst ist. Lösungen liegen im Ordner `notebooks/solutions/`. Durch den Kurs zieht sich ein Projekt, der `supportbot`: In Notebook 05 legst du ihn an, am Ende von 06 und 08 bis 12 bauen wir ihn live mit dem neuen Stoff um, zum Mitcoden oder Zusehen (Ordner `project/`), ab 07 geprüft mit ruff und ty. Aufgaben zum freiwilligen Weiterbauen stehen in [project/next_steps.md](project/next_steps.md).
 
 ## Ordner
 
 ```
 notebooks/       Notebooks für Teilnehmende, Übungen leer
-solutions/       dieselben Notebooks mit Lösungen
+  solutions/     dieselben Notebooks mit Lösungen
 src/             Paket weather, der Code, den Teil 12 testet
 tests/           Teil 12: Tests mit pytest, Anleitung in tests/README.md
 cheatsheets/     Kurzreferenzen zum Nachschlagen, etwa uv
@@ -69,16 +69,16 @@ tools/           Hilfsskripte für die Pflege des Materials
 
 ## Material pflegen
 
-Die Notebooks in `solutions/` sind die Quelle; `notebooks/` wird daraus erzeugt und nie
-direkt bearbeitet. Lösungszellen tragen den Tag `solution`, Zellen mit absichtlichem Fehler
+Die Notebooks in `notebooks/solutions/` sind die Quelle; die Notebooks direkt in `notebooks/`
+werden daraus erzeugt und nie von Hand bearbeitet. Lösungszellen tragen den Tag `solution`, Zellen mit absichtlichem Fehler
 den Tag `raises-exception`. Optionale Vertiefung trägt „(optional)“ in der Überschrift oder
 den Tag `optional`.
 
 ```bash
-uv run python tools/lint_notebooks.py            # Code in solutions/ formatieren und prüfen (ruff)
+uv run python tools/lint_notebooks.py            # Code der Lösungen formatieren und prüfen (ruff)
 uv run python tools/check_notebooks.py           # alle Lösungen ausführen
-uv run python tools/make_exercises.py            # notebooks/ aus solutions/ erzeugen
-uv run python tools/make_exercises.py --check    # prüfen, ob notebooks/ aktuell ist
+uv run python tools/make_exercises.py            # Teilnehmer-Notebooks aus den Lösungen erzeugen
+uv run python tools/make_exercises.py --check    # prüfen, ob sie aktuell sind
 uv run python tools/duration.py                  # geschätzte Dauer je Notebook gegen den Zeitplan
 uv run python tools/export_assets.py             # Grafiken in assets/ nach PNG exportieren
 uv run pytest                                    # Tests in tests/ (Teil 12)

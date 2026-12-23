@@ -1,13 +1,14 @@
 """Erzeugt die Teilnehmer-Notebooks aus den Lösungs-Notebooks.
 
 Zellen mit dem Tag ``solution`` werden durch eine leere Übungszelle ersetzt,
-alle Ausgaben werden entfernt.
+alle Ausgaben werden entfernt. Die Lösungen liegen in ``notebooks/solutions/``,
+eine Ebene tiefer als die Teilnehmer-Notebooks: Aus ``../../`` wird ``../``.
 
 Aufruf: ``uv run python tools/make_exercises.py``
 
 Mit ``--check`` wird nichts geschrieben: das Skript meldet Notebooks in
-``notebooks/``, die von ihrer Quelle in ``solutions/`` abweichen (etwa weil
-jemand ``notebooks/`` direkt bearbeitet hat), und endet dann mit Code 1.
+``notebooks/``, die von ihrer Quelle in ``notebooks/solutions/`` abweichen (etwa
+weil jemand sie direkt bearbeitet hat), und endet dann mit Code 1.
 """
 
 import argparse
@@ -17,13 +18,14 @@ from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parent.parent
-SOLUTIONS_DIR = ROOT / "solutions"
 EXERCISES_DIR = ROOT / "notebooks"
+SOLUTIONS_DIR = EXERCISES_DIR / "solutions"
 PLACEHOLDER = "# Deine Lösung\n"
 
 
 def strip_solutions(notebook: nbformat.NotebookNode) -> nbformat.NotebookNode:
     for cell in notebook.cells:
+        cell.source = cell.source.replace("../../", "../")
         if cell.cell_type != "code":
             continue
         if "solution" in cell.metadata.get("tags", []):
@@ -44,11 +46,11 @@ def out_of_sync() -> list[str]:
             continue
         expected = nbformat.writes(strip_solutions(nbformat.read(source, as_version=4)))
         if target.read_text(encoding="utf-8").rstrip("\n") != expected.rstrip("\n"):
-            problems.append(f"{target.name}: weicht von solutions/ ab")
+            problems.append(f"{target.name}: weicht von notebooks/solutions/ ab")
     source_names = {source.name for source in sources}
     for target in sorted(EXERCISES_DIR.glob("*.ipynb")):
         if target.name not in source_names:
-            problems.append(f"{target.name}: hat keine Quelle in solutions/")
+            problems.append(f"{target.name}: hat keine Quelle in notebooks/solutions/")
     return problems
 
 
@@ -64,9 +66,9 @@ def main() -> None:
         for problem in problems:
             print(problem)
         if problems:
-            print("Bearbeite solutions/ und erzeuge notebooks/ neu.")
+            print("Bearbeite notebooks/solutions/ und erzeuge notebooks/ neu.")
             sys.exit(1)
-        print("notebooks/ passt zu solutions/")
+        print("notebooks/ passt zu notebooks/solutions/")
         return
 
     EXERCISES_DIR.mkdir(exist_ok=True)

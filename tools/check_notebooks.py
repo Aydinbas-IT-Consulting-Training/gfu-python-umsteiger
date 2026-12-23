@@ -5,8 +5,8 @@ Zellen, die absichtlich einen Fehler zeigen, tragen den Tag ``raises-exception``
 Ein ``!``-Befehl mit Fehlercode gilt als Fehler, außer seine Zelle steht in
 ``EXPECTED_SHELL_FAILURES``.
 
-Mit ``--save`` speichert das Skript die Ausgaben in ``solutions/``, damit die
-Lösungen auch auf GitHub mit Ergebnissen lesbar sind. Pfade dieses Rechners
+Mit ``--save`` speichert das Skript die Ausgaben in ``notebooks/solutions/``, damit
+die Lösungen auch auf GitHub mit Ergebnissen lesbar sind. Pfade dieses Rechners
 in den Ausgaben werden dabei durch ``<Kursordner>`` bzw. ``~`` ersetzt.
 Unterscheidet sich die Ausgabe einer Zelle nur in Uhrzeit, Laufzeit oder
 Speicheradresse von der gespeicherten, bleibt die gespeicherte stehen.
@@ -25,7 +25,7 @@ from nbclient import NotebookClient
 from nbclient.exceptions import CellExecutionError
 
 ROOT = Path(__file__).resolve().parent.parent
-SOLUTIONS_DIR = ROOT / "solutions"
+SOLUTIONS_DIR = ROOT / "notebooks" / "solutions"
 
 FAKE_INPUT = """\
 import builtins
@@ -192,7 +192,7 @@ def main() -> None:
     parser.add_argument(
         "--save",
         action="store_true",
-        help="Ausgaben in solutions/ speichern, lokale Pfade ersetzt",
+        help="Ausgaben in notebooks/solutions/ speichern, lokale Pfade ersetzt",
     )
     args = parser.parse_args()
     paths = sorted(SOLUTIONS_DIR.glob("*.ipynb"))

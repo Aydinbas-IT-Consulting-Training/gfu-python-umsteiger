@@ -33,7 +33,7 @@ from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parent.parent
-SOLUTIONS_DIR = ROOT / "solutions"
+SOLUTIONS_DIR = ROOT / "notebooks" / "solutions"
 TESTS_GUIDE = ROOT / "tests" / "README.md"
 TESTS_MODULE = "12"
 OPTIONAL_TAG = "optional"
