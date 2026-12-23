@@ -449,10 +449,13 @@ Der letzte Schritt ändert nichts am Bot, nur an seinen Tests. Bisher prüft der
 
 **Live-Coding (15 Minuten).** Zum Mitcoden brauchst du den Stand aus Notebook 11. Fehlt er dir, kopiere `project/step_11` wie in `project/README.md` beschrieben. So gehen wir in `tests/test_answers.py` vor:
 
-1. Wir ersetzen den Test mit `try`/`except` durch `pytest.raises`.
-2. Wir schreiben einen Test für kaputtes JSON: eine Datei in `tmp_path`, etwa mit dem Inhalt `{"passwort": "Konto",}`.
-3. Wir fassen die Fragen an `answer()` in einem parametrisierten Test zusammen.
-4. Wir starten die Prüfungen und die Tests im Terminal im Projektordner:
+1. Den Test mit `try`/`except` schreiben wir mit `pytest.raises` neu (Abschnitt 4), mit einem fehlenden Pfad in `tmp_path`.
+2. Ein neuer Test prüft kaputtes JSON: Er schreibt eine Datei mit dem Inhalt `{"passwort": "Konto",}` in `tmp_path` (Abschnitt 8) und erwartet einen `AnswerFileError`.
+3. Eine Fixture `answers` mit kurzen Texten ersetzt die Liste `SAMPLE` (Abschnitt 6).
+4. Ein parametrisierter Test `test_answer` (Abschnitt 7) ersetzt die drei Tests, die je eine Frage prüfen, und nimmt die leere Frage dazu.
+5. Zur Probe nehmen wir in `matches()` das `.lower()` weg: `3 failed, 10 passed`, und die Kennungen nennen die drei Fragen. Danach machen wir die Änderung rückgängig.
+
+Im Terminal, im Projektordner:
 
 ```powershell
 uv run ruff check
@@ -460,25 +463,27 @@ uv run ty check
 uv run pytest
 ```
 
-Ergebnis: ruff und ty melden nichts, pytest meldet nur bestandene Tests, und im Projektordner entsteht keine neue Datei.
+Ergebnis: ruff und ty melden nichts, pytest meldet `13 passed`, und im Projektordner entsteht keine neue Datei.
 
 <details>
 <summary>Fertiger Code (Stand <code>project/step_12</code>)</summary>
 
-Die Beispiel-Antworten kommen hier aus einer Fixture `answers` mit kurzen Texten; sie ersetzt die Liste `SAMPLE` mit den ganzen Antwortsätzen:
+In `tests/test_answers.py`; der Test `test_equal_answers_are_one_set_element` bleibt, wie er ist:
 
 ```python
+import pytest
+
+from supportbot.answers import Answer, AnswerFileError, answer, load_answers
+
+
 @pytest.fixture
 def answers() -> list[Answer]:
     return [
         Answer("passwort", "Konto > Sicherheit"),
         Answer("rechnung", "Konto > Rechnungen"),
     ]
-```
 
-In `tests/test_answers.py`:
 
-```python
 @pytest.mark.parametrize(
     "question, expected",
     [
@@ -520,7 +525,7 @@ def answers_file(tmp_path) -> Path:
 
 ### Der fertige Stand (optional)
 
-Die Tests des fertigen Stands startest du aus dem Kursordner mit `--directory`, wie in Notebook 08. Beim ersten Lauf legt uv in `project/step_12` eine eigene `.venv` an, das dauert einen Moment:
+Die Tests des fertigen Stands startest du aus dem Kursordner mit `--directory`, wie in Notebook 06. Beim ersten Lauf legt uv in `project/step_12` eine eigene `.venv` an, das dauert einen Moment:
 
 ```powershell
 uv run -q --directory project/step_12 pytest --no-header
@@ -537,7 +542,7 @@ tests\test_sources.py .....                                              [100%]
 ============================= 19 passed in 0.03s ==============================
 ```
 
-19 Tests in drei Dateien, alle bestanden; deine Zahl kann abweichen. Ideen zum Weiterbauen: ein Test, der festhält, dass `Lieferadresse` nicht zum Stichwort `lieferung` passt, die Grenze der Stichwortsuche; oder ein Test für `main()` mit `capsys`.
+19 Tests in drei Dateien, alle bestanden. Ideen zum Weiterbauen: ein Test, der festhält, dass `Lieferadresse` nicht zum Stichwort `lieferung` passt, die Grenze der Stichwortsuche; oder ein Test für `main()` mit `capsys`.
 
 ## Das Wichtigste in Kürze
 
