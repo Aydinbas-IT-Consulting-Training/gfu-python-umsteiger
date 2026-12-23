@@ -445,14 +445,14 @@ XFAIL tests/test_08_markers.py::test_empty_day_has_no_range - empty days are not
 
 ## Kursprojekt: Tests für den supportbot
 
-Der letzte Schritt ändert nichts am Bot, nur an seinen Tests. Bisher prüft der Test für eine fehlende Datei mit `try`, `except` und `else`, kein Test liest eine JSON-Datei, und jede Frage an `answer()` hat einen eigenen Test. Das schreibst du mit den Werkzeugen aus diesem Teil neu.
+Der letzte Schritt ändert nichts am Bot, nur an seinen Tests. Bisher prüft der Test für eine fehlende Datei mit `try`, `except` und `else`, kein Test liest eine JSON-Datei, und jede Frage an `answer()` hat einen eigenen Test. Das schreiben wir mit den Werkzeugen aus diesem Teil neu.
 
-**Aufgabe (15 Minuten).** Arbeite in deinem Projekt `supportbot` in `tests/test_answers.py` weiter. Fehlt dir der Stand aus Notebook 11, kopiere `project/step_11` wie in `project/README.md` beschrieben.
+**Live-Coding (15 Minuten).** Zum Mitcoden brauchst du den Stand aus Notebook 11. Fehlt er dir, kopiere `project/step_11` wie in `project/README.md` beschrieben. So gehen wir in `tests/test_answers.py` vor:
 
-1. Ersetze den Test mit `try`/`except` durch `pytest.raises`.
-2. Schreib einen Test für kaputtes JSON: eine Datei in `tmp_path`, etwa mit dem Inhalt `{"passwort": "Konto",}`.
-3. Fasse die Fragen an `answer()` in einem parametrisierten Test zusammen.
-4. Starte die Prüfungen und die Tests im Terminal im Projektordner:
+1. Wir ersetzen den Test mit `try`/`except` durch `pytest.raises`.
+2. Wir schreiben einen Test für kaputtes JSON: eine Datei in `tmp_path`, etwa mit dem Inhalt `{"passwort": "Konto",}`.
+3. Wir fassen die Fragen an `answer()` in einem parametrisierten Test zusammen.
+4. Wir starten die Prüfungen und die Tests im Terminal im Projektordner:
 
 ```powershell
 uv run ruff check
@@ -463,9 +463,9 @@ uv run pytest
 Ergebnis: ruff und ty melden nichts, pytest meldet nur bestandene Tests, und im Projektordner entsteht keine neue Datei.
 
 <details>
-<summary>Lösung (Stand <code>project/step_12</code>)</summary>
+<summary>Fertiger Code (Stand <code>project/step_12</code>)</summary>
 
-Die Beispiel-Antworten kommen hier aus einer Fixture `answers` mit kurzen Texten. Bleibst du bei der Liste `SAMPLE`, stehen als erwartete Werte ihre ganzen Antwortsätze:
+Die Beispiel-Antworten kommen hier aus einer Fixture `answers` mit kurzen Texten; sie ersetzt die Liste `SAMPLE` mit den ganzen Antwortsätzen:
 
 ```python
 @pytest.fixture
@@ -505,7 +505,7 @@ def test_broken_json_raises_answer_file_error(tmp_path):
         load_answers(path)
 ```
 
-Der fertige Stand geht weiter als die Aufgabe: `tests/conftest.py` stellt die Fixtures für alle Testdateien bereit, auch `answers`. `answers_file` fordert selbst die Fixture `tmp_path` an, über einen Parameter wie ein Test:
+Der fertige Stand geht weiter als diese Schritte: `tests/conftest.py` stellt die Fixtures für alle Testdateien bereit, auch `answers`. `answers_file` fordert selbst die Fixture `tmp_path` an, über einen Parameter wie ein Test:
 
 ```python
 @pytest.fixture

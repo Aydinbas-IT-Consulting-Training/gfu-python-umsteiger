@@ -9,8 +9,8 @@ Modell (Minuten):
 - 1 pro Code-Zelle (Vorführen und Ausgabe besprechen)
 - eine Kurzübung: die Minuten aus der Überschrift ("(5 Minuten)"), sonst 3;
   ihre Lösungszellen zählen nicht extra
-- ein Schritt des Kursprojekts: die Minuten aus "**Aufgabe (15 Minuten)",
-  samt dem Text in derselben Zelle
+- ein Schritt des Kursprojekts, den der Trainer vorführt: die Minuten aus
+  "**Live-Coding (15 Minuten)", samt dem Text in derselben Zelle
 Fragen der Teilnehmenden sind nicht enthalten; die Fenster lassen Raum dafür.
 Zellen mit dem Tag ``optional`` und Abschnitte, deren ``##``- oder
 ``###``-Überschrift auf "(optional)" endet, zählen als Vertiefung, nicht zum
@@ -68,7 +68,7 @@ EXPLANATION_FACTOR = 1.3
 MINUTES_PER_CODE_CELL = 1
 MINUTES_PER_TASK = 3
 TASK_MARKER = "**Kurzübung"
-PROJECT_TASK = re.compile(r"^\*\*Aufgabe \((\d+) Minuten\)", re.MULTILINE)
+PROJECT_TASK = re.compile(r"^\*\*Live-Coding \((\d+) Minuten\)", re.MULTILINE)
 
 
 def markdown_minutes(source: str) -> float:
