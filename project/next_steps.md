@@ -72,7 +72,7 @@ Die Option `--unanswered` listet danach die Fragen ohne Antwort, eine pro Zeile.
 <summary>Hinweise</summary>
 
 1. Drei Schritte: Fragen aus der Datei lesen, zu jeder Frage das Stichwort finden, zählen. Jeder Schritt wird eine Funktion.
-2. Ein Generator `logged_questions(path)` liefert die Fragen, `find_keyword(question, answers)` das Stichwort oder `"(ohne Antwort)"`, `collections.Counter` zählt (Notebook 11, Abschnitt 5).
+2. Ein Generator `logged_questions(path)` (Notebook 10, optional) oder eine Funktion, die eine Liste zurückgibt, liefert die Fragen, `find_keyword(question, answers)` das Stichwort oder `"(ohne Antwort)"`, `collections.Counter` zählt (Notebook 11, Abschnitt 5).
 3. `Counter(find_keyword(q, answers) for q in questions).most_common()` und `print(f"{count:3}  {keyword}")`.
 
 </details>

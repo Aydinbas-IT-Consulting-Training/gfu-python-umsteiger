@@ -2,7 +2,7 @@
 
 `supportbot` ist ein kleiner Support-Bot für die Kommandozeile. Er beantwortet Fragen nach festen Regeln: Kommt ein Stichwort wie `passwort` in der Frage vor, gibt er die passende Antwort aus. Er braucht kein Netz, kein Sprachmodell und keinen Schlüssel.
 
-Du legst das Projekt in Notebook 05 selbst an. Im Abschnitt „Kursprojekt“ am Ende der Notebooks 06 und 08 bis 11 (in Teil 12 am Ende von `tests/README.md`) bauen wir den Bot live mit dem Stoff des Notebooks um; du kannst in deinem Projekt mitcoden oder zusehen. In Notebook 07 kommen ruff und ty ins Projekt; ab da prüfen wir jeden Schritt mit `uv run ruff check`, `uv run ty check` und `uv run pytest`. Für jeden Schritt liegt hier ein fertiger Stand als eigenes uv-Projekt: zum Nachlesen, zum Wiedereinsteigen beim Mitcoden oder um den Schritt nach dem Kurs selbst zu programmieren, ausgehend vom Stand davor. In `step_05` und `step_06` fehlen ruff und ty noch; `uv add --dev ruff ty` fügt sie hinzu.
+Du legst das Projekt in Notebook 05 selbst an. Im Abschnitt „Kursprojekt“ am Ende der Notebooks 06, 08, 09 und 11 (in Teil 12 am Ende von `tests/README.md`) bauen wir den Bot live mit dem Stoff des Notebooks um; Schritt 10 gehört zum optionalen Notebook 10. Du kannst in deinem Projekt mitcoden oder zusehen. In Notebook 07 kommen ruff und ty ins Projekt; ab da prüfen wir jeden Schritt mit `uv run ruff check`, `uv run ty check` und `uv run pytest`. Für jeden Schritt liegt hier ein fertiger Stand als eigenes uv-Projekt: zum Nachlesen, zum Wiedereinsteigen beim Mitcoden oder um den Schritt nach dem Kurs selbst zu programmieren, ausgehend vom Stand davor. In `step_05` und `step_06` fehlen ruff und ty noch; `uv add --dev ruff ty` fügt sie hinzu.
 
 ## Einen Stand starten (Windows, PowerShell)
 
@@ -37,7 +37,7 @@ uv run supportbot chat
 | `step_06` | 06 Fehler | Antworten aus `answers.txt`, eigene Ausnahme `AnswerFileError`, Logging mit loguru, eingebaute Antworten als Ersatz |
 | `step_08` | 08 Objekte und Klassen | jede Antwort ein Objekt der Dataclass `Answer` (frozen) mit der Methode `matches()` |
 | `step_09` | 09 Vererbung und Protocol | Antwortquellen hinter dem Protocol `AnswerSource`: `DictSource`, `FileSource`, die erste, die klappt, gewinnt |
-| `step_10` | 10 Iteratoren, Generatoren, Dekoratoren | Generator `questions()` für ein Gespräch bis `tschüss`, Dekorator `logged` |
+| `step_10` | 10 Iteratoren, Generatoren, Dekoratoren (optional) | Generator `questions()` für ein Gespräch bis `tschüss`, Dekorator `logged` |
 | `step_11` | 11 Standardbibliothek | Antworten aus `answers.json` mit `pathlib` und `json`, Unterbefehle `ask` und `chat` mit `argparse` |
 | `step_12` | 12 pytest (`tests/README.md`) | Tests mit Fixtures, `parametrize`, `pytest.raises` und `tmp_path` |
 | `next_steps.md` | freiwillig | Aufgaben zum Weiterbauen |

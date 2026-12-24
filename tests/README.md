@@ -269,7 +269,7 @@ Die Kennung bekommt die Klasse als Teil, `datei::Klasse::methode`; `uv run pytes
 
 ## 6. Fixtures
 
-In JUnit bereitet eine Methode mit `@BeforeEach` die Testdaten vor. In pytest heißt das Fixture: eine Funktion mit dem Dekorator `@pytest.fixture` (Notebook 10). Ein Test fordert sie an, indem er einen Parameter mit ihrem Namen hat; pytest ruft die Fixture auf und übergibt ihr Ergebnis. Ein Import ist nicht nötig. Aus `test_05_fixtures.py`:
+In JUnit bereitet eine Methode mit `@BeforeEach` die Testdaten vor. In pytest heißt das Fixture: eine Funktion mit dem Dekorator `@pytest.fixture` (Dekoratoren: Notebook 08). Ein Test fordert sie an, indem er einen Parameter mit ihrem Namen hat; pytest ruft die Fixture auf und übergibt ihr Ergebnis. Ein Import ist nicht nötig. Aus `test_05_fixtures.py`:
 
 ```python
 @pytest.fixture
@@ -281,7 +281,7 @@ def test_daily_range(readings):
     assert daily_range(readings) == pytest.approx(8.4)
 ```
 
-Muss nach dem Test aufgeräumt werden, etwa eine Verbindung geschlossen, steht in der Fixture `yield` (Notebook 10) statt `return`: Der Code davor läuft vor dem Test, der Code danach räumt nach dem Test auf, also `@BeforeEach` und `@AfterEach` in einer Funktion. `-s` zeigt die Ausgaben von `print`, die pytest sonst zurückhält:
+Muss nach dem Test aufgeräumt werden, etwa eine Verbindung geschlossen, steht in der Fixture `yield` (Notebook 10, optional) statt `return`: Der Code davor läuft vor dem Test, der Code danach räumt nach dem Test auf, also `@BeforeEach` und `@AfterEach` in einer Funktion. `-s` zeigt die Ausgaben von `print`, die pytest sonst zurückhält:
 
 ```powershell
 uv run pytest -q -s tests/test_05_fixtures.py::test_query

@@ -14,7 +14,11 @@ Modell (Minuten):
 Fragen der Teilnehmenden sind nicht enthalten; die Fenster lassen Raum dafür.
 Zellen mit dem Tag ``optional`` und Abschnitte, deren ``##``- oder
 ``###``-Überschrift auf "(optional)" endet, zählen als Vertiefung, nicht zum
-Kern.
+Kern. Endet der Titel des Notebooks (``#``) darauf, ist das ganze Notebook
+Vertiefung.
+
+Der Übungsblock "Ü" (``exercises_01_04.ipynb``) hat eine feste Dauer: Wer nicht
+fertig wird, macht später weiter. Er zählt deshalb mit seinem Zeitfenster.
 
 Modul 12 ist kein Notebook, sondern ``tests/README.md``. Dort zählt jeder
 Absatz wie eine Markdown-Zelle und jeder Codeblock außer ``text`` (Ausgaben)
@@ -42,8 +46,9 @@ DEMO_FILE = re.compile(r"tests/((?:test_\d\d_\w+|demo_failures)\.py)")
 TEST_FUNCTION = re.compile(r"^\s*def test_", re.MULTILINE)
 
 # Zeitfenster der Notebooks im Kursplan (Notebook 00), in Minuten. Tagesabschluss
-# (je 15) ist kein Notebook. 06 und 08 bis 12 enthalten je 15 Minuten Kursprojekt.
-# Tag 2 endet in 09 vor dem Kursprojekt; Tag 3 beginnt mit dem Kursprojekt aus 09.
+# (je 15) ist kein Notebook. 06, 08, 09, 11 und 12 enthalten je 15 Minuten
+# Kursprojekt. Tag 2 beginnt mit dem Übungsblock und endet nach rund 25 Minuten
+# von 09; Tag 3 beginnt mit dem Rest von 09. 10 ist optional und hat kein Fenster.
 # 13: Der Kern ist nur Abschnitt 4, der Rest des Fensters gehört dem optionalen
 # Thema, das die Gruppe wählt.
 SLOTS = {
@@ -57,12 +62,14 @@ SLOTS = {
     "07": 30,
     "08": 95,
     "09": 70,
-    "10": 85,
+    "10": 0,
     "11": 60,
     "12": 75,
     "13": 35,
     "14": 35,
 }
+EXERCISES_MODULE = "Ü"
+EXERCISES_MINUTES = 30
 WORDS_PER_MINUTE = 120
 EXPLANATION_FACTOR = 1.3
 MINUTES_PER_CODE_CELL = 1
@@ -92,9 +99,18 @@ def cell_minutes(cell: nbformat.NotebookNode) -> float:
 
 def notebook_minutes(path: Path) -> tuple[float, float]:
     """Returns core and optional minutes of a notebook."""
+    cells = nbformat.read(path, as_version=4).cells
+    title = cells[0].source.partition("\n")[0]
+    if title.endswith("(optional)"):
+        return 0.0, sum(notebook_part_minutes(cells))
+    return notebook_part_minutes(cells)
+
+
+def notebook_part_minutes(cells: list[nbformat.NotebookNode]) -> tuple[float, float]:
+    """Returns core and optional minutes, split by headings and tags."""
     core = optional = 0.0
     in_task = in_optional = section_optional = False
-    for cell in nbformat.read(path, as_version=4).cells:
+    for cell in cells:
         minutes = cell_minutes(cell)
         if cell.cell_type == "markdown":
             heading = cell.source.partition("\n")[0]
@@ -183,6 +199,10 @@ def main() -> None:
         total_core += core
         total_slot += slot
         print(f"{module:7}{core:6.0f}{slot:9d}{slot - core:9.0f}{optional:12.0f}")
+    minutes = EXERCISES_MINUTES
+    total_core += minutes
+    total_slot += minutes
+    print(f"{EXERCISES_MODULE:7}{minutes:6d}{minutes:9d}{0:9d}{0:12d}")
     print(
         f"{'Summe':7}{total_core:6.0f}{total_slot:9.0f}{total_slot - total_core:9.0f}"
     )
