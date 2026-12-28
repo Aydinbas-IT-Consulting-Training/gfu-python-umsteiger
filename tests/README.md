@@ -447,35 +447,74 @@ XFAIL tests/test_08_markers.py::test_empty_day_has_no_range - empty days are not
 
 Der letzte Schritt ändert nichts am Bot, nur an seinen Tests. Bisher prüft der Test für eine fehlende Datei mit `try`, `except` und `else`, kein Test liest eine JSON-Datei, und jede Frage an `answer()` hat einen eigenen Test. Das schreiben wir mit den Werkzeugen aus diesem Teil neu.
 
-**Live-Coding (15 Minuten).** Zum Mitcoden brauchst du den Stand aus Notebook 11. Fehlt er dir, kopiere `project/step_11` wie in `project/README.md` beschrieben. So gehen wir in `tests/test_answers.py` vor:
+**Live-Coding (15 Minuten).** Zum Mitcoden brauchst du den Stand aus Notebook 11. Fehlt er dir, kopiere `project/step_11` wie in `project/README.md` beschrieben.
 
-1. Den Test mit `try`/`except` schreiben wir mit `pytest.raises` neu (Abschnitt 4), mit einem fehlenden Pfad in `tmp_path`.
-2. Ein neuer Test prüft kaputtes JSON: Er schreibt eine Datei mit dem Inhalt `{"passwort": "Konto",}` in `tmp_path` (Abschnitt 8) und erwartet einen `AnswerFileError`.
-3. Eine Fixture `answers` mit kurzen Texten ersetzt die Liste `SAMPLE` (Abschnitt 6).
-4. Ein parametrisierter Test `test_answer` (Abschnitt 7) ersetzt die drei Tests, die je eine Frage prüfen, und nimmt die leere Frage dazu.
-5. Zur Probe nehmen wir in `matches()` das `.lower()` weg: `3 failed, 10 passed`, und die Kennungen nennen die drei Fragen. Danach machen wir die Änderung rückgängig.
+| Schritt | Test in `tests/test_answers.py` | Werkzeug |
+| --- | --- | --- |
+| 1 | fehlende Datei, neu geschrieben | `pytest.raises` |
+| 2 | kaputtes JSON, neu | `tmp_path` |
+| 3 | Antworten für die Tests | Fixture `answers` |
+| 4 | Fragen an `answer()`, zusammengefasst | `parametrize` |
+| 5 | Probe mit einem Fehler in `matches()` | |
 
-Im Terminal, im Projektordner:
+Alle Befehle laufen im Terminal im Projektordner `supportbot`.
 
-```powershell
-uv run ruff check
-uv run ty check
-uv run pytest
-```
+### Schritt 1: Die fehlende Datei
 
-Ergebnis: ruff und ty melden nichts, pytest meldet `13 passed`, und im Projektordner entsteht keine neue Datei.
+Den Test mit `try`/`except` schreiben wir mit `pytest.raises` neu (Abschnitt 4), mit einem fehlenden Pfad in `tmp_path`.
+
+**Prüfen:** `uv run pytest` meldet `10 passed`.
 
 <details>
-<summary>Fertiger Code (Stand <code>project/step_12</code>)</summary>
+<summary>Code zu Schritt 1</summary>
 
-In `tests/test_answers.py`; der Test `test_equal_answers_are_one_set_element` bleibt, wie er ist:
+Oben in der Datei kommt `import pytest` dazu, `from pathlib import Path` fällt weg:
 
 ```python
 import pytest
 
 from supportbot.answers import Answer, AnswerFileError, answer, load_answers
+```
 
+Der Test:
 
+```python
+def test_missing_file_raises_answer_file_error(tmp_path):
+    with pytest.raises(AnswerFileError, match="fehlt"):
+        load_answers(tmp_path / "does_not_exist.json")
+```
+
+</details>
+
+### Schritt 2: Kaputtes JSON
+
+Ein neuer Test schreibt eine Datei mit dem Inhalt `{"passwort": "Konto",}` in `tmp_path` (Abschnitt 8) und erwartet einen `AnswerFileError`.
+
+**Prüfen:** `uv run pytest` meldet `11 passed`, und im Projektordner entsteht keine neue Datei.
+
+<details>
+<summary>Code zu Schritt 2</summary>
+
+```python
+def test_broken_json_raises_answer_file_error(tmp_path):
+    path = tmp_path / "answers.json"
+    path.write_text('{"passwort": "Konto",}', encoding="utf-8")
+    with pytest.raises(AnswerFileError, match="kein gültiges JSON"):
+        load_answers(path)
+```
+
+</details>
+
+### Schritt 3: Eine Fixture statt `SAMPLE`
+
+Eine Fixture `answers` mit kurzen Texten ersetzt die Liste `SAMPLE` (Abschnitt 6). Die beiden Tests, die `SAMPLE` nutzen, bekommen sie als Parameter.
+
+**Prüfen:** `uv run pytest` meldet weiter `11 passed`.
+
+<details>
+<summary>Code zu Schritt 3</summary>
+
+```python
 @pytest.fixture
 def answers() -> list[Answer]:
     return [
@@ -484,6 +523,32 @@ def answers() -> list[Answer]:
     ]
 
 
+def test_keyword_is_found(answers):
+    assert answer("Wie ändere ich mein Passwort?", answers) == "Konto > Sicherheit"
+
+
+def test_unknown_question(answers):
+    assert answer("Wie wird das Wetter?", answers) == "Dazu weiß ich noch nichts."
+```
+
+</details>
+
+### Schritt 4: Ein Test für alle Fragen
+
+Ein parametrisierter Test `test_answer` (Abschnitt 7) ersetzt die drei Tests, die je eine Frage prüfen: `test_keyword_is_found`, `test_unknown_question` und `test_matches_ignores_case`. Zwei Fragen kommen dazu: eine nach der Rechnung und die leere Frage.
+
+**Prüfen:** ruff und ty melden nichts, pytest meldet `13 passed`:
+
+```powershell
+uv run ruff check
+uv run ty check
+uv run pytest
+```
+
+<details>
+<summary>Code zu Schritt 4</summary>
+
+```python
 @pytest.mark.parametrize(
     "question, expected",
     [
@@ -496,21 +561,21 @@ def answers() -> list[Answer]:
 )
 def test_answer(answers, question, expected):
     assert answer(question, answers) == expected
-
-
-def test_missing_file_raises_answer_file_error(tmp_path):
-    with pytest.raises(AnswerFileError, match="fehlt"):
-        load_answers(tmp_path / "does_not_exist.json")
-
-
-def test_broken_json_raises_answer_file_error(tmp_path):
-    path = tmp_path / "answers.json"
-    path.write_text('{"passwort": "Konto",}', encoding="utf-8")
-    with pytest.raises(AnswerFileError, match="kein gültiges JSON"):
-        load_answers(path)
 ```
 
-Der fertige Stand geht weiter als diese Schritte: `tests/conftest.py` stellt die Fixtures für alle Testdateien bereit, auch `answers`. `answers_file` fordert selbst die Fixture `tmp_path` an, über einen Parameter wie ein Test:
+</details>
+
+### Schritt 5: Finden die Tests einen Fehler?
+
+- In `matches()` in `src/supportbot/answers.py` nehmen wir das `.lower()` weg. `uv run pytest` meldet `3 failed, 10 passed`, und die Kennungen nennen die drei Fragen.
+- Danach machen wir die Änderung rückgängig.
+
+**Prüfen:** `uv run pytest` meldet wieder `13 passed`.
+
+<details>
+<summary>Der fertige Stand <code>project/step_12</code> geht weiter</summary>
+
+`tests/conftest.py` stellt dort die Fixtures für alle Testdateien bereit, auch `answers`. `answers_file` fordert selbst die Fixture `tmp_path` an, über einen Parameter wie ein Test:
 
 ```python
 @pytest.fixture
